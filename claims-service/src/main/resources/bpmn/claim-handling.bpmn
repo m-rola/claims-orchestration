@@ -21,6 +21,7 @@
     Art. 817 KC: payment within 30 days of the notification. Day 21 escalates to a team lead, day 30 records the breach.
     Outcome end events terminate the instance, so open escalations and reminders end with the claim.
     Money in grosze (ADR 0001). Four-eyes by task listeners (ADR 0003).
+    Stage 3 (M9): the payout is done by the payment process on Camunda 7.24 (payment-service), through Kafka.
     Domain events (M5, ADR 0005): execution listeners and the notification tasks run job type "publish-event",
     which writes the step's event to the outbox; the relay publishes it to Kafka (claims.events).
   -->
@@ -31,6 +32,18 @@
   </bpmn:message>
 
   <bpmn:message id="message-fraud-check-completed" name="fraud-check-completed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=claimNumber" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+
+  <bpmn:message id="message-payment-completed" name="payment-completed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=claimNumber" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+
+  <bpmn:message id="message-payment-cancelled" name="payment-cancelled">
     <bpmn:extensionElements>
       <zeebe:subscription correlationKey="=claimNumber" />
     </bpmn:extensionElements>
@@ -298,17 +311,47 @@
       <bpmn:incoming>flow-fast-track</bpmn:incoming>
       <bpmn:incoming>flow-below-threshold</bpmn:incoming>
       <bpmn:incoming>flow-confirmed</bpmn:incoming>
-      <bpmn:outgoing>flow-to-settled</bpmn:outgoing>
+      <bpmn:outgoing>flow-to-request-payment</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:endEvent id="claim-settled" name="Claim settled">
+    <!-- Stage 3: the payout runs in the payment process (Camunda 7.24, payment-service). It hears ClaimSettled on
+         Kafka and answers through payments.events, which claims-service turns into these messages. -->
+    <bpmn:serviceTask id="request-payment" name="Request payment">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="publish-event" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-request-payment</bpmn:incoming>
+      <bpmn:outgoing>flow-to-wait-for-payment</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:receiveTask id="wait-for-payment" name="Wait for payment" messageRef="message-payment-completed">
+      <bpmn:incoming>flow-to-wait-for-payment</bpmn:incoming>
+      <bpmn:outgoing>flow-to-paid</bpmn:outgoing>
+    </bpmn:receiveTask>
+
+    <bpmn:boundaryEvent id="payment-cancelled" name="Payment cancelled" attachedToRef="wait-for-payment">
+      <bpmn:outgoing>flow-to-payment-cancelled</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="payment-cancelled-definition" messageRef="message-payment-cancelled" />
+    </bpmn:boundaryEvent>
+
+    <bpmn:endEvent id="claim-paid" name="Claim paid">
       <bpmn:extensionElements>
         <zeebe:executionListeners>
           <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
         </zeebe:executionListeners>
       </bpmn:extensionElements>
-      <bpmn:incoming>flow-to-settled</bpmn:incoming>
-      <bpmn:terminateEventDefinition id="claim-settled-terminate" />
+      <bpmn:incoming>flow-to-paid</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-paid-terminate" />
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="claim-payment-cancelled" name="Payout cancelled">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-payment-cancelled</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-payment-cancelled-terminate" />
     </bpmn:endEvent>
 
     <!-- Art. 817 KC: escalate on day 21, record the breach on day 30. Both run alongside the claim. -->
@@ -416,7 +459,10 @@
       <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=confirmation.result = "CONFIRM"</bpmn:conditionExpression>
     </bpmn:sequenceFlow>
     <bpmn:sequenceFlow id="flow-returned" name="Return" sourceRef="confirmed-gateway" targetRef="assess-claim" />
-    <bpmn:sequenceFlow id="flow-to-settled" sourceRef="calculate-settlement" targetRef="claim-settled" />
+    <bpmn:sequenceFlow id="flow-to-request-payment" sourceRef="calculate-settlement" targetRef="request-payment" />
+    <bpmn:sequenceFlow id="flow-to-wait-for-payment" sourceRef="request-payment" targetRef="wait-for-payment" />
+    <bpmn:sequenceFlow id="flow-to-paid" name="Paid" sourceRef="wait-for-payment" targetRef="claim-paid" />
+    <bpmn:sequenceFlow id="flow-to-payment-cancelled" sourceRef="payment-cancelled" targetRef="claim-payment-cancelled" />
   </bpmn:process>
 
   <bpmndi:BPMNDiagram id="claim-handling-diagram">
@@ -456,9 +502,23 @@
       <bpmndi:BPMNShape id="calculate-settlement-shape" bpmnElement="calculate-settlement">
         <dc:Bounds x="1820" y="160" width="100" height="80" />
       </bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="claim-settled-shape" bpmnElement="claim-settled">
-        <dc:Bounds x="1982" y="182" width="36" height="36" />
-        <bpmndi:BPMNLabel><dc:Bounds x="1967" y="225" width="66" height="14" /></bpmndi:BPMNLabel>
+      <bpmndi:BPMNShape id="request-payment-shape" bpmnElement="request-payment">
+        <dc:Bounds x="1980" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wait-for-payment-shape" bpmnElement="wait-for-payment">
+        <dc:Bounds x="2140" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="payment-cancelled-shape" bpmnElement="payment-cancelled">
+        <dc:Bounds x="2172" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2214" y="252" width="90" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-paid-shape" bpmnElement="claim-paid">
+        <dc:Bounds x="2302" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2292" y="225" width="56" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-payment-cancelled-shape" bpmnElement="claim-payment-cancelled">
+        <dc:Bounds x="2172" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2146" y="365" width="88" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNShape>
 
       <bpmndi:BPMNShape id="expert-appraisal-shape" bpmnElement="expert-appraisal">
@@ -672,8 +732,18 @@
         <di:waypoint x="1720" y="465" /><di:waypoint x="1720" y="560" /><di:waypoint x="1270" y="560" /><di:waypoint x="1270" y="400" />
         <bpmndi:BPMNLabel><dc:Bounds x="1480" y="542" width="34" height="14" /></bpmndi:BPMNLabel>
       </bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="flow-to-settled-edge" bpmnElement="flow-to-settled">
-        <di:waypoint x="1920" y="200" /><di:waypoint x="1982" y="200" />
+      <bpmndi:BPMNEdge id="flow-to-request-payment-edge" bpmnElement="flow-to-request-payment">
+        <di:waypoint x="1920" y="200" /><di:waypoint x="1980" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-wait-for-payment-edge" bpmnElement="flow-to-wait-for-payment">
+        <di:waypoint x="2080" y="200" /><di:waypoint x="2140" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-paid-edge" bpmnElement="flow-to-paid">
+        <di:waypoint x="2240" y="200" /><di:waypoint x="2302" y="200" />
+        <bpmndi:BPMNLabel><dc:Bounds x="2257" y="182" width="28" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-payment-cancelled-edge" bpmnElement="flow-to-payment-cancelled">
+        <di:waypoint x="2190" y="258" /><di:waypoint x="2190" y="322" />
       </bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="flow-to-review-overdue-edge" bpmnElement="flow-to-review-overdue">
         <di:waypoint x="228" y="1020" /><di:waypoint x="300" y="1020" />

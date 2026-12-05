@@ -30,5 +30,10 @@ public record FirstNoticeOfLoss(
         String description,
 
         @NotNull @DecimalMin(value = "0.01") @Digits(integer = 9, fraction = 2)
-        BigDecimal estimatedAmount) {
+        BigDecimal estimatedAmount,
+
+        // payee account (IBAN) as the policyholder typed it; optional — the payment process validates it
+        // and asks for it when it is missing or wrong
+        @Size(max = 42)
+        String bankAccount) {
 }

@@ -82,6 +82,7 @@ class FnolController {
         variables.put("description", fnol.description());
         variables.put("estimatedAmountMinor", Money.toMinor(fnol.estimatedAmount()));
         variables.put("estimateDocument", estimate);   // null when no estimate was attached
+        variables.put("bankAccount", fnol.bankAccount());   // checked by the payment process, not here
 
         ProcessInstanceEvent instance = camunda.newCreateInstanceCommand()
                 .bpmnProcessId(PROCESS_ID)

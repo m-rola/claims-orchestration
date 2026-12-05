@@ -14,6 +14,8 @@ spring:
     password: ${CLAIMS_DB_PASSWORD:claims}
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29094}
+    consumer:
+      auto-offset-reset: earliest
     producer:
       # the outbox relay waits for every send; idempotence keeps a retried send from duplicating it
       acks: all
@@ -47,6 +49,8 @@ claims:
     record-directory: ${CLAIMS_AI_RECORD_DIRECTORY:}
   events:
     topic: claims.events
+    # outcomes of the payment process (Camunda 7, payment-service)
+    payments-topic: payments.events
     relay-interval: 500ms
     batch-size: 100
 

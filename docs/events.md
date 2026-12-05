@@ -20,8 +20,8 @@ headers `eventType` and `eventId`. Published by `claims-service` through an outb
 `expert-appraisal` instance, not the claim. Fields of `data` may be `null`. New fields can be added; consumers
 ignore what they do not know. The step that publishes each event is the BPMN element in brackets.
 
-**Consumers today:** `fraud-service` (`FraudCheckRequested`). Planned: notifications to the policyholder,
-the payment process (stage 3), reporting.
+**Consumers today:** `fraud-service` (`FraudCheckRequested`), `payment-service` on Camunda 7 (`ClaimSettled`).
+Planned: notifications to the policyholder, reporting.
 
 ## Claim
 
@@ -42,8 +42,17 @@ Who handles the claim (`determine-route`). `route`: `FAST_TRACK`, `ADJUSTER`, `E
 The adjuster declined the claim (`claim-rejected`). `assessedBy`, `comment`.
 
 ### `ClaimSettled`
-Payout decided (`claim-settled`). `route`, `amountMinor` (to pay), `costMinor` (approved repair cost),
-`deductibleMinor`, `currency`.
+Payout decided; the claim now waits for the payment process (`request-payment`). Consumed by
+`payment-service` (Camunda 7). `policyNumber`, `bankAccount` (IBAN as typed by the policyholder, may be `null`),
+`route`, `amountMinor` (to pay), `costMinor` (approved repair cost), `deductibleMinor`, `currency`.
+
+### `ClaimPaid`
+The payment process reported the transfer done; the claim is closed (`claim-paid`). `paymentId`, `amountMinor`,
+`paidAt`.
+
+### `ClaimPaymentCancelled`
+The payment process cancelled the payout (treasury refused it); the claim is closed (`claim-payment-cancelled`).
+`reason`.
 
 ### `ClaimAbandoned`
 Closed after 30 days without the requested documents (`claim-abandoned`). `remindersSent`.
@@ -100,3 +109,18 @@ The answer reached the claim (`wait-for-fraud-result`). `result`, `score`, `reas
 
 ### `ClaimRefusedForFraud`
 Fraud confirmed by an investigator; the claim is refused (`claim-refused-fraud`). `reasons`, `investigatedBy`.
+
+## Payments — topic `payments.events`
+
+Published by `payment-service` (Camunda 7) through its outbox, in the transaction of the step
+([ADR 0008](adr/0008-payment-on-camunda-7-alongside-camunda-8.md)). Same envelope, key and headers as
+`claims.events`; `processInstanceId` (a Camunda 7 id) instead of `processInstanceKey`. Consumed by
+`claims-service`, which correlates them to the waiting claim as Camunda 8 messages (message id = `eventId`).
+
+### `PaymentCompleted`
+The transfer was executed (`publish-payment-completed`). `paymentId`, `amountMinor`, `transferId`,
+`bankAccount` (masked: last four digits), `paidAt`. In the claim: message `payment-completed` → `ClaimPaid`.
+
+### `PaymentCancelled`
+Treasury did not approve the payout (`publish-payment-cancelled`). `paymentId`, `amountMinor`, `reason`.
+In the claim: message `payment-cancelled` → `ClaimPaymentCancelled`.

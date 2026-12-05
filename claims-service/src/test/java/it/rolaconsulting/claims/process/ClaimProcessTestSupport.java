@@ -120,4 +120,18 @@ abstract class ClaimProcessTestSupport {
                 .query(String.class)
                 .list();
     }
+
+    /**
+     * What payment-service does through Kafka once the payout is made (the Camunda 7 side has its own tests):
+     * the claim waiting for payment gets the {@code payment-completed} message.
+     */
+    void pay(ProcessInstanceEvent claim) {
+        assertThatProcessInstance(claim).hasActiveElements("wait-for-payment");
+        client.newPublishMessageCommand()
+                .messageName("payment-completed")
+                .correlationKey("CLM-2026-00000001")
+                .variables(Map.of("payment", Map.of("paymentId", "PAY-TEST-1", "paidAt", "2026-11-21T10:00:00Z")))
+                .send()
+                .join();
+    }
 }

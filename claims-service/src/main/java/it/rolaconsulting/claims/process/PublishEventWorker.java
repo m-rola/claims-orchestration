@@ -88,7 +88,15 @@ public class PublishEventWorker {
             Map.entry("claim-refused-fraud", new EventDefinition("ClaimRefusedForFraud", v -> fields(
                     "reasons", path(v, "fraudCheck", "reasons"),
                     "investigatedBy", path(v, "fraudCheck", "investigatedBy")))),
-            Map.entry("claim-settled", new EventDefinition("ClaimSettled", v -> fields(
+            Map.entry("claim-paid", new EventDefinition("ClaimPaid", v -> fields(
+                    "paymentId", path(v, "payment", "paymentId"),
+                    "amountMinor", path(v, "payment", "amountMinor"),
+                    "paidAt", path(v, "payment", "paidAt")))),
+            Map.entry("claim-payment-cancelled", new EventDefinition("ClaimPaymentCancelled", v -> fields(
+                    "reason", path(v, "payment", "reason")))),
+            Map.entry("request-payment", new EventDefinition("ClaimSettled", v -> fields(
+                    "policyNumber", v.get("policyNumber"),
+                    "bankAccount", v.get("bankAccount"),
                     "route", v.get("route"),
                     "amountMinor", path(v, "settlement", "amountMinor"),
                     "costMinor", path(v, "settlement", "costMinor"),

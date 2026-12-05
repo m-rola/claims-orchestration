@@ -28,11 +28,12 @@ class ClaimHandlingProcessTest extends ClaimProcessTestSupport {
     @Test
     void smallClaimWithMatchingEstimateIsSettledAutomaticallyMinusDeductible() throws IOException {
         ProcessInstanceEvent claim = reportClaim("POL-100-200", "GLASS", 145_000, sample("estimate-glass.pdf"));
+        pay(claim);
 
         assertThatProcessInstance(claim)
                 .isCompleted()
                 .hasCompletedElementsInOrder("load-policy", "check-coverage", "review-estimate", "determine-route",
-                        "calculate-settlement", "claim-settled")
+                        "calculate-settlement", "request-payment", "wait-for-payment", "claim-paid")
                 .hasVariable("route", "FAST_TRACK")
                 .hasVariableSatisfies("estimateReview", Map.class, review -> {
                     assertThat(review.get("signals")).isEqualTo(List.of());
@@ -105,10 +106,11 @@ class ClaimHandlingProcessTest extends ClaimProcessTestSupport {
         long task = awaitTask(claim, "assess-claim");
 
         completeAs("anna", task, Map.of("decision", "APPROVE", "approvedCostPln", 9000.50, "comment", "Partial"));
+        pay(claim);
 
         assertThatProcessInstance(claim)
                 .isCompleted()
-                .hasCompletedElements("claim-settled")
+                .hasCompletedElements("claim-paid")
                 .hasNotActivatedElements("confirm-assessment")
                 .hasVariable("assessedBy", "anna")
                 .hasVariableSatisfies("settlement", Map.class, settlement ->
@@ -153,10 +155,11 @@ class ClaimHandlingProcessTest extends ClaimProcessTestSupport {
         assertThatProcessInstance(claim).isActive().hasActiveElements("confirm-assessment");
 
         completeAs("piotr", confirm, Map.of("confirmation", "CONFIRM"));
+        pay(claim);
 
         assertThatProcessInstance(claim)
                 .isCompleted()
-                .hasCompletedElementsInOrder("assess-claim", "confirm-assessment", "calculate-settlement", "claim-settled")
+                .hasCompletedElementsInOrder("assess-claim", "confirm-assessment", "calculate-settlement", "claim-paid")
                 .hasVariableSatisfies("settlement", Map.class, settlement ->
                         assertThat(((Number) settlement.get("amountMinor")).longValue()).isEqualTo(1_850_000));
     }

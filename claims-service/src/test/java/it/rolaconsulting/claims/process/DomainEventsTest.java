@@ -51,7 +51,7 @@ class DomainEventsTest extends ClaimProcessTestSupport {
             partitions.forEach(consumer::position);
 
             ProcessInstanceEvent claim = reportClaim("POL-100-200", "GLASS", 145_000, sample("estimate-glass.pdf"));
-            assertThatProcessInstance(claim).isCompleted();
+            assertThatProcessInstance(claim).hasActiveElements("wait-for-payment");   // ClaimSettled is out
 
             await().atMost(Duration.ofSeconds(30)).untilAsserted(() -> {
                 for (ConsumerRecord<String, String> record : consumer.poll(Duration.ofMillis(500))) {
@@ -126,12 +126,14 @@ class DomainEventsTest extends ClaimProcessTestSupport {
                 }
             }
         }
-        assertThat(publishing).hasSize(17).doesNotHaveDuplicates().allMatch(PublishEventWorker::publishes);
+        assertThat(publishing).hasSize(19).doesNotHaveDuplicates().allMatch(PublishEventWorker::publishes);
     }
 
     @Test
     void everyEventIsDocumentedInTheContract() throws IOException {
         String contract = java.nio.file.Files.readString(java.nio.file.Path.of("../docs/events.md"));
+        // events.md also documents payments.events, published by payment-service: only claims.events here
+        contract = contract.substring(0, contract.indexOf("## Payments"));
         var documented = java.util.regex.Pattern.compile("^### `(\\w+)`$", java.util.regex.Pattern.MULTILINE)
                 .matcher(contract).results().map(m -> m.group(1)).toList();
 

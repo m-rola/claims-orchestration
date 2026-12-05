@@ -79,8 +79,8 @@ class FnolApiTest {
         long processInstanceKey = ((Number) JsonPath.read(result.getResponse().getContentAsString(),
                 "$.processInstanceKey")).longValue();
         assertThatProcessInstance(ProcessInstanceSelectors.byKey(processInstanceKey))
-                .isCompleted()
-                .hasCompletedElements("claim-settled")
+                .hasCompletedElements("calculate-settlement")
+                .hasActiveElements("wait-for-payment")
                 .hasVariableSatisfies("estimateDocument", java.util.Map.class, document -> assertThat(document)
                         .containsEntry("filename", "estimate-glass.pdf")
                         .containsEntry("contentType", "application/pdf"));

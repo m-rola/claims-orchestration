@@ -135,6 +135,7 @@ class DeadlinesAndDocumentsProcessTest extends ClaimProcessTestSupport {
     @Test
     void settledClaimLeavesNoTimersBehind() throws IOException {
         ProcessInstanceEvent claim = reportClaim("POL-100-200", "GLASS", 145_000, sample("estimate-glass.pdf"));
+        pay(claim);
         assertThatProcessInstance(claim).isCompleted();
 
         processTest.increaseTime(Duration.ofDays(31));

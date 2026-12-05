@@ -45,12 +45,13 @@ class ExpertAppraisalProcessTest extends ClaimProcessTestSupport {
 
         completeAs("anna", awaitTask(claim, "assess-claim"), Map.of("decision", "APPROVE", "approvedCostPln", 39_000));
         completeAs("piotr", awaitTask(claim, "confirm-assessment"), Map.of("confirmation", "CONFIRM"));
+        pay(claim);
 
         assertThatProcessInstance(claim).isCompleted()
                 .hasVariableSatisfies("settlement", Map.class, settlement ->
                         assertThat(((Number) settlement.get("amountMinor")).longValue()).isEqualTo(3_900_000));
         assertThat(eventTypes(claim)).containsSubsequence("ClaimRouted", "AppraisalOrdered",
-                "AppraisalReportReceived", "ClaimSettled");
+                "AppraisalReportReceived", "ClaimSettled", "ClaimPaid");
     }
 
     @Test
