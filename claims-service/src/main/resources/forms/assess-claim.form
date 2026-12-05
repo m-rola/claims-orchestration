@@ -1,0 +1,101 @@
+{
+  "id": "assess-claim-form",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": {
+    "name": "hand-written",
+    "version": "1"
+  },
+  "schemaVersion": 18,
+  "components": [
+    {
+      "id": "claim-summary",
+      "type": "text",
+      "text": "=\"### Claim \" + claimNumber + \"\\n\\nPolicy **\" + policyNumber + \"** · \" + damageType + \" · incident \" + incidentDate + \"\\n\\n> \" + description + \"\\n\\nDeclared repair cost: **\" + string(estimatedAmountMinor / 100) + \" PLN**\""
+    },
+    {
+      "id": "ai-review",
+      "type": "text",
+      "text": "=\"#### AI review of the estimate (\" + estimateReview.source + \", recommendation only)\\n\\n\" + (if estimateReview.readable then \"Workshop: \" + (if estimateReview.workshopName = null then \"-\" else estimateReview.workshopName) + \" · estimate total **\" + string(estimateReview.totalMinor / 100) + \" PLN**\\n\\n\" else \"\") + \"Signals: **\" + (if count(estimateReview.signals) = 0 then \"none\" else string join(estimateReview.signals, \", \")) + \"**\\n\\n\" + (if estimateReview.rationale = null then \"\" else estimateReview.rationale)"
+    },
+    {
+      "id": "appraisal",
+      "type": "text",
+      "text": "=\"#### Expert appraisal\\n\\n\" + (if appraisal.status = \"DELIVERED\" then appraisal.appraiser.name + \": repair cost **\" + string(appraisal.assessedCostMinor / 100) + \" PLN**\" + (if appraisal.deviationPercent = null then \"\" else \" (\" + string(appraisal.deviationPercent) + \"% against the declared cost)\") + (if appraisal.totalLoss then \" · **total loss**\" else \"\") + \"\\n\\n\" + (if appraisal.comment = null then \"\" else \"> \" + appraisal.comment + \"\\n\\n\") + \"Report: [\" + appraisal.report.filename + \"](http://localhost:8090/api/documents/\" + appraisal.report.id + \")\" else \"**Not delivered** — offices tried: \" + string join(appraisal.appraisersTried, \", \") + \". Decide without an appraisal or request documents.\")",
+      "conditional": {
+        "hide": "=appraisal = null"
+      }
+    },
+    {
+      "id": "fraud-check",
+      "type": "text",
+      "text": "=\"#### Fraud check: \" + fraudCheck.result + \"\\n\\nScore \" + string(fraudCheck.score) + (if count(fraudCheck.reasons) = 0 then \"\" else \" · \" + string join(fraudCheck.reasons, \", \")) + (if fraudCheck.notes = null then \"\" else \"\\n\\n> \" + fraudCheck.notes + (if fraudCheck.investigatedBy = null then \"\" else \" (\" + fraudCheck.investigatedBy + \")\"))",
+      "conditional": {
+        "hide": "=fraudCheck = null"
+      }
+    },
+    {
+      "id": "documents",
+      "type": "text",
+      "text": "=\"#### Documents\\n\\nEstimate: \" + (if estimateDocument = null then \"none\" else \"[\" + estimateDocument.filename + \"](http://localhost:8090/api/documents/\" + estimateDocument.id + \")\") + \"\\n\\nSent later: \" + (if receivedDocuments = null or count(receivedDocuments) = 0 then \"none\" else string join(for d in receivedDocuments return \"[\" + d.filename + \"](http://localhost:8090/api/documents/\" + d.id + \")\", \", \")) + \"\\n\\nStatutory deadline (art. 817 KC): **\" + statutoryDeadline + \"**\""
+    },
+    {
+      "id": "decision",
+      "key": "decision",
+      "label": "Decision",
+      "type": "radio",
+      "values": [
+        {
+          "label": "Approve",
+          "value": "APPROVE"
+        },
+        {
+          "label": "Request documents",
+          "value": "REQUEST_DOCUMENTS"
+        },
+        {
+          "label": "Decline",
+          "value": "DECLINE"
+        }
+      ],
+      "validate": {
+        "required": true
+      }
+    },
+    {
+      "id": "approved-cost",
+      "key": "approvedCostPln",
+      "label": "Approved repair cost (PLN, before deductible)",
+      "description": "Above 10,000 PLN a second adjuster confirms the assessment.",
+      "type": "number",
+      "decimalDigits": 2,
+      "validate": {
+        "required": true,
+        "min": 0
+      },
+      "conditional": {
+        "hide": "=decision != \"APPROVE\""
+      }
+    },
+    {
+      "id": "requested-documents",
+      "key": "requestedDocuments",
+      "label": "Documents to request from the policyholder",
+      "description": "The claim waits for them: reminder every 7 days, closed after 30 days without documents.",
+      "type": "textarea",
+      "validate": {
+        "required": true
+      },
+      "conditional": {
+        "hide": "=decision != \"REQUEST_DOCUMENTS\""
+      }
+    },
+    {
+      "id": "comment",
+      "key": "comment",
+      "label": "Comment for the claim file",
+      "type": "textarea"
+    }
+  ]
+}

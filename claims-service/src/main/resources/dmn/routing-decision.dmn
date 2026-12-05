@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+             id="routing-definitions"
+             name="Routing"
+             namespace="http://rolaconsulting.it/claims"
+             exporter="hand-written"
+             modeler:executionPlatform="Camunda Cloud"
+             modeler:executionPlatformVersion="8.10.0">
+
+  <!--
+    Who handles a covered claim: automatic fast-track settlement, an adjuster, an independent appraiser
+    first (then the adjuster), or the fraud check first (a separate service, through Kafka; then the adjuster). Hit policy FIRST. Money in grosze (ADR 0001): 500000 = 5,000 PLN.
+    The AI review only recommends: any of its signals sends the claim to a person, never to approval.
+  -->
+  <decision id="routing-decision" name="Routing">
+    <decisionTable id="routing-table" hitPolicy="FIRST">
+      <input id="input-signals" label="AI review signals">
+        <inputExpression id="input-signals-expression" typeRef="number">
+          <text>count(estimateReview.signals)</text>
+        </inputExpression>
+      </input>
+      <input id="input-damage-type" label="Damage type">
+        <inputExpression id="input-damage-type-expression" typeRef="string">
+          <text>damageType</text>
+        </inputExpression>
+      </input>
+      <input id="input-red-flags" label="Fraud red flags">
+        <inputExpression id="input-red-flags-expression" typeRef="boolean">
+          <text>damageType = "THEFT"
+or list contains(estimateReview.signals, "ALTERATION_SUSPECTED")
+or date(incidentDate) &lt; date(policy.validFrom) + duration("P30D")</text>
+        </inputExpression>
+      </input>
+      <input id="input-amount" label="Declared repair cost (grosze)">
+        <inputExpression id="input-amount-expression" typeRef="number">
+          <text>estimatedAmountMinor</text>
+        </inputExpression>
+      </input>
+      <output id="output-route" label="Route" name="route" typeRef="string" />
+
+      <rule id="rule-fraud-check">
+        <description>Theft, a suspected altered estimate or a claim within 30 days of the policy start: fraud check first</description>
+        <inputEntry id="rule-fraud-check-count"><text>-</text></inputEntry>
+        <inputEntry id="rule-fraud-check-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-fraud-check-flags"><text>true</text></inputEntry>
+        <inputEntry id="rule-fraud-check-amount"><text>-</text></inputEntry>
+        <outputEntry id="rule-fraud-check-route"><text>"FRAUD_CHECK"</text></outputEntry>
+      </rule>
+      <rule id="rule-expert-appraisal">
+        <description>Above 30,000 PLN an independent appraiser inspects the vehicle first, signals or not</description>
+        <inputEntry id="rule-expert-appraisal-count"><text>-</text></inputEntry>
+        <inputEntry id="rule-expert-appraisal-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-expert-appraisal-flags"><text>-</text></inputEntry>
+        <inputEntry id="rule-expert-appraisal-amount"><text>&gt; 3000000</text></inputEntry>
+        <outputEntry id="rule-expert-appraisal-route"><text>"EXPERT_APPRAISAL"</text></outputEntry>
+      </rule>
+      <rule id="rule-signals">
+        <description>The AI review raised something: a person looks at it</description>
+        <inputEntry id="rule-signals-count"><text>&gt; 0</text></inputEntry>
+        <inputEntry id="rule-signals-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-signals-flags"><text>-</text></inputEntry>
+        <inputEntry id="rule-signals-amount"><text>-</text></inputEntry>
+        <outputEntry id="rule-signals-route"><text>"ADJUSTER"</text></outputEntry>
+      </rule>
+      <rule id="rule-small">
+        <description>Small, clean claims are settled automatically</description>
+        <inputEntry id="rule-small-count"><text>-</text></inputEntry>
+        <inputEntry id="rule-small-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-small-flags"><text>-</text></inputEntry>
+        <inputEntry id="rule-small-amount"><text>&lt;= 500000</text></inputEntry>
+        <outputEntry id="rule-small-route"><text>"FAST_TRACK"</text></outputEntry>
+      </rule>
+      <rule id="rule-default">
+        <description>Everything else goes to an adjuster</description>
+        <inputEntry id="rule-default-count"><text>-</text></inputEntry>
+        <inputEntry id="rule-default-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-default-flags"><text>-</text></inputEntry>
+        <inputEntry id="rule-default-amount"><text>-</text></inputEntry>
+        <outputEntry id="rule-default-route"><text>"ADJUSTER"</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

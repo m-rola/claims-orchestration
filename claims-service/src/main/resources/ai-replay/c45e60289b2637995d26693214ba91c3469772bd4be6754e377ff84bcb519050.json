@@ -1,0 +1,23 @@
+{
+  "model": "fixture (hand-written, not a model answer)",
+  "promptVersion": "estimate-review-v1",
+  "recordedAt": "2026-12-05T00:00:00Z",
+  "extraction": {
+    "readable": true,
+    "workshopName": "Auto Serwis Przykładowy",
+    "documentDate": "2026-11-21",
+    "items": [
+      { "description": "Zderzak tylny", "amount": 2400.00 },
+      { "description": "Belka zderzaka tylnego", "amount": 1150.00 },
+      { "description": "Lampa tylna lewa", "amount": 1890.00 },
+      { "description": "Klapa bagażnika", "amount": 6300.00 },
+      { "description": "Lakierowanie (zderzak, klapa, błotnik)", "amount": 4200.00 },
+      { "description": "Robocizna blacharska i montaż", "amount": 2560.00 }
+    ],
+    "total": 18500.00,
+    "currency": "PLN",
+    "matchesDescription": true,
+    "alterationSuspected": false,
+    "rationale": "Rear bumper, tailgate and rear lamp repairs are consistent with being hit from behind. No sign of edited amounts."
+  }
+}

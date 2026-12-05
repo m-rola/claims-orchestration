@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+             id="coverage-definitions"
+             name="Coverage"
+             namespace="http://rolaconsulting.it/claims"
+             exporter="hand-written"
+             modeler:executionPlatform="Camunda Cloud"
+             modeler:executionPlatformVersion="8.10.0">
+
+  <!--
+    Is the reported damage covered by the policy?
+    Rules are checked top to bottom (hit policy FIRST); the first failed condition gives the decline reason.
+    Inputs come from process variables: policy (from load-policy), incidentDate, damageType, estimatedAmountMinor.
+    Money is in grosze (ADR 0001).
+  -->
+  <decision id="coverage-decision" name="Coverage">
+    <decisionTable id="coverage-table" hitPolicy="FIRST">
+      <input id="input-policy-found" label="Policy found">
+        <inputExpression id="input-policy-found-expression" typeRef="boolean">
+          <text>policy.found</text>
+        </inputExpression>
+      </input>
+      <input id="input-policy-active" label="Policy active on incident date">
+        <inputExpression id="input-policy-active-expression" typeRef="boolean">
+          <text>date(incidentDate) &gt;= date(policy.validFrom) and date(incidentDate) &lt;= date(policy.validTo)</text>
+        </inputExpression>
+      </input>
+      <input id="input-damage-covered" label="Damage type covered">
+        <inputExpression id="input-damage-covered-expression" typeRef="boolean">
+          <text>list contains(policy.coverages, damageType)</text>
+        </inputExpression>
+      </input>
+      <input id="input-above-deductible" label="Amount above deductible">
+        <inputExpression id="input-above-deductible-expression" typeRef="boolean">
+          <text>estimatedAmountMinor &gt; policy.deductibleMinor</text>
+        </inputExpression>
+      </input>
+      <output id="output-covered" label="Covered" name="covered" typeRef="boolean" />
+      <output id="output-decline-reason" label="Decline reason" name="declineReason" typeRef="string" />
+
+      <rule id="rule-policy-not-found">
+        <description>No such policy</description>
+        <inputEntry id="rule-policy-not-found-found"><text>false</text></inputEntry>
+        <inputEntry id="rule-policy-not-found-active"><text>-</text></inputEntry>
+        <inputEntry id="rule-policy-not-found-covered"><text>-</text></inputEntry>
+        <inputEntry id="rule-policy-not-found-deductible"><text>-</text></inputEntry>
+        <outputEntry id="rule-policy-not-found-out-covered"><text>false</text></outputEntry>
+        <outputEntry id="rule-policy-not-found-out-reason"><text>"POLICY_NOT_FOUND"</text></outputEntry>
+      </rule>
+      <rule id="rule-policy-not-active">
+        <description>Incident outside the policy period</description>
+        <inputEntry id="rule-policy-not-active-found"><text>-</text></inputEntry>
+        <inputEntry id="rule-policy-not-active-active"><text>false</text></inputEntry>
+        <inputEntry id="rule-policy-not-active-covered"><text>-</text></inputEntry>
+        <inputEntry id="rule-policy-not-active-deductible"><text>-</text></inputEntry>
+        <outputEntry id="rule-policy-not-active-out-covered"><text>false</text></outputEntry>
+        <outputEntry id="rule-policy-not-active-out-reason"><text>"POLICY_NOT_ACTIVE"</text></outputEntry>
+      </rule>
+      <rule id="rule-damage-not-covered">
+        <description>Damage type not in the policy's coverages</description>
+        <inputEntry id="rule-damage-not-covered-found"><text>-</text></inputEntry>
+        <inputEntry id="rule-damage-not-covered-active"><text>-</text></inputEntry>
+        <inputEntry id="rule-damage-not-covered-covered"><text>false</text></inputEntry>
+        <inputEntry id="rule-damage-not-covered-deductible"><text>-</text></inputEntry>
+        <outputEntry id="rule-damage-not-covered-out-covered"><text>false</text></outputEntry>
+        <outputEntry id="rule-damage-not-covered-out-reason"><text>"DAMAGE_NOT_COVERED"</text></outputEntry>
+      </rule>
+      <rule id="rule-below-deductible">
+        <description>Nothing to pay after the deductible</description>
+        <inputEntry id="rule-below-deductible-found"><text>-</text></inputEntry>
+        <inputEntry id="rule-below-deductible-active"><text>-</text></inputEntry>
+        <inputEntry id="rule-below-deductible-covered"><text>-</text></inputEntry>
+        <inputEntry id="rule-below-deductible-deductible"><text>false</text></inputEntry>
+        <outputEntry id="rule-below-deductible-out-covered"><text>false</text></outputEntry>
+        <outputEntry id="rule-below-deductible-out-reason"><text>"BELOW_DEDUCTIBLE"</text></outputEntry>
+      </rule>
+      <rule id="rule-covered">
+        <description>Covered</description>
+        <inputEntry id="rule-covered-found"><text>-</text></inputEntry>
+        <inputEntry id="rule-covered-active"><text>-</text></inputEntry>
+        <inputEntry id="rule-covered-covered"><text>-</text></inputEntry>
+        <inputEntry id="rule-covered-deductible"><text>-</text></inputEntry>
+        <outputEntry id="rule-covered-out-covered"><text>true</text></outputEntry>
+        <outputEntry id="rule-covered-out-reason"><text>null</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

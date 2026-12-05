@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: claims-service
+  mvc:
+    problemdetails:
+      enabled: true   # validation errors as RFC 9457 problem details
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+  datasource:
+    url: ${CLAIMS_DB_URL:jdbc:postgresql://localhost:5434/claims}
+    username: ${CLAIMS_DB_USER:claims}
+    password: ${CLAIMS_DB_PASSWORD:claims}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29094}
+    producer:
+      # the outbox relay waits for every send; idempotence keeps a retried send from duplicating it
+      acks: all
+      properties:
+        enable.idempotence: true
+  ai:
+    model:
+      # No chat model unless live AI is switched on: replay mode needs no provider and no API key.
+      chat: ${CLAIMS_AI_PROVIDER:none}
+      embedding: none
+      image: none
+      moderation: none
+      audio:
+        speech: none
+        transcription: none
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        model: ${OPENAI_MODEL:gpt-5.4-mini}
+
+server:
+  port: 8090
+
+claims:
+  documents:
+    directory: ${CLAIMS_DOCUMENTS_DIRECTORY:./data/documents}
+  ai:
+    # replay: recorded answers from ai-replay/ (default, offline) · live: a real model via Spring AI
+    mode: ${CLAIMS_AI_MODE:replay}
+    # live mode only: also save every answer as a replay recording here
+    record-directory: ${CLAIMS_AI_RECORD_DIRECTORY:}
+  events:
+    topic: claims.events
+    relay-interval: 500ms
+    batch-size: 100
+
+camunda:
+  client:
+    mode: self-managed
+    grpc-address: ${CAMUNDA_GRPC_ADDRESS:http://localhost:26500}
+    rest-address: ${CAMUNDA_REST_ADDRESS:http://localhost:8088}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

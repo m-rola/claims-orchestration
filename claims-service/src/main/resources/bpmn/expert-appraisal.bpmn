@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+                  id="expert-appraisal-definitions"
+                  targetNamespace="http://rolaconsulting.it/claims"
+                  exporter="hand-written"
+                  modeler:executionPlatform="Camunda Cloud"
+                  modeler:executionPlatformVersion="8.10.0">
+
+  <!--
+    Stage 2 (M6): independent appraisal, called from claim-handling for claims above 30,000 PLN.
+      order from an office on the panel -> wait for its report (API) -> evaluate (FEEL) -> back to the claim.
+    An office that misses the 7-day deadline is replaced; after two offices the claim goes back without an
+    appraisal and the adjuster decides. Input: claim data only (no variable propagation); output: appraisal.
+  -->
+  <bpmn:message id="message-appraisal-report-received" name="appraisal-report-received">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=claimNumber" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+
+  <bpmn:process id="expert-appraisal" name="Expert appraisal" isExecutable="true">
+    <bpmn:startEvent id="appraisal-requested" name="Appraisal requested">
+      <bpmn:outgoing>flow-to-assign-appraiser</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="assign-appraiser" name="Order appraisal">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+        <zeebe:taskDefinition type="assign-appraiser" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-assign-appraiser</bpmn:incoming>
+      <bpmn:incoming>flow-another-appraiser</bpmn:incoming>
+      <bpmn:outgoing>flow-to-wait-for-report</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:receiveTask id="wait-for-report" name="Wait for appraisal report" messageRef="message-appraisal-report-received">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-wait-for-report</bpmn:incoming>
+      <bpmn:outgoing>flow-to-evaluate</bpmn:outgoing>
+    </bpmn:receiveTask>
+
+    <bpmn:boundaryEvent id="appraiser-late" name="7 days" attachedToRef="wait-for-report">
+      <bpmn:outgoing>flow-to-another-appraiser-gateway</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="appraiser-late-timer">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P7D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+
+    <bpmn:exclusiveGateway id="another-appraiser-gateway" name="Second office?" default="flow-give-up">
+      <bpmn:incoming>flow-to-another-appraiser-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-another-appraiser</bpmn:outgoing>
+      <bpmn:outgoing>flow-give-up</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:scriptTask id="evaluate-appraisal" name="Evaluate appraisal">
+      <bpmn:extensionElements>
+        <zeebe:script expression="={status: &#34;DELIVERED&#34;, appraiser: appraiser, assessedCostMinor: appraisalReport.assessedCostMinor, totalLoss: appraisalReport.totalLoss, comment: appraisalReport.comment, report: appraisalReport.document, deviationPercent: if estimatedAmountMinor &gt; 0 then decimal((appraisalReport.assessedCostMinor - estimatedAmountMinor) / estimatedAmountMinor * 100, 1) else null}" resultVariable="appraisal" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-evaluate</bpmn:incoming>
+      <bpmn:outgoing>flow-to-appraisal-completed</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:endEvent id="appraisal-completed" name="Appraisal delivered">
+      <bpmn:incoming>flow-to-appraisal-completed</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:scriptTask id="record-no-appraisal" name="Record missing appraisal">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+        <zeebe:script expression="={status: &#34;NOT_DELIVERED&#34;, appraisersTried: appraisersTried}" resultVariable="appraisal" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-give-up</bpmn:incoming>
+      <bpmn:outgoing>flow-to-not-delivered</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:endEvent id="appraisal-not-delivered" name="No appraisal">
+      <bpmn:incoming>flow-to-not-delivered</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="flow-to-assign-appraiser" sourceRef="appraisal-requested" targetRef="assign-appraiser" />
+    <bpmn:sequenceFlow id="flow-to-wait-for-report" sourceRef="assign-appraiser" targetRef="wait-for-report" />
+    <bpmn:sequenceFlow id="flow-to-evaluate" name="Report received" sourceRef="wait-for-report" targetRef="evaluate-appraisal" />
+    <bpmn:sequenceFlow id="flow-to-appraisal-completed" sourceRef="evaluate-appraisal" targetRef="appraisal-completed" />
+    <bpmn:sequenceFlow id="flow-to-another-appraiser-gateway" sourceRef="appraiser-late" targetRef="another-appraiser-gateway" />
+    <bpmn:sequenceFlow id="flow-another-appraiser" name="Yes" sourceRef="another-appraiser-gateway" targetRef="assign-appraiser">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=count(appraisersTried) &lt; 2</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-give-up" name="No" sourceRef="another-appraiser-gateway" targetRef="record-no-appraisal" />
+    <bpmn:sequenceFlow id="flow-to-not-delivered" sourceRef="record-no-appraisal" targetRef="appraisal-not-delivered" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="expert-appraisal-diagram">
+    <bpmndi:BPMNPlane id="expert-appraisal-plane" bpmnElement="expert-appraisal">
+      <bpmndi:BPMNShape id="appraisal-requested-shape" bpmnElement="appraisal-requested">
+        <dc:Bounds x="152" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="126" y="225" width="88" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="assign-appraiser-shape" bpmnElement="assign-appraiser">
+        <dc:Bounds x="240" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wait-for-report-shape" bpmnElement="wait-for-report">
+        <dc:Bounds x="400" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="appraiser-late-shape" bpmnElement="appraiser-late">
+        <dc:Bounds x="432" y="222" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="474" y="252" width="34" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="another-appraiser-gateway-shape" bpmnElement="another-appraiser-gateway" isMarkerVisible="true">
+        <dc:Bounds x="425" y="305" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="410" y="362" width="80" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="evaluate-appraisal-shape" bpmnElement="evaluate-appraisal">
+        <dc:Bounds x="580" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="appraisal-completed-shape" bpmnElement="appraisal-completed">
+        <dc:Bounds x="752" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="724" y="225" width="92" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="record-no-appraisal-shape" bpmnElement="record-no-appraisal">
+        <dc:Bounds x="580" y="290" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="appraisal-not-delivered-shape" bpmnElement="appraisal-not-delivered">
+        <dc:Bounds x="752" y="312" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="738" y="355" width="64" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="flow-to-assign-appraiser-edge" bpmnElement="flow-to-assign-appraiser">
+        <di:waypoint x="188" y="200" /><di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-wait-for-report-edge" bpmnElement="flow-to-wait-for-report">
+        <di:waypoint x="340" y="200" /><di:waypoint x="400" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-evaluate-edge" bpmnElement="flow-to-evaluate">
+        <di:waypoint x="500" y="200" /><di:waypoint x="580" y="200" />
+        <bpmndi:BPMNLabel><dc:Bounds x="502" y="168" width="76" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-appraisal-completed-edge" bpmnElement="flow-to-appraisal-completed">
+        <di:waypoint x="680" y="200" /><di:waypoint x="752" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-another-appraiser-gateway-edge" bpmnElement="flow-to-another-appraiser-gateway">
+        <di:waypoint x="450" y="258" /><di:waypoint x="450" y="305" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-another-appraiser-edge" bpmnElement="flow-another-appraiser">
+        <di:waypoint x="425" y="330" /><di:waypoint x="290" y="330" /><di:waypoint x="290" y="240" />
+        <bpmndi:BPMNLabel><dc:Bounds x="350" y="312" width="20" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-give-up-edge" bpmnElement="flow-give-up">
+        <di:waypoint x="475" y="330" /><di:waypoint x="580" y="330" />
+        <bpmndi:BPMNLabel><dc:Bounds x="520" y="312" width="16" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-not-delivered-edge" bpmnElement="flow-to-not-delivered">
+        <di:waypoint x="680" y="330" /><di:waypoint x="752" y="330" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

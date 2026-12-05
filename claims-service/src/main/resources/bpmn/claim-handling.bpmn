@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+                  id="claim-handling-definitions"
+                  targetNamespace="http://rolaconsulting.it/claims"
+                  exporter="hand-written"
+                  modeler:executionPlatform="Camunda Cloud"
+                  modeler:executionPlatformVersion="8.10.0">
+
+  <!--
+    Stage 1 (M1-M5), stage 2 (M6: expert appraisal as a call activity above 30,000 PLN; M7: fraud check by another
+    service, through Kafka and a message back):
+      claim reported -> statutory deadline -> policy -> coverage (DMN) -> AI estimate review -> routing (DMN)
+      -> fast-track settlement, or [expert appraisal | fraud check ->] adjuster (form): approve (four-eyes above 10,000 PLN) / decline / request documents.
+    Missing documents: wait for the message, reminder every 7 days, closed after 30 days.
+    Art. 817 KC: payment within 30 days of the notification. Day 21 escalates to a team lead, day 30 records the breach.
+    Outcome end events terminate the instance, so open escalations and reminders end with the claim.
+    Money in grosze (ADR 0001). Four-eyes by task listeners (ADR 0003).
+    Domain events (M5, ADR 0005): execution listeners and the notification tasks run job type "publish-event",
+    which writes the step's event to the outbox; the relay publishes it to Kafka (claims.events).
+  -->
+  <bpmn:message id="message-documents-received" name="documents-received">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=claimNumber" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+
+  <bpmn:message id="message-fraud-check-completed" name="fraud-check-completed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=claimNumber" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+
+  <bpmn:process id="claim-handling" name="Claim handling" isExecutable="true">
+    <bpmn:startEvent id="claim-reported" name="Claim reported">
+      <bpmn:outgoing>flow-to-set-deadline</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:scriptTask id="set-deadline" name="Set statutory deadline">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+        <zeebe:script expression="=string(date(now() + duration(&#34;P30D&#34;)))" resultVariable="statutoryDeadline" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-set-deadline</bpmn:incoming>
+      <bpmn:outgoing>flow-to-load-policy</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:serviceTask id="load-policy" name="Load policy">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="load-policy" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-load-policy</bpmn:incoming>
+      <bpmn:outgoing>flow-to-check-coverage</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:businessRuleTask id="check-coverage" name="Check coverage">
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="coverage-decision" resultVariable="coverage" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-check-coverage</bpmn:incoming>
+      <bpmn:outgoing>flow-to-covered-gateway</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+
+    <bpmn:exclusiveGateway id="covered-gateway" name="Covered?" default="flow-not-covered">
+      <bpmn:incoming>flow-to-covered-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-covered</bpmn:outgoing>
+      <bpmn:outgoing>flow-not-covered</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="claim-declined" name="Claim declined">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-not-covered</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-declined-terminate" />
+    </bpmn:endEvent>
+
+    <bpmn:serviceTask id="review-estimate" name="Review estimate (AI)">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="review-estimate" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-covered</bpmn:incoming>
+      <bpmn:outgoing>flow-to-determine-route</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:businessRuleTask id="determine-route" name="Determine route">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+        <zeebe:calledDecision decisionId="routing-decision" resultVariable="route" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-determine-route</bpmn:incoming>
+      <bpmn:outgoing>flow-to-route-gateway</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+
+    <bpmn:exclusiveGateway id="route-gateway" name="Route" default="flow-adjuster">
+      <bpmn:incoming>flow-to-route-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-fast-track</bpmn:outgoing>
+      <bpmn:outgoing>flow-adjuster</bpmn:outgoing>
+      <bpmn:outgoing>flow-expert-appraisal</bpmn:outgoing>
+      <bpmn:outgoing>flow-fraud-check</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <!-- Stage 2: the fraud check is another service. It hears FraudCheckRequested on Kafka and answers with a message. -->
+    <bpmn:serviceTask id="request-fraud-check" name="Request fraud check">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="publish-event" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-fraud-check</bpmn:incoming>
+      <bpmn:outgoing>flow-to-wait-for-fraud-result</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:receiveTask id="wait-for-fraud-result" name="Wait for fraud check" messageRef="message-fraud-check-completed">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-wait-for-fraud-result</bpmn:incoming>
+      <bpmn:outgoing>flow-to-fraud-gateway</bpmn:outgoing>
+    </bpmn:receiveTask>
+
+    <bpmn:exclusiveGateway id="fraud-gateway" name="Fraud confirmed?" default="flow-fraud-cleared">
+      <bpmn:incoming>flow-to-fraud-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-fraud-confirmed</bpmn:outgoing>
+      <bpmn:outgoing>flow-fraud-cleared</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="claim-refused-fraud" name="Refused: fraud">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-fraud-confirmed</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-refused-fraud-terminate" />
+    </bpmn:endEvent>
+
+    <!-- Stage 2: a separate process, only claim data goes in and only the appraisal comes back -->
+    <bpmn:callActivity id="expert-appraisal" name="Expert appraisal">
+      <bpmn:extensionElements>
+        <zeebe:calledElement processId="expert-appraisal" propagateAllParentVariables="false" propagateAllChildVariables="false" />
+        <zeebe:ioMapping>
+          <zeebe:input source="=claimNumber" target="claimNumber" />
+          <zeebe:input source="=policyNumber" target="policyNumber" />
+          <zeebe:input source="=damageType" target="damageType" />
+          <zeebe:input source="=description" target="description" />
+          <zeebe:input source="=estimatedAmountMinor" target="estimatedAmountMinor" />
+          <zeebe:input source="=estimateDocument" target="estimateDocument" />
+          <zeebe:output source="=appraisal" target="appraisal" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-expert-appraisal</bpmn:incoming>
+      <bpmn:outgoing>flow-appraisal-done</bpmn:outgoing>
+    </bpmn:callActivity>
+
+    <bpmn:userTask id="assess-claim" name="Assess claim">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="assess-claim-form" />
+        <zeebe:assignmentDefinition candidateGroups="adjusters" />
+        <zeebe:taskSchedule dueDate="=date and time(date(statutoryDeadline), time(&#34;23:59:59@Europe/Warsaw&#34;))" />
+        <zeebe:taskListeners>
+          <zeebe:taskListener eventType="completing" type="record-assessor" retries="3" />
+        </zeebe:taskListeners>
+        <zeebe:ioMapping>
+          <zeebe:output source="={decision: decision, approvedCostMinor: if decision = &#34;APPROVE&#34; then round half up(approvedCostPln * 100, 0) else null, requestedDocuments: if decision = &#34;REQUEST_DOCUMENTS&#34; then requestedDocuments else null, comment: comment}" target="assessment" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-adjuster</bpmn:incoming>
+      <bpmn:incoming>flow-returned</bpmn:incoming>
+      <bpmn:incoming>flow-documents-received</bpmn:incoming>
+      <bpmn:incoming>flow-appraisal-done</bpmn:incoming>
+      <bpmn:incoming>flow-fraud-cleared</bpmn:incoming>
+      <bpmn:outgoing>flow-to-decision-gateway</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="decision-gateway" name="Decision" default="flow-rejected">
+      <bpmn:incoming>flow-to-decision-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-approved</bpmn:outgoing>
+      <bpmn:outgoing>flow-documents-needed</bpmn:outgoing>
+      <bpmn:outgoing>flow-rejected</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="claim-rejected" name="Claim rejected by adjuster">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-rejected</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-rejected-terminate" />
+    </bpmn:endEvent>
+
+    <bpmn:serviceTask id="request-documents" name="Request documents">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="publish-event" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-documents-needed</bpmn:incoming>
+      <bpmn:outgoing>flow-to-wait-for-documents</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:receiveTask id="wait-for-documents" name="Wait for documents" messageRef="message-documents-received">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="end" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+        <zeebe:ioMapping>
+          <zeebe:output source="=append(if receivedDocuments = null then [] else receivedDocuments, document)" target="receivedDocuments" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-wait-for-documents</bpmn:incoming>
+      <bpmn:outgoing>flow-documents-received</bpmn:outgoing>
+    </bpmn:receiveTask>
+
+    <bpmn:boundaryEvent id="documents-reminder" name="Every 7 days" cancelActivity="false" attachedToRef="wait-for-documents">
+      <bpmn:outgoing>flow-to-send-reminder</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="documents-reminder-timer">
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R3/P7D</bpmn:timeCycle>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+
+    <bpmn:serviceTask id="send-reminder" name="Send reminder">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="publish-event" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:output source="=if remindersSent = null then 1 else remindersSent + 1" target="remindersSent" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-send-reminder</bpmn:incoming>
+      <bpmn:outgoing>flow-to-reminder-sent</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="reminder-sent" name="Reminder sent">
+      <bpmn:incoming>flow-to-reminder-sent</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:boundaryEvent id="documents-overdue" name="30 days" attachedToRef="wait-for-documents">
+      <bpmn:outgoing>flow-to-abandoned</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="documents-overdue-timer">
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P30D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+
+    <bpmn:endEvent id="claim-abandoned" name="Closed: no documents">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-abandoned</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-abandoned-terminate" />
+    </bpmn:endEvent>
+
+    <bpmn:exclusiveGateway id="four-eyes-gateway" name="Above 10,000 PLN?" default="flow-below-threshold">
+      <bpmn:incoming>flow-approved</bpmn:incoming>
+      <bpmn:outgoing>flow-above-threshold</bpmn:outgoing>
+      <bpmn:outgoing>flow-below-threshold</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="confirm-assessment" name="Confirm assessment (four-eyes)">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="confirm-assessment-form" />
+        <zeebe:assignmentDefinition candidateGroups="adjusters" />
+        <zeebe:taskSchedule dueDate="=date and time(date(statutoryDeadline), time(&#34;23:59:59@Europe/Warsaw&#34;))" />
+        <zeebe:taskListeners>
+          <zeebe:taskListener eventType="completing" type="four-eyes-check" retries="3" />
+        </zeebe:taskListeners>
+        <zeebe:ioMapping>
+          <zeebe:output source="={result: confirmation, comment: confirmationComment}" target="confirmation" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-above-threshold</bpmn:incoming>
+      <bpmn:outgoing>flow-to-confirmed-gateway</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="confirmed-gateway" name="Confirmed?" default="flow-returned">
+      <bpmn:incoming>flow-to-confirmed-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-confirmed</bpmn:outgoing>
+      <bpmn:outgoing>flow-returned</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="calculate-settlement" name="Calculate settlement">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="calculate-settlement" retries="3" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-fast-track</bpmn:incoming>
+      <bpmn:incoming>flow-below-threshold</bpmn:incoming>
+      <bpmn:incoming>flow-confirmed</bpmn:incoming>
+      <bpmn:outgoing>flow-to-settled</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="claim-settled" name="Claim settled">
+      <bpmn:extensionElements>
+        <zeebe:executionListeners>
+          <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+        </zeebe:executionListeners>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-settled</bpmn:incoming>
+      <bpmn:terminateEventDefinition id="claim-settled-terminate" />
+    </bpmn:endEvent>
+
+    <!-- Art. 817 KC: escalate on day 21, record the breach on day 30. Both run alongside the claim. -->
+    <bpmn:subProcess id="deadline-escalation" name="Deadline escalation" triggeredByEvent="true">
+      <bpmn:startEvent id="day-21" name="21 days after report" isInterrupting="false">
+        <bpmn:outgoing>flow-to-review-overdue</bpmn:outgoing>
+        <bpmn:timerEventDefinition id="day-21-timer">
+          <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P21D</bpmn:timeDuration>
+        </bpmn:timerEventDefinition>
+      </bpmn:startEvent>
+      <bpmn:userTask id="review-overdue-claim" name="Review overdue claim">
+        <bpmn:extensionElements>
+          <zeebe:executionListeners>
+            <zeebe:executionListener eventType="start" type="publish-event" retries="3" />
+          </zeebe:executionListeners>
+          <zeebe:userTask />
+          <zeebe:formDefinition formId="review-overdue-claim-form" />
+          <zeebe:assignmentDefinition candidateGroups="team-leads" />
+          <zeebe:taskSchedule dueDate="=date and time(date(statutoryDeadline), time(&#34;23:59:59@Europe/Warsaw&#34;))" />
+          <zeebe:priority priority="90" />
+          <zeebe:ioMapping>
+            <zeebe:output source="=action" target="escalationAction" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+        <bpmn:incoming>flow-to-review-overdue</bpmn:incoming>
+        <bpmn:outgoing>flow-to-escalation-handled</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="escalation-handled" name="Escalation handled">
+        <bpmn:incoming>flow-to-escalation-handled</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="flow-to-review-overdue" sourceRef="day-21" targetRef="review-overdue-claim" />
+      <bpmn:sequenceFlow id="flow-to-escalation-handled" sourceRef="review-overdue-claim" targetRef="escalation-handled" />
+    </bpmn:subProcess>
+
+    <bpmn:subProcess id="deadline-breach" name="Deadline missed" triggeredByEvent="true">
+      <bpmn:startEvent id="day-30" name="30 days after report" isInterrupting="false">
+        <bpmn:outgoing>flow-to-record-breach</bpmn:outgoing>
+        <bpmn:timerEventDefinition id="day-30-timer">
+          <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P30D</bpmn:timeDuration>
+        </bpmn:timerEventDefinition>
+      </bpmn:startEvent>
+      <bpmn:serviceTask id="record-deadline-breach" name="Record deadline breach">
+        <bpmn:extensionElements>
+          <zeebe:taskDefinition type="publish-event" retries="3" />
+          <zeebe:ioMapping>
+            <zeebe:output source="=true" target="statutoryDeadlineMissed" />
+          </zeebe:ioMapping>
+        </bpmn:extensionElements>
+        <bpmn:incoming>flow-to-record-breach</bpmn:incoming>
+        <bpmn:outgoing>flow-to-breach-recorded</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="breach-recorded" name="Breach recorded">
+        <bpmn:incoming>flow-to-breach-recorded</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="flow-to-record-breach" sourceRef="day-30" targetRef="record-deadline-breach" />
+      <bpmn:sequenceFlow id="flow-to-breach-recorded" sourceRef="record-deadline-breach" targetRef="breach-recorded" />
+    </bpmn:subProcess>
+
+    <bpmn:sequenceFlow id="flow-to-set-deadline" sourceRef="claim-reported" targetRef="set-deadline" />
+    <bpmn:sequenceFlow id="flow-to-load-policy" sourceRef="set-deadline" targetRef="load-policy" />
+    <bpmn:sequenceFlow id="flow-to-check-coverage" sourceRef="load-policy" targetRef="check-coverage" />
+    <bpmn:sequenceFlow id="flow-to-covered-gateway" sourceRef="check-coverage" targetRef="covered-gateway" />
+    <bpmn:sequenceFlow id="flow-covered" name="Yes" sourceRef="covered-gateway" targetRef="review-estimate">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=coverage.covered</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-not-covered" name="No" sourceRef="covered-gateway" targetRef="claim-declined" />
+    <bpmn:sequenceFlow id="flow-to-determine-route" sourceRef="review-estimate" targetRef="determine-route" />
+    <bpmn:sequenceFlow id="flow-to-route-gateway" sourceRef="determine-route" targetRef="route-gateway" />
+    <bpmn:sequenceFlow id="flow-fast-track" name="Fast track" sourceRef="route-gateway" targetRef="calculate-settlement">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=route = "FAST_TRACK"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-adjuster" name="Adjuster" sourceRef="route-gateway" targetRef="assess-claim" />
+    <bpmn:sequenceFlow id="flow-expert-appraisal" name="Expert appraisal" sourceRef="route-gateway" targetRef="expert-appraisal">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=route = "EXPERT_APPRAISAL"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-appraisal-done" sourceRef="expert-appraisal" targetRef="assess-claim" />
+    <bpmn:sequenceFlow id="flow-fraud-check" name="Fraud check" sourceRef="route-gateway" targetRef="request-fraud-check">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=route = "FRAUD_CHECK"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-to-wait-for-fraud-result" sourceRef="request-fraud-check" targetRef="wait-for-fraud-result" />
+    <bpmn:sequenceFlow id="flow-to-fraud-gateway" sourceRef="wait-for-fraud-result" targetRef="fraud-gateway" />
+    <bpmn:sequenceFlow id="flow-fraud-confirmed" name="Yes" sourceRef="fraud-gateway" targetRef="claim-refused-fraud">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=fraudCheck.result = "CONFIRMED"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-fraud-cleared" name="No" sourceRef="fraud-gateway" targetRef="assess-claim" />
+    <bpmn:sequenceFlow id="flow-to-decision-gateway" sourceRef="assess-claim" targetRef="decision-gateway" />
+    <bpmn:sequenceFlow id="flow-approved" name="Approve" sourceRef="decision-gateway" targetRef="four-eyes-gateway">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=assessment.decision = "APPROVE"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-documents-needed" name="Request documents" sourceRef="decision-gateway" targetRef="request-documents">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=assessment.decision = "REQUEST_DOCUMENTS"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-rejected" name="Decline" sourceRef="decision-gateway" targetRef="claim-rejected" />
+    <bpmn:sequenceFlow id="flow-to-wait-for-documents" sourceRef="request-documents" targetRef="wait-for-documents" />
+    <bpmn:sequenceFlow id="flow-documents-received" name="Documents received" sourceRef="wait-for-documents" targetRef="assess-claim" />
+    <bpmn:sequenceFlow id="flow-to-send-reminder" sourceRef="documents-reminder" targetRef="send-reminder" />
+    <bpmn:sequenceFlow id="flow-to-reminder-sent" sourceRef="send-reminder" targetRef="reminder-sent" />
+    <bpmn:sequenceFlow id="flow-to-abandoned" sourceRef="documents-overdue" targetRef="claim-abandoned" />
+    <bpmn:sequenceFlow id="flow-above-threshold" name="Yes" sourceRef="four-eyes-gateway" targetRef="confirm-assessment">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=assessment.approvedCostMinor &gt; 1000000</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-below-threshold" name="No" sourceRef="four-eyes-gateway" targetRef="calculate-settlement" />
+    <bpmn:sequenceFlow id="flow-to-confirmed-gateway" sourceRef="confirm-assessment" targetRef="confirmed-gateway" />
+    <bpmn:sequenceFlow id="flow-confirmed" name="Confirm" sourceRef="confirmed-gateway" targetRef="calculate-settlement">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=confirmation.result = "CONFIRM"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-returned" name="Return" sourceRef="confirmed-gateway" targetRef="assess-claim" />
+    <bpmn:sequenceFlow id="flow-to-settled" sourceRef="calculate-settlement" targetRef="claim-settled" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="claim-handling-diagram">
+    <bpmndi:BPMNPlane id="claim-handling-plane" bpmnElement="claim-handling">
+      <!-- main line, y = 200 -->
+      <bpmndi:BPMNShape id="claim-reported-shape" bpmnElement="claim-reported">
+        <dc:Bounds x="152" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="134" y="225" width="73" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="set-deadline-shape" bpmnElement="set-deadline">
+        <dc:Bounds x="240" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="load-policy-shape" bpmnElement="load-policy">
+        <dc:Bounds x="400" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="check-coverage-shape" bpmnElement="check-coverage">
+        <dc:Bounds x="560" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="covered-gateway-shape" bpmnElement="covered-gateway" isMarkerVisible="true">
+        <dc:Bounds x="715" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="715" y="145" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-declined-shape" bpmnElement="claim-declined">
+        <dc:Bounds x="722" y="312" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="703" y="355" width="74" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="review-estimate-shape" bpmnElement="review-estimate">
+        <dc:Bounds x="820" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="determine-route-shape" bpmnElement="determine-route">
+        <dc:Bounds x="980" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="route-gateway-shape" bpmnElement="route-gateway" isMarkerVisible="true">
+        <dc:Bounds x="1135" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1145" y="145" width="30" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="calculate-settlement-shape" bpmnElement="calculate-settlement">
+        <dc:Bounds x="1820" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-settled-shape" bpmnElement="claim-settled">
+        <dc:Bounds x="1982" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1967" y="225" width="66" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNShape id="expert-appraisal-shape" bpmnElement="expert-appraisal">
+        <dc:Bounds x="1220" y="20" width="100" height="80" />
+      </bpmndi:BPMNShape>
+
+      <!-- fraud check line, y = -80 -->
+      <bpmndi:BPMNShape id="request-fraud-check-shape" bpmnElement="request-fraud-check">
+        <dc:Bounds x="1220" y="-120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wait-for-fraud-result-shape" bpmnElement="wait-for-fraud-result">
+        <dc:Bounds x="1380" y="-120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="fraud-gateway-shape" bpmnElement="fraud-gateway" isMarkerVisible="true">
+        <dc:Bounds x="1535" y="-105" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1515" y="-130" width="90" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-refused-fraud-shape" bpmnElement="claim-refused-fraud">
+        <dc:Bounds x="1642" y="-98" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1624" y="-55" width="72" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- adjuster line, y = 360 -->
+      <bpmndi:BPMNShape id="assess-claim-shape" bpmnElement="assess-claim">
+        <dc:Bounds x="1220" y="320" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="decision-gateway-shape" bpmnElement="decision-gateway" isMarkerVisible="true">
+        <dc:Bounds x="1375" y="335" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1432" y="390" width="44" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-rejected-shape" bpmnElement="claim-rejected">
+        <dc:Bounds x="1382" y="252" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1424" y="256" width="88" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="four-eyes-gateway-shape" bpmnElement="four-eyes-gateway" isMarkerVisible="true">
+        <dc:Bounds x="1475" y="335" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1456" y="305" width="88" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="confirm-assessment-shape" bpmnElement="confirm-assessment">
+        <dc:Bounds x="1550" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="confirmed-gateway-shape" bpmnElement="confirmed-gateway" isMarkerVisible="true">
+        <dc:Bounds x="1695" y="415" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1686" y="472" width="70" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- missing documents, y = 720 -->
+      <bpmndi:BPMNShape id="request-documents-shape" bpmnElement="request-documents">
+        <dc:Bounds x="1350" y="680" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="wait-for-documents-shape" bpmnElement="wait-for-documents">
+        <dc:Bounds x="1180" y="680" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="documents-reminder-shape" bpmnElement="documents-reminder">
+        <dc:Bounds x="1192" y="742" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1140" y="785" width="62" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send-reminder-shape" bpmnElement="send-reminder">
+        <dc:Bounds x="1060" y="800" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reminder-sent-shape" bpmnElement="reminder-sent">
+        <dc:Bounds x="982" y="822" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="964" y="865" width="72" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="documents-overdue-shape" bpmnElement="documents-overdue">
+        <dc:Bounds x="1252" y="742" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1294" y="772" width="40" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="claim-abandoned-shape" bpmnElement="claim-abandoned">
+        <dc:Bounds x="1252" y="842" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1294" y="853" width="106" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- event subprocesses -->
+      <bpmndi:BPMNShape id="deadline-escalation-shape" bpmnElement="deadline-escalation" isExpanded="true">
+        <dc:Bounds x="152" y="940" width="440" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="day-21-shape" bpmnElement="day-21">
+        <dc:Bounds x="192" y="1002" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="168" y="1045" width="84" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="review-overdue-claim-shape" bpmnElement="review-overdue-claim">
+        <dc:Bounds x="300" y="980" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="escalation-handled-shape" bpmnElement="escalation-handled">
+        <dc:Bounds x="482" y="1002" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="456" y="1045" width="88" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="deadline-breach-shape" bpmnElement="deadline-breach" isExpanded="true">
+        <dc:Bounds x="640" y="940" width="440" height="160" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="day-30-shape" bpmnElement="day-30">
+        <dc:Bounds x="680" y="1002" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="656" y="1045" width="84" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="record-deadline-breach-shape" bpmnElement="record-deadline-breach">
+        <dc:Bounds x="788" y="980" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="breach-recorded-shape" bpmnElement="breach-recorded">
+        <dc:Bounds x="970" y="1002" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="948" y="1045" width="80" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <!-- edges -->
+      <bpmndi:BPMNEdge id="flow-to-set-deadline-edge" bpmnElement="flow-to-set-deadline">
+        <di:waypoint x="188" y="200" /><di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-load-policy-edge" bpmnElement="flow-to-load-policy">
+        <di:waypoint x="340" y="200" /><di:waypoint x="400" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-check-coverage-edge" bpmnElement="flow-to-check-coverage">
+        <di:waypoint x="500" y="200" /><di:waypoint x="560" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-covered-gateway-edge" bpmnElement="flow-to-covered-gateway">
+        <di:waypoint x="660" y="200" /><di:waypoint x="715" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-covered-edge" bpmnElement="flow-covered">
+        <di:waypoint x="765" y="200" /><di:waypoint x="820" y="200" />
+        <bpmndi:BPMNLabel><dc:Bounds x="780" y="182" width="20" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-not-covered-edge" bpmnElement="flow-not-covered">
+        <di:waypoint x="740" y="225" /><di:waypoint x="740" y="312" />
+        <bpmndi:BPMNLabel><dc:Bounds x="748" y="260" width="16" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-determine-route-edge" bpmnElement="flow-to-determine-route">
+        <di:waypoint x="920" y="200" /><di:waypoint x="980" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-route-gateway-edge" bpmnElement="flow-to-route-gateway">
+        <di:waypoint x="1080" y="200" /><di:waypoint x="1135" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-fast-track-edge" bpmnElement="flow-fast-track">
+        <di:waypoint x="1185" y="200" /><di:waypoint x="1820" y="200" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1200" y="182" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-adjuster-edge" bpmnElement="flow-adjuster">
+        <di:waypoint x="1160" y="225" /><di:waypoint x="1160" y="360" /><di:waypoint x="1220" y="360" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1168" y="280" width="44" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-expert-appraisal-edge" bpmnElement="flow-expert-appraisal">
+        <di:waypoint x="1160" y="175" /><di:waypoint x="1160" y="60" /><di:waypoint x="1220" y="60" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1086" y="100" width="66" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-appraisal-done-edge" bpmnElement="flow-appraisal-done">
+        <di:waypoint x="1300" y="100" /><di:waypoint x="1300" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-fraud-check-edge" bpmnElement="flow-fraud-check">
+        <di:waypoint x="1160" y="175" /><di:waypoint x="1160" y="-80" /><di:waypoint x="1220" y="-80" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1094" y="-60" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-wait-for-fraud-result-edge" bpmnElement="flow-to-wait-for-fraud-result">
+        <di:waypoint x="1320" y="-80" /><di:waypoint x="1380" y="-80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-fraud-gateway-edge" bpmnElement="flow-to-fraud-gateway">
+        <di:waypoint x="1480" y="-80" /><di:waypoint x="1535" y="-80" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-fraud-confirmed-edge" bpmnElement="flow-fraud-confirmed">
+        <di:waypoint x="1585" y="-80" /><di:waypoint x="1642" y="-80" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1598" y="-98" width="20" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-fraud-cleared-edge" bpmnElement="flow-fraud-cleared">
+        <di:waypoint x="1560" y="-55" /><di:waypoint x="1560" y="140" /><di:waypoint x="1310" y="140" /><di:waypoint x="1310" y="320" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1566" y="40" width="16" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-decision-gateway-edge" bpmnElement="flow-to-decision-gateway">
+        <di:waypoint x="1320" y="360" /><di:waypoint x="1375" y="360" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-approved-edge" bpmnElement="flow-approved">
+        <di:waypoint x="1425" y="360" /><di:waypoint x="1475" y="360" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1424" y="342" width="50" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-rejected-edge" bpmnElement="flow-rejected">
+        <di:waypoint x="1400" y="335" /><di:waypoint x="1400" y="288" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1350" y="305" width="38" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-documents-needed-edge" bpmnElement="flow-documents-needed">
+        <di:waypoint x="1400" y="385" /><di:waypoint x="1400" y="680" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1408" y="600" width="60" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-wait-for-documents-edge" bpmnElement="flow-to-wait-for-documents">
+        <di:waypoint x="1350" y="720" /><di:waypoint x="1280" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-documents-received-edge" bpmnElement="flow-documents-received">
+        <di:waypoint x="1230" y="680" /><di:waypoint x="1230" y="400" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1150" y="600" width="72" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-send-reminder-edge" bpmnElement="flow-to-send-reminder">
+        <di:waypoint x="1210" y="778" /><di:waypoint x="1210" y="840" /><di:waypoint x="1160" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-reminder-sent-edge" bpmnElement="flow-to-reminder-sent">
+        <di:waypoint x="1060" y="840" /><di:waypoint x="1018" y="840" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-abandoned-edge" bpmnElement="flow-to-abandoned">
+        <di:waypoint x="1270" y="778" /><di:waypoint x="1270" y="842" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-below-threshold-edge" bpmnElement="flow-below-threshold">
+        <di:waypoint x="1525" y="360" /><di:waypoint x="1850" y="360" /><di:waypoint x="1850" y="240" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1600" y="342" width="16" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-above-threshold-edge" bpmnElement="flow-above-threshold">
+        <di:waypoint x="1500" y="385" /><di:waypoint x="1500" y="440" /><di:waypoint x="1550" y="440" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1506" y="420" width="20" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-confirmed-gateway-edge" bpmnElement="flow-to-confirmed-gateway">
+        <di:waypoint x="1650" y="440" /><di:waypoint x="1695" y="440" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-confirmed-edge" bpmnElement="flow-confirmed">
+        <di:waypoint x="1745" y="440" /><di:waypoint x="1880" y="440" /><di:waypoint x="1880" y="240" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1760" y="422" width="40" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-returned-edge" bpmnElement="flow-returned">
+        <di:waypoint x="1720" y="465" /><di:waypoint x="1720" y="560" /><di:waypoint x="1270" y="560" /><di:waypoint x="1270" y="400" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1480" y="542" width="34" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-settled-edge" bpmnElement="flow-to-settled">
+        <di:waypoint x="1920" y="200" /><di:waypoint x="1982" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-review-overdue-edge" bpmnElement="flow-to-review-overdue">
+        <di:waypoint x="228" y="1020" /><di:waypoint x="300" y="1020" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-escalation-handled-edge" bpmnElement="flow-to-escalation-handled">
+        <di:waypoint x="400" y="1020" /><di:waypoint x="482" y="1020" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-record-breach-edge" bpmnElement="flow-to-record-breach">
+        <di:waypoint x="716" y="1020" /><di:waypoint x="788" y="1020" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-breach-recorded-edge" bpmnElement="flow-to-breach-recorded">
+        <di:waypoint x="888" y="1020" /><di:waypoint x="970" y="1020" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

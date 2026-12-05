@@ -1,0 +1,20 @@
+{
+  "model": "fixture (hand-written, not a model answer)",
+  "promptVersion": "estimate-review-v1",
+  "recordedAt": "2026-12-05T00:00:00Z",
+  "extraction": {
+    "readable": true,
+    "workshopName": "Auto Serwis Przykładowy",
+    "documentDate": "2026-11-22",
+    "items": [
+      { "description": "Reflektor przedni prawy LED", "amount": 2380.00 },
+      { "description": "Zderzak przedni — naprawa i lakierowanie", "amount": 1240.00 },
+      { "description": "Robocizna", "amount": 360.00 }
+    ],
+    "total": 3980.00,
+    "currency": "PLN",
+    "matchesDescription": false,
+    "alterationSuspected": false,
+    "rationale": "The estimate repairs a front headlamp and front bumper, while the claim reports windscreen damage. The document itself shows no sign of editing."
+  }
+}

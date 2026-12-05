@@ -1,0 +1,32 @@
+{
+  "id": "confirm-assessment-form",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": { "name": "hand-written", "version": "1" },
+  "schemaVersion": 18,
+  "components": [
+    {
+      "id": "assessment-summary",
+      "type": "text",
+      "text": "=\"### Confirm assessment of claim \" + claimNumber + \"\\n\\nAssessed by **\" + assessedBy + \"**: approve repair cost **\" + string(assessment.approvedCostMinor / 100) + \" PLN**\\n\\n> \" + (if assessment.comment = null then \"(no comment)\" else assessment.comment) + \"\\n\\nFour-eyes: you cannot confirm an assessment you made yourself.\""
+    },
+    {
+      "id": "confirmation",
+      "key": "confirmation",
+      "label": "Confirmation",
+      "type": "radio",
+      "values": [
+        { "label": "Confirm", "value": "CONFIRM" },
+        { "label": "Return to the adjuster", "value": "RETURN" }
+      ],
+      "validate": { "required": true }
+    },
+    {
+      "id": "confirmation-comment",
+      "key": "confirmationComment",
+      "label": "Comment",
+      "type": "textarea"
+    }
+  ]
+}

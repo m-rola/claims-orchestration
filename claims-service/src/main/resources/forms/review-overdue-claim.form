@@ -1,0 +1,23 @@
+{
+  "id": "review-overdue-claim-form",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": { "name": "hand-written", "version": "1" },
+  "schemaVersion": 18,
+  "components": [
+    {
+      "id": "overdue-summary",
+      "type": "text",
+      "text": "=\"### Claim \" + claimNumber + \" is still open after 21 days\\n\\nThe insurer must pay within 30 days of the notification (art. 817 KC). Deadline: **\" + statutoryDeadline + \"**\\n\\nPolicy \" + policyNumber + \" · \" + damageType + \" · declared \" + string(estimatedAmountMinor / 100) + \" PLN\\n\\nOpen the claim in Operate to see where it waits.\""
+    },
+    {
+      "id": "action",
+      "key": "action",
+      "label": "What you did",
+      "description": "E.g. reassigned to another adjuster, called the policyholder, paid the undisputed part.",
+      "type": "textarea",
+      "validate": { "required": true }
+    }
+  ]
+}
