@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="https://www.omg.org/spec/DMN/20191111/MODEL/"
+             xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+             id="fraud-scoring-definitions"
+             name="Fraud scoring"
+             namespace="http://rolaconsulting.it/fraud"
+             exporter="hand-written"
+             modeler:executionPlatform="Camunda Cloud"
+             modeler:executionPlatformVersion="8.10.0">
+
+  <!--
+    Fraud indicators of a claim, each with points. Hit policy COLLECT: every matching rule counts;
+    the process adds the points up. 50 or more goes to an investigator.
+    Inputs come from the FraudCheckRequested event. Money in grosze.
+  -->
+  <decision id="fraud-scoring" name="Fraud scoring">
+    <decisionTable id="fraud-scoring-table" hitPolicy="COLLECT">
+      <input id="input-damage-type" label="Damage type">
+        <inputExpression id="input-damage-type-expression" typeRef="string">
+          <text>damageType</text>
+        </inputExpression>
+      </input>
+      <input id="input-days" label="Days from policy start to incident">
+        <inputExpression id="input-days-expression" typeRef="number">
+          <text>(date(incidentDate) - date(policyValidFrom)).days</text>
+        </inputExpression>
+      </input>
+      <input id="input-altered" label="AI suspects an altered estimate">
+        <inputExpression id="input-altered-expression" typeRef="boolean">
+          <text>list contains(signals, "ALTERATION_SUSPECTED")</text>
+        </inputExpression>
+      </input>
+      <input id="input-high-no-estimate" label="Above 30,000 PLN without an estimate">
+        <inputExpression id="input-high-no-estimate-expression" typeRef="boolean">
+          <text>estimatedAmountMinor &gt; 3000000 and estimateAttached = false</text>
+        </inputExpression>
+      </input>
+      <output id="output-reason" label="Indicator" name="reason" typeRef="string" />
+      <output id="output-points" label="Points" name="points" typeRef="number" />
+
+      <rule id="rule-theft">
+        <inputEntry id="rule-theft-type"><text>"THEFT"</text></inputEntry>
+        <inputEntry id="rule-theft-days"><text>-</text></inputEntry>
+        <inputEntry id="rule-theft-altered"><text>-</text></inputEntry>
+        <inputEntry id="rule-theft-high"><text>-</text></inputEntry>
+        <outputEntry id="rule-theft-reason"><text>"THEFT"</text></outputEntry>
+        <outputEntry id="rule-theft-points"><text>30</text></outputEntry>
+      </rule>
+      <rule id="rule-early-claim">
+        <description>Incident within 30 days of the policy start</description>
+        <inputEntry id="rule-early-claim-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-early-claim-days"><text>&lt; 30</text></inputEntry>
+        <inputEntry id="rule-early-claim-altered"><text>-</text></inputEntry>
+        <inputEntry id="rule-early-claim-high"><text>-</text></inputEntry>
+        <outputEntry id="rule-early-claim-reason"><text>"EARLY_CLAIM"</text></outputEntry>
+        <outputEntry id="rule-early-claim-points"><text>40</text></outputEntry>
+      </rule>
+      <rule id="rule-altered-estimate">
+        <inputEntry id="rule-altered-estimate-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-altered-estimate-days"><text>-</text></inputEntry>
+        <inputEntry id="rule-altered-estimate-altered"><text>true</text></inputEntry>
+        <inputEntry id="rule-altered-estimate-high"><text>-</text></inputEntry>
+        <outputEntry id="rule-altered-estimate-reason"><text>"ALTERED_ESTIMATE"</text></outputEntry>
+        <outputEntry id="rule-altered-estimate-points"><text>50</text></outputEntry>
+      </rule>
+      <rule id="rule-high-no-estimate">
+        <inputEntry id="rule-high-no-estimate-type"><text>-</text></inputEntry>
+        <inputEntry id="rule-high-no-estimate-days"><text>-</text></inputEntry>
+        <inputEntry id="rule-high-no-estimate-altered"><text>-</text></inputEntry>
+        <inputEntry id="rule-high-no-estimate-high"><text>true</text></inputEntry>
+        <outputEntry id="rule-high-no-estimate-reason"><text>"HIGH_AMOUNT_NO_ESTIMATE"</text></outputEntry>
+        <outputEntry id="rule-high-no-estimate-points"><text>20</text></outputEntry>
+      </rule>
+    </decisionTable>
+  </decision>
+</definitions>

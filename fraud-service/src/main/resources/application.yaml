@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: fraud-service
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29094}
+    consumer:
+      # a new consumer group starts from the oldest event: requests made while the service was down are handled
+      auto-offset-reset: earliest
+
+server:
+  port: 8091
+
+fraud:
+  claims-events-topic: claims.events
+  # how long the result waits for the claim to open its subscription
+  result-time-to-live: P1D
+
+camunda:
+  client:
+    mode: self-managed
+    grpc-address: ${CAMUNDA_GRPC_ADDRESS:http://localhost:26500}
+    rest-address: ${CAMUNDA_REST_ADDRESS:http://localhost:8088}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

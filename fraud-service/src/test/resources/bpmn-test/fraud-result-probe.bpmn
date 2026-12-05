@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Test only: stands in for the claim process waiting for the fraud check result. -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  id="fraud-result-probe-definitions" targetNamespace="http://rolaconsulting.it/fraud/test">
+  <bpmn:message id="message-fraud-check-completed" name="fraud-check-completed">
+    <bpmn:extensionElements>
+      <zeebe:subscription correlationKey="=claimNumber" />
+    </bpmn:extensionElements>
+  </bpmn:message>
+  <bpmn:process id="fraud-result-probe" isExecutable="true">
+    <bpmn:startEvent id="probe-start"><bpmn:outgoing>f1</bpmn:outgoing></bpmn:startEvent>
+    <bpmn:receiveTask id="wait-for-fraud-result" messageRef="message-fraud-check-completed">
+      <bpmn:incoming>f1</bpmn:incoming><bpmn:outgoing>f2</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:endEvent id="probe-end"><bpmn:incoming>f2</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f1" sourceRef="probe-start" targetRef="wait-for-fraud-result" />
+    <bpmn:sequenceFlow id="f2" sourceRef="wait-for-fraud-result" targetRef="probe-end" />
+  </bpmn:process>
+</bpmn:definitions>

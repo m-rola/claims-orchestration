@@ -1,0 +1,33 @@
+{
+  "id": "investigate-claim-form",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": { "name": "hand-written", "version": "1" },
+  "schemaVersion": 18,
+  "components": [
+    {
+      "id": "summary",
+      "type": "text",
+      "text": "=\"### Fraud check: claim \" + claimNumber + \"\\n\\nPolicy **\" + policyNumber + \"** (from \" + policyValidFrom + \") · \" + damageType + \" · incident \" + incidentDate + \"\\n\\n> \" + description + \"\\n\\nDeclared cost: **\" + string(estimatedAmountMinor / 100) + \" PLN** · estimate attached: \" + string(estimateAttached) + \"\\n\\n#### Score \" + string(fraudAssessment.score) + \"\\n\\n\" + string join(fraudAssessment.reasons, \", \")"
+    },
+    {
+      "id": "result",
+      "key": "investigationResult",
+      "label": "Result",
+      "type": "radio",
+      "values": [
+        { "label": "Cleared: continue with the claim", "value": "CLEARED" },
+        { "label": "Fraud confirmed: refuse the claim", "value": "CONFIRMED" }
+      ],
+      "validate": { "required": true }
+    },
+    {
+      "id": "notes",
+      "key": "investigationNotes",
+      "label": "Findings (sent to the claim file)",
+      "type": "textarea",
+      "validate": { "required": true }
+    }
+  ]
+}

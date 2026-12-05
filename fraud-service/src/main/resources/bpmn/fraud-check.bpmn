@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+                  xmlns:modeler="http://camunda.org/schema/modeler/1.0"
+                  id="fraud-check-definitions"
+                  targetNamespace="http://rolaconsulting.it/fraud"
+                  exporter="hand-written"
+                  modeler:executionPlatform="Camunda Cloud"
+                  modeler:executionPlatformVersion="8.10.0">
+
+  <!--
+    Stage 2 (M7): fraud check, deployed and run by fraud-service.
+    Started by the message published for a FraudCheckRequested event from Kafka (message id = event id), not by
+    the claim process. Scores the indicators (DMN, COLLECT); 50 points or more goes to an investigator.
+    The result goes back to the claim as the message fraud-check-completed, correlated by claim number.
+  -->
+  <bpmn:message id="message-fraud-check-requested" name="fraud-check-requested" />
+
+  <bpmn:process id="fraud-check" name="Fraud check" isExecutable="true">
+    <bpmn:startEvent id="fraud-check-requested" name="Fraud check requested">
+      <bpmn:outgoing>flow-to-score</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="fraud-check-requested-definition" messageRef="message-fraud-check-requested" />
+    </bpmn:startEvent>
+
+    <bpmn:businessRuleTask id="score-claim" name="Score indicators">
+      <bpmn:extensionElements>
+        <zeebe:calledDecision decisionId="fraud-scoring" resultVariable="indicators" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-score</bpmn:incoming>
+      <bpmn:outgoing>flow-to-sum</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+
+    <bpmn:scriptTask id="sum-score" name="Add up the score">
+      <bpmn:extensionElements>
+        <zeebe:script expression="=if indicators = null or count(indicators) = 0 then {score: 0, reasons: []} else {score: sum(indicators.points), reasons: indicators.reason}" resultVariable="fraudAssessment" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-to-sum</bpmn:incoming>
+      <bpmn:outgoing>flow-to-investigate-gateway</bpmn:outgoing>
+    </bpmn:scriptTask>
+
+    <bpmn:exclusiveGateway id="investigate-gateway" name="Score 50 or more?" default="flow-low-score">
+      <bpmn:incoming>flow-to-investigate-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-high-score</bpmn:outgoing>
+      <bpmn:outgoing>flow-low-score</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="investigate-claim" name="Investigate claim">
+      <bpmn:extensionElements>
+        <zeebe:userTask />
+        <zeebe:formDefinition formId="investigate-claim-form" />
+        <zeebe:assignmentDefinition candidateGroups="fraud-investigators" />
+        <zeebe:taskListeners>
+          <zeebe:taskListener eventType="completing" type="record-investigator" retries="3" />
+        </zeebe:taskListeners>
+        <zeebe:ioMapping>
+          <zeebe:output source="={result: investigationResult, notes: investigationNotes}" target="investigation" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-high-score</bpmn:incoming>
+      <bpmn:outgoing>flow-investigated</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:serviceTask id="report-result" name="Report result to the claim">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="report-fraud-result" retries="3" />
+        <zeebe:ioMapping>
+          <zeebe:input source="={result: if investigation = null then &#34;CLEARED&#34; else investigation.result, score: fraudAssessment.score, reasons: fraudAssessment.reasons, notes: if investigation = null then null else investigation.notes, investigatedBy: investigatedBy}" target="fraudCheck" />
+        </zeebe:ioMapping>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-low-score</bpmn:incoming>
+      <bpmn:incoming>flow-investigated</bpmn:incoming>
+      <bpmn:outgoing>flow-to-reported</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="result-reported" name="Result reported">
+      <bpmn:incoming>flow-to-reported</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="flow-to-score" sourceRef="fraud-check-requested" targetRef="score-claim" />
+    <bpmn:sequenceFlow id="flow-to-sum" sourceRef="score-claim" targetRef="sum-score" />
+    <bpmn:sequenceFlow id="flow-to-investigate-gateway" sourceRef="sum-score" targetRef="investigate-gateway" />
+    <bpmn:sequenceFlow id="flow-high-score" name="Yes" sourceRef="investigate-gateway" targetRef="investigate-claim">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">=fraudAssessment.score &gt;= 50</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-low-score" name="No: cleared" sourceRef="investigate-gateway" targetRef="report-result" />
+    <bpmn:sequenceFlow id="flow-investigated" sourceRef="investigate-claim" targetRef="report-result" />
+    <bpmn:sequenceFlow id="flow-to-reported" sourceRef="report-result" targetRef="result-reported" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="fraud-check-diagram">
+    <bpmndi:BPMNPlane id="fraud-check-plane" bpmnElement="fraud-check">
+      <bpmndi:BPMNShape id="fraud-check-requested-shape" bpmnElement="fraud-check-requested">
+        <dc:Bounds x="152" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="128" y="225" width="84" height="27" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="score-claim-shape" bpmnElement="score-claim">
+        <dc:Bounds x="240" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sum-score-shape" bpmnElement="sum-score">
+        <dc:Bounds x="400" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="investigate-gateway-shape" bpmnElement="investigate-gateway" isMarkerVisible="true">
+        <dc:Bounds x="555" y="175" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="535" y="145" width="90" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="investigate-claim-shape" bpmnElement="investigate-claim">
+        <dc:Bounds x="660" y="280" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="report-result-shape" bpmnElement="report-result">
+        <dc:Bounds x="820" y="160" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="result-reported-shape" bpmnElement="result-reported">
+        <dc:Bounds x="982" y="182" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="962" y="225" width="76" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="flow-to-score-edge" bpmnElement="flow-to-score">
+        <di:waypoint x="188" y="200" /><di:waypoint x="240" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-sum-edge" bpmnElement="flow-to-sum">
+        <di:waypoint x="340" y="200" /><di:waypoint x="400" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-investigate-gateway-edge" bpmnElement="flow-to-investigate-gateway">
+        <di:waypoint x="500" y="200" /><di:waypoint x="555" y="200" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-high-score-edge" bpmnElement="flow-high-score">
+        <di:waypoint x="580" y="225" /><di:waypoint x="580" y="320" /><di:waypoint x="660" y="320" />
+        <bpmndi:BPMNLabel><dc:Bounds x="588" y="260" width="20" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-low-score-edge" bpmnElement="flow-low-score">
+        <di:waypoint x="605" y="200" /><di:waypoint x="820" y="200" />
+        <bpmndi:BPMNLabel><dc:Bounds x="680" y="182" width="58" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-investigated-edge" bpmnElement="flow-investigated">
+        <di:waypoint x="760" y="320" /><di:waypoint x="870" y="320" /><di:waypoint x="870" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-reported-edge" bpmnElement="flow-to-reported">
+        <di:waypoint x="920" y="200" /><di:waypoint x="982" y="200" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
