@@ -7,9 +7,10 @@ A multi-process insurance claims system on **Camunda 8**, and a worked example o
 
 [![CI](https://github.com/m-rola/claims-orchestration/actions/workflows/ci.yml/badge.svg)](https://github.com/m-rola/claims-orchestration/actions/workflows/ci.yml)
 
-Status: **stages 1–2 done** — three processes, two services, one Camunda 8.10 cluster, runnable with one
-command. Next (stage 3): a payment process on Camunda 7.24 running alongside through Kafka, then migrated to
-Camunda 8 with its running instances. Plan: [docs/spec.md](docs/spec.md).
+Status: **stage 3 in progress** — four processes in three services: three on a Camunda 8.10 cluster, and the
+payout on **Camunda 7.24** running alongside, through Kafka — the state most companies are in mid-migration.
+Runnable with one command. Next: migrating the payout to Camunda 8 with its running instances. Plan:
+[docs/spec.md](docs/spec.md).
 
 ![claim-handling process](docs/images/claim-handling.svg)
 
@@ -22,9 +23,10 @@ Camunda 8 with its running instances. Plan: [docs/spec.md](docs/spec.md).
 | Rules people cannot bypass: four-eyes and "assign first" as **task listeners** | [ADR 0003](docs/adr/0003-four-eyes-with-task-listeners.md) |
 | Domain events from **execution listeners** through a transactional outbox to Kafka | [ADR 0005](docs/adr/0005-domain-events-execution-listeners-and-outbox.md), [event contract](docs/events.md) |
 | Process-to-process communication across services: Kafka in, Camunda messages out, idempotent both ways | [ADR 0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md) |
+| **Camunda 7 and Camunda 8 side by side**: a Camunda 7.24 payout (delegates, JUEL, compensation) driven by and reporting to Camunda 8 through Kafka; inbox and outbox in the engine's transaction | [ADR 0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md), [`payment`](docs/images/payment.svg) |
 | Legal deadline (art. 817 KC) over the whole claim, tested by moving the engine clock | [ADR 0004](docs/adr/0004-statutory-deadline-and-terminate-end-events.md) |
 | AI that reads documents but only recommends; deterministic replay for tests and demos | [ADR 0002](docs/adr/0002-ai-recommends-replay-by-default.md) |
-| Camunda Process Test: every element and flow of every process covered, against a real engine | `mvn verify` |
+| Camunda Process Test: every element and flow of every Camunda 8 process covered, against a real engine; camunda-bpm-assert for Camunda 7 | `mvn verify` |
 
 Architecture: [docs/architecture.md](docs/architecture.md) · demo: [docs/demo.md](docs/demo.md)
 
@@ -45,6 +47,7 @@ Architecture: [docs/architecture.md](docs/architecture.md) · demo: [docs/demo.m
    day 21 the claim is escalated to a team lead, on day 30 a breach is recorded
    ([ADR 0004](docs/adr/0004-statutory-deadline-and-terminate-end-events.md)).
 8. **Settlement** — approved cost minus the deductible. Money is in grosze ([ADR 0001](docs/adr/0001-money-in-minor-units.md)).
+9. **Payout** — on Camunda 7 (below). The claim waits for the outcome and closes as paid or payment cancelled.
 
 **Expert appraisal** (`expert-appraisal`, called from the claim): an appraisal office from the panel is ordered,
 its report (PDF and cost) comes in through the API; an office that misses its 7-day deadline is replaced, and
@@ -56,10 +59,18 @@ indicators (DMN, hit policy COLLECT) and, at 50 points or more, gives the claim 
 The result goes back to the claim as a message: confirmed fraud refuses the claim, cleared goes to the adjuster
 ([ADR 0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md)).
 
+**Payout** (`payment-service`, Camunda 7.24): it hears `ClaimSettled` on Kafka and pays the claim — checks the
+IBAN (a missing or wrong one goes to treasury in Camunda 7 Tasklist), asks treasury to approve payouts above
+20,000 PLN, books the payout and orders the transfer. When the bank rejects it, the booking is reversed by
+**compensation** and treasury asks for another account. The outcome goes back on `payments.events`
+([ADR 0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md)).
+
+![payment process on Camunda 7](docs/images/payment.svg)
+
 Every step publishes a **domain event** to Kafka (`claims.events`, key = claim number) through an outbox:
 `ClaimReported`, `ClaimRouted`, `ClaimDeclined`, `DocumentsRequested`, `DocumentsReminderSent`,
 `DocumentsReceived`, `ClaimEscalated`, `StatutoryDeadlineMissed`, `ClaimRejected`, `ClaimAbandoned`,
-`ClaimSettled`, `ClaimRefusedForFraud`, `FraudCheckRequested`, `FraudCheckCompleted`, and from the appraisal
+`ClaimSettled`, `ClaimPaid`, `ClaimPaymentCancelled`, `ClaimRefusedForFraud`, `FraudCheckRequested`, `FraudCheckCompleted`, and from the appraisal
 `AppraisalOrdered`, `AppraisalReportReceived`, `AppraisalNotDelivered`
 ([ADR 0005](docs/adr/0005-domain-events-execution-listeners-and-outbox.md)).
 
@@ -71,26 +82,32 @@ Requirements: Docker.
 scripts/demo.sh
 ```
 
-Starts Camunda 8, PostgreSQL, Kafka and both services, reports eight sample claims and prints their events.
+Starts Camunda 8, PostgreSQL, Kafka and the three services, reports nine sample claims and prints their events.
 Then follow the [demo guide](docs/demo.md): Operate, adjuster and four-eyes in Tasklist, missing documents,
-expert appraisal, fraud check, Kafka, and the time-dependent paths.
+expert appraisal, fraud check, the payout in Camunda 7 Cockpit and Tasklist, Kafka, and the time-dependent paths.
 
 ## Run for development
 
-Requirements: Java 25, Maven, Docker.
+Requirements: Java 25, Maven, Docker. (`payment-service` targets Java 21 for Camunda 7 and runs on 25 as well.)
 
 ```bash
 docker compose up -d --wait                  # Camunda 8.10, PostgreSQL 18, Kafka
 mvn -f claims-service spring-boot:run        # deploys process, decisions and forms; starts the job workers
 mvn -f fraud-service spring-boot:run         # second terminal: the fraud check (port 8091)
+mvn -f payment-service spring-boot:run       # third terminal: payouts on Camunda 7 (port 8092)
 ```
+
+The `payments` database is created on the first start of the PostgreSQL container
+(`infra/postgres/init.sql`); a container created before stage 3 needs it once:
+`docker compose exec postgres psql -U postgres -c "CREATE USER payments PASSWORD 'payments'" -c "CREATE DATABASE payments OWNER payments"`.
 
 Report a claim with a repair estimate:
 
 ```bash
 curl -X POST localhost:8090/api/claims \
   -F 'claim={"policyNumber":"POL-300-400","incidentDate":"2026-11-21","damageType":"COLLISION",
-             "description":"Rear-ended at traffic lights","estimatedAmount":18500};type=application/json' \
+             "description":"Rear-ended at traffic lights","estimatedAmount":18500,
+             "bankAccount":"PL48109010140000000123456789"};type=application/json' \
   -F 'estimate=@samples/estimates/estimate-collision.pdf;type=application/pdf'
 # {"claimNumber":"CLM-2026-47835674","processInstanceKey":2251799813685552}
 ```
@@ -107,7 +124,8 @@ curl -X POST localhost:8090/api/claims -H 'Content-Type: application/json' -d '{
 
 | Claim | Estimate | What happens |
 |---|---|---|
-| `POL-100-200`, `GLASS`, 1450 | `estimate-glass.pdf` | Fast track: 950 PLN paid (1,450 minus 500 deductible) |
+| `POL-100-200`, `GLASS`, 1450 | `estimate-glass.pdf` | Fast track: 950 PLN settled (1,450 minus 500 deductible) and paid by Camunda 7 |
+| the same, `bankAccount` `PL02124010000000000000000000` | `estimate-glass.pdf` | Settled; the fake bank rejects the transfer (closed account) → booking reversed, treasury enters another account |
 | `POL-300-400`, `COLLISION`, 18500 | `estimate-collision.pdf` | Adjuster, then four-eyes confirmation |
 | `POL-100-200`, `GLASS`, 1450 | `estimate-mismatch.pdf` | Adjuster: `TOTAL_MISMATCH`, `DAMAGE_INCONSISTENT` |
 | `POL-300-400`, `COLLISION`, 42000 | — | Expert appraisal: send the report (below), then adjuster and four-eyes |
@@ -153,6 +171,10 @@ curl -X POST localhost:8090/api/claims/CLM-2026-47772605/appraisal \
 # 202 Accepted — or 409 if no appraisal is waiting for the claim
 ```
 
+Payouts: **Camunda 7** Cockpit and Tasklist at http://localhost:8092/camunda — `demo` / `demo` (admin),
+`marta` / `marta` (treasury: bank details, approvals). Sample IBANs (fictional, valid check digits):
+`PL48109010140000000123456789`, `PL47114020040000340298765432`.
+
 **Operate** (http://localhost:8088/operate) shows every claim; search by the claim number — it is the
 process instance's business id.
 
@@ -179,11 +201,13 @@ The prompt is [`prompts/estimate-review-v1.md`](claims-service/src/main/resource
 | Camunda gRPC (job workers) | localhost:26500 |
 | claims-service | http://localhost:8090 |
 | fraud-service | http://localhost:8091 (no API; Kafka in, Camunda messages out) |
+| payment-service — Camunda 7 Cockpit, Tasklist, REST | http://localhost:8092/camunda, http://localhost:8092/engine-rest |
 | PostgreSQL | localhost:5434 |
 | Kafka | localhost:29094 |
 
 Camunda's secondary storage (what Operate and Tasklist read) is PostgreSQL, not Elasticsearch.
-The service's own database (`claims`, the outbox) is in the same PostgreSQL. Uploaded documents are kept in
+The services' own databases are in the same PostgreSQL: `claims` (outbox) and `payments` (Camunda 7 engine
+tables, ledger, outbox and inbox — one transaction). Uploaded documents are kept in
 `claims-service/data/documents` (in Docker: a volume).
 
 ## Architecture decisions
@@ -197,6 +221,7 @@ The service's own database (`claims`, the outbox) is in the same PostgreSQL. Upl
 | [0005](docs/adr/0005-domain-events-execution-listeners-and-outbox.md) | Domain events: execution listeners, outbox, Kafka |
 | [0006](docs/adr/0006-expert-appraisal-as-called-process.md) | Expert appraisal as a called process with an explicit contract |
 | [0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md) | Fraud check: a separate service, started from Kafka, answering with a message |
+| [0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md) | Payouts on Camunda 7, alongside Camunda 8, through Kafka |
 
 ## Tests
 
@@ -213,5 +238,9 @@ Camunda Process Test starts Camunda in a container, Testcontainers PostgreSQL an
   step to the Kafka topic, checked against the [event contract](docs/events.md).
 - `fraud-service`: scoring, automatic clearing and investigation, duplicate requests, an answer that arrives
   before the claim waits, and the Kafka listener end to end.
+- `payment-service` (Camunda 7, camunda-bpm-assert, job executor driven by the tests): straight-through payout,
+  missing and invalid IBANs, approval and refusal, the 48-hour reminder, a rejected transfer with compensation
+  and the ledger it leaves; a `ClaimSettled` delivered twice starts one payout; `PaymentCompleted` reaches
+  `payments.events`. `claims-service` covers its side: a payment outcome delivered twice closes the claim once.
 
 Coverage reports: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`.

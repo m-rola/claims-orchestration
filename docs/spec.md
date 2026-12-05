@@ -1,6 +1,6 @@
 # Claims Orchestration — specification
 
-Status: **stage 2 done** (M1–M8; CI to be confirmed on the first push) · spec 2026-12-05
+Status: **stage 3 in progress** — M1–M9 done (payout on Camunda 7.24 alongside Camunda 8); next M10 · spec 2026-12-05, updated 2026-12-06
 
 ## 1. Goal
 
@@ -60,9 +60,12 @@ survives either side being redeployed. Done in M7 as the separate `fraud-service
 
 ### Process 4 — `payment` (Camunda 7 → Camunda 8) · stage 3
 
-Payout and recovery from the at-fault party's insurer, with **compensation** when the payout fails.
-Starts life on **Camunda 7.24**, talking to Camunda 8 only through Kafka — the state most companies are in
-during migration. Then migrated to Camunda 8, with running instances handled explicitly.
+Payout, with **compensation** when the payout fails. Starts life on **Camunda 7.24**, talking to Camunda 8
+only through Kafka — the state most companies are in during migration. Then migrated to Camunda 8, with
+running instances handled explicitly. Done in M9 as `payment-service`: bank account check (IBAN), treasury
+approval above 20,000 PLN with reminders, booking, transfer, and on a rejected transfer the booking reversed by
+compensation ([ADR 0008](adr/0008-payment-on-camunda-7-alongside-camunda-8.md)). Recovery from the at-fault
+party's insurer was dropped: it adds no migration topic the payout does not already show.
 
 ## 3. Architecture (target after stage 3; current state: [architecture.md](architecture.md))
 

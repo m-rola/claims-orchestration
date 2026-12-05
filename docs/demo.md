@@ -8,12 +8,13 @@ About 10 minutes. Everything runs locally in Docker; no API keys.
 scripts/demo.sh
 ```
 
-Starts Camunda 8.10 (Zeebe, Operate, Tasklist), PostgreSQL, Kafka and claims-service, reports five sample
-claims and prints their domain events from Kafka. The first run builds the service image (a few minutes).
+Starts Camunda 8.10 (Zeebe, Operate, Tasklist), PostgreSQL, Kafka, claims-service, fraud-service and the
+Camunda 7 payment-service, reports nine sample claims and prints their domain events from Kafka. The first run builds the service image (a few minutes).
 
 | Claim | What happened |
 |---|---|
-| glass, 1,450 PLN, clean estimate | **fast track**: DMN routing, 950 PLN paid (1,450 minus the 500 deductible) |
+| glass, 1,450 PLN, clean estimate | **fast track**: DMN routing, 950 PLN settled (1,450 minus the 500 deductible), **paid by Camunda 7**, claim closed |
+| the same, to a closed bank account | settled; the **bank rejects the transfer**, the booking is reversed, treasury asks for another account |
 | collision, 18,500 PLN | waits for an **adjuster**, then **four-eyes** |
 | glass, estimate for a different repair | **AI signals** `TOTAL_MISMATCH`, `DAMAGE_INCONSISTENT` → adjuster |
 | theft on a policy without theft cover | **declined** by the coverage DMN, `DAMAGE_NOT_COVERED` — the AI is never called |
@@ -88,7 +89,28 @@ fraud check. To show the decoupling: `docker compose stop fraud-service`, report
 then `docker compose --profile app start fraud-service`: it reads the request from Kafka and the claim moves on
 ([ADR 0007](adr/0007-fraud-check-through-kafka-and-messages.md)).
 
-## 6. Kafka — domain events
+## 6. Payout — Camunda 7 next to Camunda 8
+
+A settled claim waits in *Wait for payment* (Operate). The payout runs in another engine: `payment-service`,
+Camunda 7.24 with its own Cockpit and Tasklist ([ADR 0008](adr/0008-payment-on-camunda-7-alongside-camunda-8.md)).
+
+1. **Cockpit** http://localhost:8092/camunda/app/cockpit — demo / demo. Process *Claim payout*: the fast-track
+   claim's payout is finished (history), the closed-account one waits in *Collect bank details*; its history
+   shows *Transfer rejected*, *Undo booking* and *Reverse booking* (compensation).
+2. **Tasklist** http://localhost:8092/camunda/app/tasklist — **marta** / marta (treasury). Claim *Collect bank
+   details* for the rejected payout, enter `PL47114020040000340298765432`, complete. The transfer goes through,
+   `PaymentCompleted` goes to Kafka, and in Operate the claim on Camunda 8 ends as *Paid*.
+3. The ledger keeps the whole story — booking, reversal, booking:
+   ```bash
+   docker compose exec postgres psql -U postgres -d payments -c "select claim_number, kind, amount_minor from ledger_entry order by id"
+   ```
+
+The other sample claims were reported without a bank account: once an adjuster settles them, their payouts
+start in *Collect bank details*. Payouts above 20,000 PLN (the 42,000 PLN appraisal claim) also wait for
+*Approve payout* by treasury, with a reminder every 48 hours; declining it ends the claim as *Payment
+cancelled*.
+
+## 7. Kafka — domain events
 
 ```bash
 docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
@@ -97,9 +119,10 @@ docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-s
 
 Key = claim number (order per claim), headers `eventType` and `eventId`. Point out `ClaimRouted` with the AI
 signals, `ClaimSettled` with amounts in grosze, and that the events come from execution listeners through an
-outbox ([ADR 0005](adr/0005-domain-events-execution-listeners-and-outbox.md)).
+outbox ([ADR 0005](adr/0005-domain-events-execution-listeners-and-outbox.md)). The payout outcomes are on
+`payments.events` — same command, other topic.
 
-## 7. Time — reminders, escalation, deadline
+## 8. Time — reminders, escalation, deadline
 
 Days 7, 21 and 30 are not something to wait for in a demo. The process tests move the engine clock:
 

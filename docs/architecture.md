@@ -1,7 +1,8 @@
 # Architecture
 
-Two applications on one Camunda 8 cluster, talking through Kafka and Camunda messages — never through each
-other's database or variables.
+Two applications on one Camunda 8 cluster and one on Camunda 7, talking through Kafka and Camunda messages —
+never through each other's database or variables. The Camunda 7 payment service is the "legacy" side of a
+migration in progress ([ADR 0008](adr/0008-payment-on-camunda-7-alongside-camunda-8.md)).
 
 ```mermaid
 flowchart TB
@@ -14,6 +15,7 @@ flowchart TB
         workers[Job workers<br/>policy, AI review, settlement,<br/>listeners, publish-event]
         outbox[(outbox_event<br/>PostgreSQL)]
         relay[Outbox relay]
+        paylistener[Kafka listener<br/>payment outcomes]
     end
 
     subgraph cam [Camunda 8.10 · Zeebe, Operate, Tasklist]
@@ -27,7 +29,15 @@ flowchart TB
         fworkers[Job workers<br/>report result, investigator]
     end
 
+    subgraph ps [payment-service · Spring Boot 3 · Camunda 7.24 embedded]
+        plistener[Kafka listener<br/>+ inbox]
+        pay[[payment]]
+        poutbox[(ledger, outbox<br/>same transaction)]
+    end
+
+    treasury([Treasury])
     kafka[(Kafka<br/>claims.events)]
+    pkafka[(Kafka<br/>payments.events)]
     ai[(Vision model<br/>or replay)]
 
     client -->|report claim, send documents| api
@@ -44,6 +54,12 @@ flowchart TB
     listener -->|start message,<br/>id = event id| fc
     fc <-->|jobs| fworkers
     fworkers -->|message fraud-check-completed<br/>key = claim number, TTL| ch
+    kafka -->|ClaimSettled| plistener
+    plistener -->|start instance| pay
+    treasury -->|Cockpit, Tasklist 7| pay
+    pay --> poutbox --> pkafka
+    pkafka -->|PaymentCompleted / Cancelled| paylistener
+    paylistener -->|message payment-completed<br/>id = event id| ch
 ```
 
 ## Processes
@@ -62,6 +78,12 @@ flowchart TB
 
 ![fraud-check](images/fraud-check.svg)
 
+**`payment`** — Camunda 7.24, deployed and run by `payment-service`; started by `ClaimSettled`, reports back on
+`payments.events` ([ADR 0008](adr/0008-payment-on-camunda-7-alongside-camunda-8.md)). Delegates, JUEL, generated
+forms, a timer cycle, a BPMN error and compensation — what a migration to Camunda 8 has to deal with.
+
+![payment](images/payment.svg)
+
 ## How the parts talk
 
 | From | To | How | Why this way |
@@ -72,6 +94,8 @@ flowchart TB
 | claim | everyone | **domain events**: execution listeners → outbox → Kafka | reliable, ordered per claim (ADR 0005, [events](events.md)) |
 | Kafka | fraud check | listener publishes the **start message**, id = event id | at-least-once Kafka, no duplicate checks |
 | fraud check | claim | **published message** with TTL | the answer may come before the claim waits (ADR 0007) |
+| Kafka | payout (Camunda 7) | listener records the event id (inbox) and starts the instance **in one DB transaction** | no duplicate payout, ever (ADR 0008) |
+| payout | claim | outbox → `payments.events` → `claims-service` publishes a Camunda 8 message, id = event id | the engines share nothing but the contract |
 | engine | people | **Tasklist** forms; task listeners enforce rules | four-eyes and "assign first" cannot be bypassed (ADR 0003) |
 
 ## Time
@@ -83,5 +107,5 @@ events) ends everything still running for it.
 
 ## Rendering the diagrams
 
-`docs/images/*.svg` are rendered from the BPMN files with [bpmn-js](https://github.com/bpmn-io/bpmn-js) — the same
+`docs/images/*.svg` are rendered from the BPMN files (Camunda 8 and 7 alike) with [bpmn-js](https://github.com/bpmn-io/bpmn-js) — the same
 renderer as Camunda Modeler and Operate. Re-render after changing a model.
