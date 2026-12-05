@@ -1,0 +1,117 @@
+# Local runtime for development and the demo. Not a production setup.
+#
+#   development:  docker compose up -d --wait          Camunda 8 (Zeebe, Operate, Tasklist), PostgreSQL, Kafka
+#                 mvn -f claims-service spring-boot:run
+#   demo:         docker compose --profile app up -d --build --wait     the same plus claims-service, fraud-service
+#                 (or scripts/demo.sh, which also reports the sample claims)
+#
+# Camunda web apps: http://localhost:8088/operate and /tasklist  (demo / demo)
+# Ports avoid the usual 8080-8082, 5433 and 29092 so other local stacks can run alongside.
+
+services:
+  postgres:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports: ["5434:5432"]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d claims"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  # Orchestration cluster: Zeebe + Operate + Tasklist in one image.
+  # Secondary storage (what Operate and Tasklist read) is PostgreSQL instead of Elasticsearch.
+  camunda:
+    image: camunda/camunda:8.10.13
+    ports:
+      - "26500:26500"   # gRPC (job workers)
+      - "8088:8080"     # REST API and web apps
+      - "9600:9600"     # management / health
+    volumes:
+      - camunda-data:/usr/local/camunda/data
+      - ./infra/camunda/application.yaml:/usr/local/camunda/config/application.yaml:ro
+    mem_limit: 1g
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/9600 && echo -e \"GET /actuator/health/status HTTP/1.1\r\nHost: localhost\r\n\r\n\" >&3 && head -n 1 <&3 | grep -q 200'"]
+      interval: 5s
+      retries: 30
+      start_period: 30s
+
+  kafka:
+    image: apache/kafka:4.1.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:29094,CONTROLLER://:9093
+      # containers use kafka:9092, apps started from the IDE use localhost:29094
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:29094
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    ports: ["29094:29094"]
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  claims-service:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: claims-service/Dockerfile
+    ports: ["8090:8090"]
+    environment:
+      CLAIMS_DB_URL: jdbc:postgresql://postgres:5432/claims
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CAMUNDA_GRPC_ADDRESS: http://camunda:26500
+      CAMUNDA_REST_ADDRESS: http://camunda:8080
+      # live AI instead of replay: CLAIMS_AI_MODE=live CLAIMS_AI_PROVIDER=openai OPENAI_API_KEY=...
+      CLAIMS_AI_MODE: ${CLAIMS_AI_MODE:-replay}
+      CLAIMS_AI_PROVIDER: ${CLAIMS_AI_PROVIDER:-none}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - claims-documents:/data/documents
+    mem_limit: 768m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      camunda:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+  fraud-service:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: fraud-service/Dockerfile
+    ports: ["8091:8091"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CAMUNDA_GRPC_ADDRESS: http://camunda:26500
+      CAMUNDA_REST_ADDRESS: http://camunda:8080
+    mem_limit: 512m
+    depends_on:
+      camunda:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+volumes:
+  claims-documents:
+  postgres-data:
+  camunda-data:

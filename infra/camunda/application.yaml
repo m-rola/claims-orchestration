@@ -1,0 +1,51 @@
+# Camunda 8.10 orchestration cluster, local development.
+# Based on camunda-distributions docker-compose/versions/camunda-8.10/configuration/application-postgresql.yaml
+camunda:
+  backup:
+    webapps:
+      enabled: false
+  system:
+    cpu-thread-count: "2"
+    io-thread-count: "2"
+  security:
+    authentication:
+      method: "basic"
+      unprotectedApi: true      # local only: workers connect without credentials
+    authorizations:
+      enabled: false
+    initialization:
+      # Two adjusters to try four-eyes in Tasklist (one assesses, the other confirms) and a team lead for escalations.
+      users:
+        - username: "demo"
+          password: "demo"
+          name: "Demo User"
+          email: "demo@example.com"
+        - username: "anna"
+          password: "anna"
+          name: "Anna Nowak (adjuster)"
+          email: "anna@example.com"
+        - username: "piotr"
+          password: "piotr"
+          name: "Piotr Kowalski (adjuster)"
+          email: "piotr@example.com"
+        - username: "ewa"
+          password: "ewa"
+          name: "Ewa Wiśniewska (team lead)"
+          email: "ewa@example.com"
+        - username: "tomasz"
+          password: "tomasz"
+          name: "Tomasz Zieliński (fraud investigator)"
+          email: "tomasz@example.com"
+      defaultRoles.admin.users:
+        - "demo"
+        - "anna"
+        - "piotr"
+        - "ewa"
+        - "tomasz"
+  data:
+    secondary-storage:
+      type: rdbms
+      rdbms:
+        url: jdbc:postgresql://postgres:5432/camunda
+        username: camunda
+        password: camunda
