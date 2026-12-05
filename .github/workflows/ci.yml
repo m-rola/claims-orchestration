@@ -36,6 +36,7 @@ jobs:
           path: |
             claims-service/target/surefire-reports/
             fraud-service/target/surefire-reports/
+            payment-service/target/surefire-reports/
 
   image:
     runs-on: ubuntu-latest
@@ -46,3 +47,4 @@ jobs:
         run: |
           docker build -f claims-service/Dockerfile -t claims-service:ci .
           docker build -f fraud-service/Dockerfile -t fraud-service:ci .
+          docker build -f payment-service/Dockerfile -t payment-service:ci .

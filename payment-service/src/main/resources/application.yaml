@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: payment-service
+  datasource:
+    # one database for the Camunda 7 engine tables, the ledger and the outbox: one transaction for all three
+    url: ${PAYMENTS_DB_URL:jdbc:postgresql://localhost:5434/payments}
+    username: ${PAYMENTS_DB_USER:payments}
+    password: ${PAYMENTS_DB_PASSWORD:payments}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:29094}
+    consumer:
+      auto-offset-reset: earliest
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+
+server:
+  port: 8092
+
+camunda:
+  bpm:
+    admin-user:
+      id: demo
+      password: demo
+    filter:
+      create: All tasks
+    # the history Cockpit shows for finished payouts
+    history-level: full
+    job-execution:
+      enabled: true
+
+payments:
+  claims-events-topic: claims.events
+  topic: payments.events
+  relay-interval: 500ms
+  # above this a treasury officer approves the payout (grosze: 2,000,000 = 20,000 PLN)
+  approval-threshold-minor: 2000000
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -5,6 +5,7 @@ WORKDIR /src
 COPY pom.xml .
 COPY claims-service/pom.xml claims-service/
 COPY fraud-service/pom.xml fraud-service/
+COPY payment-service/pom.xml payment-service/
 RUN mvn -B -q -pl claims-service dependency:go-offline
 COPY claims-service/src claims-service/src
 RUN mvn -B -q -pl claims-service -DskipTests package

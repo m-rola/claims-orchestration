@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:camunda="http://camunda.org/schema/1.0/bpmn"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  id="payment-definitions" targetNamespace="http://rolaconsulting.it/claims/payment"
+                  exporter="hand-written" exporterVersion="1">
+
+  <bpmn:error id="error-transfer-rejected" name="Transfer rejected" errorCode="TRANSFER_REJECTED" />
+
+  <bpmn:process id="payment" name="Claim payout" isExecutable="true" camunda:historyTimeToLive="P180D">
+    <bpmn:documentation>Pays out a settled claim (Camunda 7). Started by ClaimSettled from the Camunda 8 claims system; ends with PaymentCompleted or PaymentCancelled on payments.events.</bpmn:documentation>
+
+    <bpmn:startEvent id="payout-requested" name="Claim settled">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="end"
+            expression="${execution.setVariable('paymentId', paymentIds.forClaim(execution.processBusinessKey))}" />
+      </bpmn:extensionElements>
+      <bpmn:outgoing>flow-start</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="validate-account" name="Validate bank account" camunda:delegateExpression="${validateBankAccount}">
+      <bpmn:incoming>flow-start</bpmn:incoming>
+      <bpmn:incoming>flow-corrected</bpmn:incoming>
+      <bpmn:outgoing>flow-validated</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="account-gateway" name="Account valid?" default="flow-account-invalid">
+      <bpmn:incoming>flow-validated</bpmn:incoming>
+      <bpmn:outgoing>flow-account-valid</bpmn:outgoing>
+      <bpmn:outgoing>flow-account-invalid</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="collect-bank-details" name="Collect bank details" camunda:candidateGroups="treasury">
+      <bpmn:documentation>Ask the customer for a correct account number and enter it.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="bankAccount" label="Bank account (IBAN)" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-account-invalid</bpmn:incoming>
+      <bpmn:incoming>flow-compensated</bpmn:incoming>
+      <bpmn:outgoing>flow-corrected</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:exclusiveGateway id="approval-gateway" name="Needs approval?" default="flow-no-approval">
+      <bpmn:incoming>flow-account-valid</bpmn:incoming>
+      <bpmn:outgoing>flow-needs-approval</bpmn:outgoing>
+      <bpmn:outgoing>flow-no-approval</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:userTask id="approve-payout" name="Approve payout" camunda:candidateGroups="treasury">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="approved" label="Approve the payout" type="boolean" />
+          <camunda:formField id="approvalComment" label="Comment" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-needs-approval</bpmn:incoming>
+      <bpmn:outgoing>flow-to-approved-gateway</bpmn:outgoing>
+    </bpmn:userTask>
+
+    <bpmn:boundaryEvent id="approval-overdue" name="48 h" cancelActivity="false" attachedToRef="approve-payout">
+      <bpmn:outgoing>flow-overdue</bpmn:outgoing>
+      <bpmn:timerEventDefinition id="approval-overdue-timer">
+        <bpmn:timeCycle xsi:type="bpmn:tFormalExpression">R/PT48H</bpmn:timeCycle>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+
+    <bpmn:serviceTask id="send-approval-reminder" name="Remind treasury" camunda:expression="${approvalReminder.send(execution)}">
+      <bpmn:incoming>flow-overdue</bpmn:incoming>
+      <bpmn:outgoing>flow-reminded</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="reminder-sent" name="Reminder sent">
+      <bpmn:incoming>flow-reminded</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:exclusiveGateway id="approved-gateway" name="Approved?" default="flow-rejected">
+      <bpmn:incoming>flow-to-approved-gateway</bpmn:incoming>
+      <bpmn:outgoing>flow-approved</bpmn:outgoing>
+      <bpmn:outgoing>flow-rejected</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="publish-payment-cancelled" name="Report payout cancelled"
+                      camunda:expression="${paymentEvents.publish(execution, 'PaymentCancelled')}">
+      <bpmn:incoming>flow-rejected</bpmn:incoming>
+      <bpmn:outgoing>flow-cancelled</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="payout-cancelled" name="Payout cancelled">
+      <bpmn:incoming>flow-cancelled</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:serviceTask id="book-payout" name="Book payout" camunda:delegateExpression="${bookPayout}">
+      <bpmn:incoming>flow-no-approval</bpmn:incoming>
+      <bpmn:incoming>flow-approved</bpmn:incoming>
+      <bpmn:outgoing>flow-booked</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:boundaryEvent id="booking-compensation" attachedToRef="book-payout">
+      <bpmn:compensateEventDefinition id="booking-compensation-definition" />
+    </bpmn:boundaryEvent>
+
+    <bpmn:serviceTask id="reverse-booking" name="Reverse booking" isForCompensation="true"
+                      camunda:delegateExpression="${reverseBooking}" />
+
+    <bpmn:serviceTask id="execute-transfer" name="Execute transfer" camunda:asyncBefore="true"
+                      camunda:delegateExpression="${executeTransfer}">
+      <bpmn:extensionElements>
+        <camunda:failedJobRetryTimeCycle>R3/PT10S</camunda:failedJobRetryTimeCycle>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow-booked</bpmn:incoming>
+      <bpmn:outgoing>flow-transferred</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:boundaryEvent id="transfer-rejected" name="Transfer rejected" attachedToRef="execute-transfer">
+      <bpmn:outgoing>flow-to-compensation</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="transfer-rejected-definition" errorRef="error-transfer-rejected"
+                                 camunda:errorMessageVariable="transferRejection" />
+    </bpmn:boundaryEvent>
+
+    <bpmn:intermediateThrowEvent id="compensate-booking" name="Undo booking">
+      <bpmn:incoming>flow-to-compensation</bpmn:incoming>
+      <bpmn:outgoing>flow-compensated</bpmn:outgoing>
+      <bpmn:compensateEventDefinition id="compensate-booking-definition" activityRef="book-payout" waitForCompletion="true" />
+    </bpmn:intermediateThrowEvent>
+
+    <bpmn:serviceTask id="publish-payment-completed" name="Report payout completed"
+                      camunda:expression="${paymentEvents.publish(execution, 'PaymentCompleted')}">
+      <bpmn:incoming>flow-transferred</bpmn:incoming>
+      <bpmn:outgoing>flow-published</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="payout-done" name="Payout done">
+      <bpmn:incoming>flow-published</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="flow-start" sourceRef="payout-requested" targetRef="validate-account" />
+    <bpmn:sequenceFlow id="flow-validated" sourceRef="validate-account" targetRef="account-gateway" />
+    <bpmn:sequenceFlow id="flow-account-valid" name="yes" sourceRef="account-gateway" targetRef="approval-gateway">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${accountValid}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-account-invalid" name="no" sourceRef="account-gateway" targetRef="collect-bank-details" />
+    <bpmn:sequenceFlow id="flow-corrected" sourceRef="collect-bank-details" targetRef="validate-account" />
+    <bpmn:sequenceFlow id="flow-needs-approval" name="above threshold, not yet approved" sourceRef="approval-gateway" targetRef="approve-payout">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${paymentPolicy.needsApproval(amountMinor) and execution.getVariable('approved') == null}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-no-approval" sourceRef="approval-gateway" targetRef="book-payout" />
+    <bpmn:sequenceFlow id="flow-overdue" sourceRef="approval-overdue" targetRef="send-approval-reminder" />
+    <bpmn:sequenceFlow id="flow-reminded" sourceRef="send-approval-reminder" targetRef="reminder-sent" />
+    <bpmn:sequenceFlow id="flow-to-approved-gateway" sourceRef="approve-payout" targetRef="approved-gateway" />
+    <bpmn:sequenceFlow id="flow-approved" name="yes" sourceRef="approved-gateway" targetRef="book-payout">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${approved}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow-rejected" name="no" sourceRef="approved-gateway" targetRef="publish-payment-cancelled" />
+    <bpmn:sequenceFlow id="flow-cancelled" sourceRef="publish-payment-cancelled" targetRef="payout-cancelled" />
+    <bpmn:sequenceFlow id="flow-booked" sourceRef="book-payout" targetRef="execute-transfer" />
+    <bpmn:sequenceFlow id="flow-transferred" sourceRef="execute-transfer" targetRef="publish-payment-completed" />
+    <bpmn:sequenceFlow id="flow-published" sourceRef="publish-payment-completed" targetRef="payout-done" />
+    <bpmn:sequenceFlow id="flow-to-compensation" sourceRef="transfer-rejected" targetRef="compensate-booking" />
+    <bpmn:sequenceFlow id="flow-compensated" sourceRef="compensate-booking" targetRef="collect-bank-details" />
+
+    <bpmn:association id="booking-compensation-association" associationDirection="One"
+                      sourceRef="booking-compensation" targetRef="reverse-booking" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="payment-diagram">
+    <bpmndi:BPMNPlane id="payment-plane" bpmnElement="payment">
+      <bpmndi:BPMNShape id="payout-requested_di" bpmnElement="payout-requested">
+        <dc:Bounds x="152" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="137" y="325" width="66" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="validate-account_di" bpmnElement="validate-account">
+        <dc:Bounds x="230" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="account-gateway_di" bpmnElement="account-gateway" isMarkerVisible="true">
+        <dc:Bounds x="375" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="364" y="245" width="72" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="collect-bank-details_di" bpmnElement="collect-bank-details">
+        <dc:Bounds x="350" y="520" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="approval-gateway_di" bpmnElement="approval-gateway" isMarkerVisible="true">
+        <dc:Bounds x="465" y="275" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="448" y="332" width="84" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="approve-payout_di" bpmnElement="approve-payout">
+        <dc:Bounds x="560" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="approval-overdue_di" bpmnElement="approval-overdue">
+        <dc:Bounds x="592" y="102" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="630" y="82" width="24" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="send-approval-reminder_di" bpmnElement="send-approval-reminder">
+        <dc:Bounds x="560" y="-20" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reminder-sent_di" bpmnElement="reminder-sent">
+        <dc:Bounds x="712" y="2" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="694" y="45" width="72" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="approved-gateway_di" bpmnElement="approved-gateway" isMarkerVisible="true">
+        <dc:Bounds x="705" y="135" width="50" height="50" />
+        <bpmndi:BPMNLabel><dc:Bounds x="702" y="112" width="56" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="publish-payment-cancelled_di" bpmnElement="publish-payment-cancelled">
+        <dc:Bounds x="810" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="payout-cancelled_di" bpmnElement="payout-cancelled">
+        <dc:Bounds x="962" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="937" y="185" width="86" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="book-payout_di" bpmnElement="book-payout">
+        <dc:Bounds x="810" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="booking-compensation_di" bpmnElement="booking-compensation">
+        <dc:Bounds x="842" y="322" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="reverse-booking_di" bpmnElement="reverse-booking">
+        <dc:Bounds x="810" y="400" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="execute-transfer_di" bpmnElement="execute-transfer">
+        <dc:Bounds x="960" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="transfer-rejected_di" bpmnElement="transfer-rejected">
+        <dc:Bounds x="992" y="322" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1034" y="360" width="86" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="compensate-booking_di" bpmnElement="compensate-booking">
+        <dc:Bounds x="992" y="542" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="977" y="585" width="66" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="publish-payment-completed_di" bpmnElement="publish-payment-completed">
+        <dc:Bounds x="1110" y="260" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="payout-done_di" bpmnElement="payout-done">
+        <dc:Bounds x="1262" y="282" width="36" height="36" />
+        <bpmndi:BPMNLabel><dc:Bounds x="1250" y="325" width="60" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+
+      <bpmndi:BPMNEdge id="flow-start_di" bpmnElement="flow-start">
+        <di:waypoint x="188" y="300" /><di:waypoint x="230" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-validated_di" bpmnElement="flow-validated">
+        <di:waypoint x="330" y="300" /><di:waypoint x="375" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-account-valid_di" bpmnElement="flow-account-valid">
+        <di:waypoint x="425" y="300" /><di:waypoint x="465" y="300" />
+        <bpmndi:BPMNLabel><dc:Bounds x="436" y="282" width="18" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-account-invalid_di" bpmnElement="flow-account-invalid">
+        <di:waypoint x="400" y="325" /><di:waypoint x="400" y="520" />
+        <bpmndi:BPMNLabel><dc:Bounds x="406" y="380" width="14" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-corrected_di" bpmnElement="flow-corrected">
+        <di:waypoint x="350" y="560" /><di:waypoint x="280" y="560" /><di:waypoint x="280" y="340" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-needs-approval_di" bpmnElement="flow-needs-approval">
+        <di:waypoint x="490" y="275" /><di:waypoint x="490" y="160" /><di:waypoint x="560" y="160" />
+        <bpmndi:BPMNLabel><dc:Bounds x="400" y="200" width="84" height="40" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-no-approval_di" bpmnElement="flow-no-approval">
+        <di:waypoint x="515" y="300" /><di:waypoint x="810" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-overdue_di" bpmnElement="flow-overdue">
+        <di:waypoint x="610" y="102" /><di:waypoint x="610" y="60" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-reminded_di" bpmnElement="flow-reminded">
+        <di:waypoint x="660" y="20" /><di:waypoint x="712" y="20" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-approved-gateway_di" bpmnElement="flow-to-approved-gateway">
+        <di:waypoint x="660" y="160" /><di:waypoint x="705" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-approved_di" bpmnElement="flow-approved">
+        <di:waypoint x="730" y="185" /><di:waypoint x="730" y="280" /><di:waypoint x="810" y="280" />
+        <bpmndi:BPMNLabel><dc:Bounds x="736" y="220" width="18" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-rejected_di" bpmnElement="flow-rejected">
+        <di:waypoint x="755" y="160" /><di:waypoint x="810" y="160" />
+        <bpmndi:BPMNLabel><dc:Bounds x="776" y="142" width="14" height="14" /></bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-cancelled_di" bpmnElement="flow-cancelled">
+        <di:waypoint x="910" y="160" /><di:waypoint x="962" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-booked_di" bpmnElement="flow-booked">
+        <di:waypoint x="910" y="300" /><di:waypoint x="960" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-transferred_di" bpmnElement="flow-transferred">
+        <di:waypoint x="1060" y="300" /><di:waypoint x="1110" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-published_di" bpmnElement="flow-published">
+        <di:waypoint x="1210" y="300" /><di:waypoint x="1262" y="300" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-to-compensation_di" bpmnElement="flow-to-compensation">
+        <di:waypoint x="1010" y="358" /><di:waypoint x="1010" y="542" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow-compensated_di" bpmnElement="flow-compensated">
+        <di:waypoint x="992" y="560" /><di:waypoint x="450" y="560" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="booking-compensation-association_di" bpmnElement="booking-compensation-association">
+        <di:waypoint x="860" y="358" /><di:waypoint x="860" y="400" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

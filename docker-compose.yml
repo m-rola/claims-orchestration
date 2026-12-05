@@ -111,6 +111,23 @@ services:
       kafka:
         condition: service_healthy
 
+  # Camunda 7.24: embedded engine, Cockpit and Tasklist at http://localhost:8092/camunda (demo/demo, marta/marta)
+  payment-service:
+    profiles: [app]
+    build:
+      context: .
+      dockerfile: payment-service/Dockerfile
+    ports: ["8092:8092"]
+    environment:
+      PAYMENTS_DB_URL: jdbc:postgresql://postgres:5432/payments
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+    mem_limit: 768m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
 volumes:
   claims-documents:
   postgres-data:

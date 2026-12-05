@@ -29,6 +29,8 @@
   <modules>
     <module>claims-service</module>
     <module>fraud-service</module>
+    <!-- Camunda 7.24 needs Spring Boot 3: its own parent, built in the same reactor -->
+    <module>payment-service</module>
   </modules>
 
   <properties>
