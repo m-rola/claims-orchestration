@@ -20,7 +20,7 @@ Three things I'd tell any team starting this:
 
 What made the switch itself boring: both engines ran side by side on a message contract first. When payments moved, the claims side didn't change at all.
 
-Full write-up and a 90-second video of the cutover below. 👇
+Full write-up and a 90-second video of the cutover below. 👇 (The video repeats the same cutover on a fresh setup with four payments.)
 
 If you're planning a Camunda 7 migration, I'm happy to compare notes.
 
@@ -44,7 +44,7 @@ Trzy rzeczy, które powiedziałbym każdemu zespołowi na starcie:
 
 Dlaczego samo przełączenie było nudne: najpierw oba silniki działały obok siebie na kontrakcie komunikatów. Kiedy wypłaty się przeniosły, po stronie szkód nie zmieniło się nic.
 
-Pełny tekst i półtoraminutowe wideo z przełączenia poniżej. 👇
+Pełny tekst i półtoraminutowe wideo z przełączenia poniżej. 👇 (Wideo powtarza to samo przełączenie na świeżym środowisku, z czterema wypłatami.)
 
 Jeśli planujesz migrację z Camundy 7, chętnie porównam doświadczenia.
 
