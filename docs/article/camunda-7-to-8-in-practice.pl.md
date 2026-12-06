@@ -1,164 +1,125 @@
-# Camunda 7 → 8 w praktyce: przeniesienie procesu razem z działającymi instancjami
+# Migracja z Camundy 7 na Camundę 8 bez zatrzymywania trwających procesów
 
-*Grudzień 2026 · [English](camunda-7-to-8-in-practice.md) · [Polski]*
+*Czego się nauczyłem, przechodząc ją naprawdę, na realistycznym systemie · [English](camunda-7-to-8-in-practice.md)*
 
-Camunda 7 Community Edition miała ostatnie wydanie w październiku 2025. Klienci Enterprise mają wsparcie do
-kwietnia 2030, a płatne wsparcie rozszerzone do 2032. Większość zespołów na Camundzie 7 musi więc podjąć
-decyzję, a potem zaplanować migrację. Plan prawie zawsze rozbija się o to samo pytanie: co z procesami, które
-działają właśnie teraz? Szkoda czeka trzy tygodnie na rzeczoznawcę, wypłata czeka na akceptację.
+Camunda 7 Community Edition dostała ostatnie wydanie w październiku 2025. Klienci Enterprise mają wsparcie do
+kwietnia 2030. Prawie każdy zespół z Camundą 7 zadaje sobie więc te same pytania. Dokąd idziemy? I co z procesami,
+które trwają właśnie teraz: szkodą, która od dwóch tygodni czeka na rzeczoznawcę, albo wypłatą czekającą na
+czyjąś akceptację?
 
-Żeby odpowiedzieć na to czymś więcej niż slajdami, zbudowałem tę sytuację od początku do końca. Repozytorium to
-system likwidacji szkód komunikacyjnych na Camundzie 8.10, a obok niego proces wypłaty na **Camundzie 7.24**.
-Wypłata jest napisana tak, jak zwykle pisze się aplikacje na Camundzie 7: delegaty Javy, wyrażenia JUEL
-wywołujące beany Springa, generowane formularze, `asyncBefore` z cyklem ponowień, błąd BPMN i kompensacja. Oba
-silniki działały obok siebie, a potem przeniosłem wypłatę na Camundę 8 oficjalnymi narzędziami Camundy. W
-chwili przełączenia czekało siedem wypłat.
+Na slajdach tej odpowiedzi nie ma, więc zbudowałem taką sytuację i przez nią przeszedłem.
 
-Ten artykuł opisuje, co było do zrobienia i co sprawdziłbym najpierw w prawdziwym systemie.
+## Układ w jednym akapicie
 
-## 1. Najpierw zdecyduj, dokąd idziesz
+Zbudowałem mały, ale realistyczny system likwidacji szkód komunikacyjnych. Szkody obsługuje **Camunda 8**. Ostatni
+krok, wypłatę odszkodowania, robi osobna, starsza aplikacja na **Camundzie 7**, napisana tak, jak pisze się wiele
+takich aplikacji w bankach i u ubezpieczycieli. To częsty stan w prawdziwych firmach: dwa silniki obok siebie.
+Rozmawiają wyłącznie przez komunikaty w Kafce. Szkoda wysyła „rozliczona, proszę wypłacić”, aplikacja płatności
+odpowiada „wypłacono” albo „anulowano”, a szkoda się zamyka.
 
-Dziś są trzy poważne opcje. Stan na grudzień 2026.
+Potem przeniosłem proces wypłaty na Camundę 8, **kiedy w toku było siedem wypłat**. Część czekała na akceptację
+dużej kwoty przez skarbnika. Inne czekały na poprawiony numer konta klienta. W jednej bank zdążył już odrzucić
+przelew.
 
-| | Camunda 8 | CIB seven | Operaton |
-|---|---|---|---|
-| Czym jest | Nowy silnik (Zeebe), zdalny klaster, job workery | Fork Camundy 7 od CIB software | Społecznościowy fork Camunda 7 CE |
-| Najnowsza wersja | 8.10 | 3.0 (listopad 2026) | 2.2 (październik 2026; poprawka 2.2.2 w listopadzie) |
-| Stos | Dowolny język przez REST/gRPC; Spring SDK | Java 17–25, Spring Boot 4.1 | Java 17–25, Spring Boot 4.1 |
-| Twój kod z Camundy 7 | Do przepisania: delegaty na job workery, JUEL na FEEL | Działa w dużej mierze bez zmian | Działa w dużej mierze bez zmian; pakiety `org.camunda` → `org.operaton` (zmienia je przepis OpenRewrite) |
-| Działające instancje | Data Migrator (oficjalny) | Aktualizacja z Camundy 7 (ten sam rodowód silnika) | Ten sam schemat bazy co Camunda 7 CE |
-| Licencja | Produkcja self-managed wymaga licencji Enterprise; poza produkcją za darmo | Apache 2.0; płatne edycje z LTS | Apache 2.0; wsparcie od niezależnych firm |
+**Wynik:** wszystkie siedem działało dalej w Camundzie 8, dokładnie w kroku, w którym się zatrzymały, ze wszystkimi
+danymi. Skarbnik dokończył je w nowej liście zadań, klienci dostali pieniądze, szkody się zamknęły. Nic nie
+zginęło, nic nie wypłacono dwa razy i nikt nie musiał niczego robić od nowa.
 
-Czwarta opcja to zostać na Camundzie 7 Enterprise do 2030. Dla części systemów to rozsądny wybór.
+Oto, czego to wymagało.
 
-Jak bym wybierał:
+## 1. Najpierw zdecyduj, dokąd idziesz, dopiero potem jak
 
-- **Fork kupuje czas bez przepisywania.** Jeśli procesy działają, a głównym problemem jest brak poprawek, fork to
-  najtańszy następny krok. Zostaje silnik osadzony w aplikacji, a więc aplikacja i silnik nadal dzielą jedną
-  transakcję bazodanową. Sprawdź, kto i jak długo będzie cię wspierał. Operaton wspiera każde wydanie minor
-  około pół roku. CIB seven daje 18 miesięcy w płatnych edycjach.
-- **Camunda 8 to inna architektura, a nie nowa wersja.** Dostajesz skalowanie poziome, silnik poza aplikacją,
-  Operate i Tasklist oraz roadmapę Camundy (z orkiestracją agentów AI). Tracisz wspólną transakcję i to w niej
-  jest prawdziwa praca (punkt 4). Licencja na produkcję self-managed to pozycja w budżecie od pierwszego dnia.
-- **To nie musi być jeden ruch.** Dwa silniki działające obok siebie to normalny stan, który może trwać
-  miesiącami. Tak zbudowałem ten projekt.
+Realnie są trzy kierunki, plus zostanie na miejscu:
 
-## 2. Współistnienie: silniki spotykają się tylko na kontrakcie
+- **Camunda 8.** Nowy silnik działający jako osobny klaster, nie wewnątrz aplikacji. Dostajesz skalowalność,
+  nowoczesne narzędzia do obsługi procesów i zadań oraz rozwój produktu, łącznie z agentami AI. Kod wokół procesów
+  piszesz od nowa. Produkcja we własnej infrastrukturze wymaga licencji Enterprise.
+- **Fork Camundy 7: Operaton (społecznościowy) lub CIB seven (rozwijany przez CIB software).** Oba na licencji
+  Apache, już na Javie 25 i Spring Boot 4, uruchamiają kod z Camundy 7 prawie bez zmian. To najtańszy sposób, żeby
+  dalej dostawać poprawki bezpieczeństwa. Sprawdź, kto i jak długo cię wspiera: Operaton wspiera każde wydanie
+  przez około pół roku, płatne wersje CIB seven przez 18 miesięcy.
+- **Camunda 7 Enterprise do 2030.** Rozsądne, jeśli system jest stabilny i i tak zostanie wymieniony.
 
-Szkoda na Camundzie 8 publikuje `ClaimSettled` do Kafki i czeka w receive tasku. Serwis na Camundzie 7 odbiera
-zdarzenie, wypłaca i publikuje `PaymentCompleted` albo `PaymentCancelled`. Po stronie szkód zamieniają się one
-w komunikaty Camundy 8: klucz korelacji to numer szkody, a id komunikatu to id zdarzenia, więc ponownie
-dostarczone zdarzenie nic nie robi.
+Fork kupuje czas. Camunda 8 to zmiana architektury, a reszta tekstu jest o tym, co ta zmiana naprawdę oznacza.
 
-Dwa szczegóły okazały się ważniejsze, niż zakładałem:
+## 2. Oficjalny konwerter daje listę zadań, a nie migrację
 
-- **Rozjazd wersji jest realny.** Camunda 7.24 działa na Spring Boot 3 i Javie 21. Reszta systemu jest na Spring
-  Boot 4 i Javie 25. To dwa parenty w jednym reaktorze Mavena i dwa obrazy uruchomieniowe. Drobiazg, ale
-  właśnie taki, który blokuje pomysł „po prostu dodajmy silnik do istniejącej aplikacji”.
-- **To kontrakt umożliwia późniejszą migrację.** Serwis szkód nigdy nie wiedział, który silnik wypłaca. Gdy
-  wypłata się przeniosła, po stronie szkód nic się nie zmieniło. Jeśli twoje procesy na Camundzie 7 wywołują się
-  nawzajem przez call activity albo dzielą zmienne, warto to rozplątać *przed* migracją.
+Camunda dostarcza Diagram Converter, który przepisuje modele procesów z Camundy 7 na format Camundy 8. Dla mojego
+procesu wypłaty zgłosił 18 uwag. Trzy były informacyjne, dziesięć mówiło „przekonwertowane, sprawdź”, a pięć „to
+musisz zrobić sam”. Mechaniczną część zrobił dobrze: formaty, proste warunki, ustawienia ponowień.
 
-## 3. Co robi Diagram Converter, a co zostawia tobie
+Zostawił wszystko tam, gdzie Camunda 7 wołała kod Javy prosto z modelu: warunek, który pytał komponent Springa
+„czy ta kwota wymaga akceptacji?”, formularze generowane z modelu i komunikat błędu zapisywany do zmiennej. Dwa
+różne wywołania dostały ten sam typ zadania, więc różnica między nimi po cichu zniknęła.
 
-`camunda-7-to-8-diagram-converter-cli local payment.bpmn --add-data-migration-execution-listener --md` daje
-przekonwertowany model i raport. Na tym procesie:
+**Wniosek:** puść konwerter na wszystkich modelach wcześnie i traktuj jego raport jak backlog. Nie widzi kodu wokół
+modeli, a tam jest większość pracy.
 
-- **Zrobione automatycznie:** przestrzenie nazw, `${accountValid}` → `=accountValid`, cykl ponowień `R3/PT10S` →
-  trzy ponowienia (z uwagą, że 10 sekund między nimi to teraz zadanie workera), listener `migrator` na
-  zdarzeniu startowym.
-- **Przekonwertowane, ale do przejrzenia:** każde wyrażenie delegata stało się typem joba (`${bookPayout}` →
-  `bookPayout`). `${paymentEvents.publish(execution, 'PaymentCompleted')}` i wariant z `'PaymentCancelled'`
-  dostały ten sam typ joba, więc zniknął argument, który je rozróżniał. Użyłem jednego workera z typem
-  zdarzenia w nagłówku zadania.
-- **Zostawione tobie:** warunek JUEL wywołujący beana (`${paymentPolicy.needsApproval(amountMinor) and ...}`:
-  „method invocation is not possible in FEEL”), wyrażenie execution listenera, generowane formularze
-  (`camunda:formData`) i `camunda:errorMessageVariable` („not supported”).
+## 3. Największej zmiany nie widać na diagramach: znika wspólna transakcja
 
-Raport to dobra lista zadań, ale nie migracja. Wszystko, co oznacza, dotyczy samego modelu, a trudniejsze zmiany
-są w kodzie wokół niego.
+W Camundzie 7 silnik zwykle siedzi w aplikacji i dzieli z nią transakcję bazodanową. Kiedy mój proces księgował
+wypłatę, wpis w księdze, wychodzący komunikat i stan procesu zapisywały się razem albo wcale. Dużo poprawności
+było za darmo i nikt tego nie zauważał.
 
-## 4. Prawdziwa praca: transakcja, którą tracisz
+W Camundzie 8 silnik jest osobnym serwerem. Przekazuje krok twojemu kodowi, kod wykonuje pracę i melduje wynik.
+Jeśli meldunek zginie, krok zostanie wydany ponownie. Dlatego każdy krok, który zmienia coś poza silnikiem, musi
+rozpoznać powtórkę. Inaczej dostajesz podwójne księgowanie, zdublowany komunikat albo drugi przelew.
 
-Na Camundzie 7 z silnikiem osadzonym krok działa w twojej transakcji bazodanowej. Moja wypłata zapisywała wpis
-w księdze, zdarzenie w outboxie i stan silnika jednym commitem. Odebrane zdarzenie z Kafki trafiało do tabeli
-inbox, a proces startował w tym samym commicie. Wiele poprawności dostawało się za darmo.
+Każdy krok zrobiłem idempotentnym: każdy zapis jest powiązany z tożsamością kroku, więc powtórka znajduje
+wcześniejszy wynik, a przelew niesie referencję, którą bank rozpoznaje. Jedną lukę trudniej domknąć: odebranie
+komunikatu „proszę wypłacić” i uruchomienie wypłaty dokładnie raz. Opisałem ją, zamiast udawać, że jej nie ma.
 
-Camunda 8 to zdalny klaster. Job worker wykonuje pracę, a potem zgłasza zakończenie, a joby są dostarczane
-**co najmniej raz**. Każdy efekt uboczny musi więc być idempotentny sam z siebie:
+**Wniosek:** zanim zrobisz cokolwiek innego, wypisz każdy krok procesu, który zapisuje do bazy albo woła inny
+system, i zapytaj: „co się stanie, jeśli wykona się dwa razy?”. Ta lista to twój prawdziwy koszt migracji.
 
-- **Wiersze księgi i outboxu z kluczem joba** (`ON CONFLICT (job_key) DO NOTHING`), a id zdarzenia w outboxie
-  wyliczane z klucza joba. Ponowiony job znajduje swój wiersz.
-- **Wywołanie banku idempotentne po referencji.** Referencja przelewu to `paymentId-jobKey`. Ponowienie używa jej
-  ponownie, a nowa próba po odrzuceniu dostaje nową. Ściśle biorąc, to ryzyko było też na Camundzie 7, bo
-  rollback po wywołaniu powtórzyłby je. Camunda 8 po prostu nie pozwala go zignorować.
-- **Inbox jest słabszy.** Wiersz inboxu jest commitowany dopiero, gdy Camunda przyjmie start. Jeśli ten commit się
-  nie uda, ponownie dostarczone zdarzenie uruchomi drugą wypłatę. Domknięcie tej luki wymaga albo startu
-  komunikatem z id zdarzenia jako id komunikatu, albo kontroli unikalności business id. Opisałem to w ADR,
-  zamiast to ukrywać.
+## 4. Trwające procesy: co się przenosi, co startuje od nowa, a co nie przechodzi
 
-Jeśli przed migracją inwentaryzujesz jedną rzecz, niech to będzie ta: **które delegaty piszą do twojej bazy
-albo wołają system zewnętrzny i co się stanie, gdy wykonają się dwa razy.**
+Data Migrator od Camundy czyta bazę Camundy 7 i odtwarza każdy trwający proces w Camundzie 8, w tym samym kroku i
+z tymi samymi danymi. Warunek: kroki w nowym modelu muszą mieć te same identyfikatory co w starym. W tych granicach
+zadziałał dokładnie tak, jak obiecuje dokumentacja. Trzy rzeczy wymagają uwagi:
 
-## 5. Drobne szczegóły modelu, które gryzą
+- **Timery liczą od nowa.** Przypomnienie „po 48 godzinach” liczyło się od chwili migracji. Dla przypomnienia to
+  bez znaczenia, dla terminu ustawowego to błąd; tam trzeba przenieść pozostały czas.
+- **Ustawienia, od których zależą trwające procesy, muszą trafić do modelu.** Próg akceptacji był ustawieniem
+  aplikacji. Gdybym przeniósł go do zmiennej ustawianej przy starcie, procesom zaczętym w Camundzie 7 po prostu by
+  jej brakowało. Stał się częścią modelu.
+- **Pamięć o „cofnięciu” nie przechodzi.** To spowodowałoby prawdziwy błąd. Między „zaksięguj wypłatę” a „wykonaj
+  przelew” Camunda 7 pamięta, że księgowanie można odwrócić, jeśli bank odrzuci przelew. Ta pamięć nie jest
+  migrowana. Wypłata przeniesiona w tym momencie zostawiłaby po odrzuceniu zaksięgowane pieniądze, których nikt
+  nie wypłacił. Rozwiązanie jest proste, kiedy się o tym wie: migruj tylko wtedy, gdy żadna wypłata nie jest w tym
+  oknie.
 
-- **Zmienne z błędu są lokalne.** Na Camundzie 8 zmienne wysłane z błędem BPMN należą do przechwytującego
-  zdarzenia brzegowego. `errorMessageVariable` wymaga tam jawnego mapowania wyjścia, inaczej następne zadanie
-  nigdy nie zobaczy komunikatu banku.
-- **Konfiguracja, od której zależy działająca instancja, musi być w modelu.** Próg akceptacji był ustawieniem
-  Springa czytanym przez beana. Jako zmienna ustawiana przy starcie nie istniałby w przeniesionych instancjach:
-  wystartowała je Camunda 7 i nigdy go nie miały. Teraz jest stałą FEEL.
-- **Listener migratora blokuje nowe instancje**, jeśli tego nie zaplanujesz. Konwerter dodaje
-  `type="migrator"`. Użyłem `=if legacyId != null then "migrator" else "noop"` i małego workera `noop`, więc
-  wypłaty startowane na Camundzie 8 w trakcie i po przełączeniu przechodzą od razu.
-- **Timery startują od nowa.** 48-godzinne przypomnienie o akceptacji liczy się od migracji. Dla przypomnienia
-  to bez znaczenia. Prawdziwy termin wymaga przeniesienia pozostałego czasu w zmiennej.
-- **Kompensacja się nie przenosi.** To jedyna rzecz, która spowodowałaby prawdziwy błąd. Wypłata czekająca
-  między *Book payout* a *Execute transfer* ma na Camundzie 7 subskrypcję kompensacji. Na Camundzie 8
-  księgowania nigdy nie było, więc nie ma czego kompensować. Odrzucony przelew zostawiłby niecofnięte
-  księgowanie. Rozwiązaniem jest warunek wstępny: w chwili migracji żadna instancja nie może być w tym oknie.
+**Wniosek:** przeczytaj ograniczenia migratora w kontekście swoich modeli i dopisz własne warunki do przełączenia.
+Narzędzie nie wie, które stany są niebezpieczne dla twojego biznesu.
 
-## 6. Przełączenie
+## 5. Najpierw uruchom oba silniki obok siebie, wtedy przełączenie jest nudne
 
-[Data Migrator](https://docs.camunda.io/docs/guides/migrating-from-camunda-7/migration-tooling/data-migrator/)
-czyta bazę Camundy 7. Dla każdej aktywnej instancji tworzy instancję na Camundzie 8 ze zmiennymi i `legacyId`,
-a potem przesuwa ją na element o **tym samym id**. Dlatego trzymaj stałe id elementów. Mój skrypt:
+Ponieważ silniki wymieniały tylko komunikaty, po stronie szkód nie zmieniło się nic, kiedy wypłaty się przeniosły.
+Samo przełączenie to krótki skrypt:
 
-1. Zatrzymuje serwis na Camundzie 7. Nic nie startuje ani się nie przesuwa; nowe `ClaimSettled` czekają w Kafce.
-2. Sprawdza: brak jobów asynchronicznych (wypłat między dwoma krokami) i brak incydentów. Jeśli są joby
-   asynchroniczne, na chwilę uruchamia Camundę 7, żeby je dokończyła, i sprawdza ponownie.
-3. Uruchamia serwis na Camundzie 8. Wdraża on model i formularze oraz dołącza do **tej samej grupy konsumentów
-   Kafki**, więc kontynuuje dokładnie od offsetu, na którym zatrzymała się Camunda 7.
-4. Uruchamia `start.sh --runtime`, a potem `--list-skipped`.
+1. Zatrzymaj starą aplikację płatności. Nowe „proszę wypłacić” czekają w Kafce.
+2. Sprawdź warunki: nic w niebezpiecznym oknie, żadnych nierozwiązanych błędów.
+3. Uruchom nową aplikację. Czyta Kafkę dokładnie od miejsca, w którym skończyła stara.
+4. Uruchom Data Migrator. Czekające wypłaty pojawiają się w Camundzie 8.
 
-Wynik: **7 z 7 wypłat przeniesionych, żadna pominięta**. Sześć było przy *Collect bank details*; jedna z nich
-przeszła już odrzucony przelew i kompensację, i zachowała komunikat banku. Wypłata na 39 000 zł była przy
-*Approve payout*. W Tasklist Camundy 8 skarb zaakceptował ją, wpisał konta dla dwóch innych, a szkody zamknęły
-się jako wypłacone. Księga wypłaty z odrzuconym przelewem pokazuje teraz `BOOKING`, `REVERSAL` (zapisane przez
-Camundę 7) i `BOOKING` (zapisane przez Camundę 8): jedna historia na dwóch silnikach. Szkoda zgłoszona po
-przełączeniu została wypłacona przez Camundę 8, a grupa konsumentów miała zerowy lag.
+Wypłata zgłoszona po przełączeniu przeszła przez nową aplikację bez opóźnienia. Księga wypłaty z odrzuconym
+przelewem opowiada jedną ciągłą historię: zaksięgowana i odwrócona przez Camundę 7, zaksięgowana ponownie przez
+Camundę 8.
 
-Czego migracja runtime nie robi: historii (osobne uruchomienie `--history`, wymaga Camundy 8 na relacyjnej
-bazie), usunięcia listenera migratora i usunięcia tabel Camundy 7. Do tego czasu stary serwis nie może już
-nigdy wystartować, bo w jego bazie przeniesione instancje nadal wyglądają na aktywne.
+**Wniosek:** jeśli twoje procesy w Camundzie 7 dzielą zmienne albo wołają się nawzajem bezpośrednio, zastąp to
+jasnym kontraktem (komunikaty, zdarzenia) *przed* migracją. Wtedy możesz przenosić jeden proces naraz.
 
-## 7. Lista kontrolna, której bym użył
+## Krótka lista kontrolna
 
-- [ ] Wybierz między Camundą 8, forkiem a pozostaniem, z warunkami licencji i wsparcia na stole.
-- [ ] Spisz każdą interakcję między procesami; zastąp wspólne zmienne i call activity między silnikami
-      kontraktem (zdarzenia, komunikaty).
-- [ ] Puść Diagram Converter na wszystkich modelach; traktuj jego raport jako backlog pracy nad modelami.
-- [ ] Spisz delegaty z efektami ubocznymi; każdy uczyń idempotentnym, zanim zaczniesz polegać na jobach „co
-      najmniej raz”.
-- [ ] Znajdź konfigurację, od której zależą działające instancje; przenieś ją do modelu albo do zmiennych,
-      które stare instancje już mają.
-- [ ] Trzymaj stałe id elementów; sprawdź zdarzenia brzegowe, kompensację, multi-instance, kontynuacje
-      asynchroniczne i timery względem ograniczeń migratora.
-- [ ] Zapisz przełączenie jako skrypt z warunkami wstępnymi i przećwicz je na kopii danych produkcyjnych.
-- [ ] Zaplanuj „potem”: historię, usunięcie listenera migratora, wyłączenie starego silnika.
+- Wybierz kierunek (Camunda 8, fork albo zostajesz) z kosztami licencji i wsparcia na stole.
+- Wprowadź kontrakty między procesami, zanim przeniesiesz którykolwiek.
+- Puść konwerter na wszystkim; raport to backlog.
+- Spraw, żeby każdy krok ze skutkami ubocznymi można było bezpiecznie wykonać dwa razy.
+- Znajdź ustawienia i stany, od których zależą trwające procesy; dopisz warunki do przełączenia.
+- Napisz skrypt przełączenia i przećwicz go na kopii danych produkcyjnych.
 
-Kod, surowy wynik konwertera, opis migracji i ADR-y są w repozytorium. Całość uruchamia się lokalnie jednym
-poleceniem: `scripts/demo.sh` dla dwóch silników obok siebie, a potem `scripts/migrate-payments.sh` dla
-przełączenia.
+Cały system uruchamia się lokalnie jednym poleceniem: oba silniki obok siebie, potem migracja. Krótkie wideo
+pokazuje przełączenie od początku do końca. Jeśli planujesz migrację z Camundy 7 i chcesz porównać doświadczenia,
+odezwij się.
 
 *Michal Rola*
