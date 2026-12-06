@@ -1,0 +1,29 @@
+# Camunda 7 -> 8 Data Migrator (camunda-7-to-8-migration-tooling 8.10.3), runtime migration of the payouts.
+# Used by scripts/migrate-payments.sh, which runs the migrator in a container on the compose network.
+camunda:
+  client:
+    mode: self-managed
+    grpc-address: http://camunda:26500
+    rest-address: http://camunda:8080
+    request-timeout-offset: PT10S
+
+  migrator:
+    # the migrator's id-mapping table, created in the Camunda 7 (payments) database
+    auto-ddl: true
+    save-skip-reason: true
+    # payment.bpmn (Camunda 8) carries this expression on its start event; new payouts get a "noop" job,
+    # completed by payment-service-c8
+    job-type: migrator
+    validation-job-type: '=if legacyId != null then "migrator" else "noop"'
+    c7:
+      data-source:
+        auto-ddl: false
+        jdbc-url: jdbc:postgresql://postgres:5432/payments
+        username: payments
+        password: payments
+        driver-class-name: org.postgresql.Driver
+
+logging:
+  level:
+    root: WARN
+    io.camunda.migration.data: INFO

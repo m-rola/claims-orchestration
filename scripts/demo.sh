@@ -7,7 +7,12 @@ cd "$(dirname "$0")/.."
 API=${API:-http://localhost:8090}
 
 echo "▶ Starting Camunda 8, PostgreSQL, Kafka, claims-service, fraud-service and payment-service (Camunda 7)…"
-docker compose --profile app up -d --build --wait
+if [[ -n $(docker compose ps -a -q payment-service-c8 2>/dev/null) ]]; then
+  # payouts were migrated to Camunda 8 (scripts/migrate-payments.sh): never start the Camunda 7 service again
+  docker compose --profile app --profile migrated up -d --build --wait --scale payment-service=0
+else
+  docker compose --profile app up -d --build --wait
+fi
 
 report() {  # policy damage amount description [estimate.pdf] [bank account]
   local claim="{\"policyNumber\":\"$1\",\"incidentDate\":\"2026-11-20\",\"damageType\":\"$2\",\"description\":\"$4\",\"estimatedAmount\":$3${6:+,\"bankAccount\":\"$6\"}}"
@@ -71,5 +76,6 @@ cat <<INFO
   Tasklist   http://localhost:8088/tasklist   anna, piotr (adjusters), ewa (team lead), tomasz (fraud); password = user
   Operate    http://localhost:8088/operate    demo/demo — search by claim number
   Camunda 7  http://localhost:8092/camunda    payouts: Cockpit demo/demo, Tasklist marta/marta (treasury)
+  Migrate the payouts to Camunda 8, running ones included: scripts/migrate-payments.sh
   Walkthrough: docs/demo.md · stop: docker compose --profile app down
 INFO
