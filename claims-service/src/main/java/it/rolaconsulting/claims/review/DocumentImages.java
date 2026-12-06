@@ -18,7 +18,6 @@ import org.springframework.util.MimeTypeUtils;
 
 /**
  * Documents as images for a vision model: PDF pages rendered at 150 dpi (first two pages), images as they are.
- * Adapted from another project.
  */
 final class DocumentImages {
 
