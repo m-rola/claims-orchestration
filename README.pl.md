@@ -10,7 +10,8 @@ z **Camunda 7** bez zatrzymywania działających procesów.
 Status: **etap 3 w toku** — cztery procesy: trzy na klastrze Camunda 8.10 i wypłata, która startuje na
 **Camundzie 7.24** obok nich (przez Kafkę), a potem jest **migrowana na Camundę 8 razem z działającymi
 instancjami** oficjalnymi narzędziami Camundy — [opis migracji](docs/migration/payment.md). Każdy etap
-uruchamiany jednym poleceniem. Dalej: artykuł o migracji. Plan: [docs/spec.md](docs/spec.md).
+uruchamiany jednym poleceniem. Artykuł: [Camunda 7 → 8 w praktyce](docs/article/camunda-7-to-8-in-practice.pl.md).
+Plan: [docs/spec.md](docs/spec.md).
 
 Dokumentacja techniczna (ADR, architektura, kontrakt zdarzeń, przewodnik demo) jest po angielsku.
 

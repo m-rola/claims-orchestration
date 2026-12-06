@@ -10,7 +10,8 @@ A multi-process insurance claims system on **Camunda 8**, and a worked example o
 Status: **stage 3 in progress** — four processes: three on a Camunda 8.10 cluster, and the payout, which starts
 on **Camunda 7.24** next to them (through Kafka) and is then **migrated to Camunda 8 with its running
 instances** using Camunda's official tooling — [migration guide](docs/migration/payment.md). Runnable with one
-command each. Next: an article on the migration. Plan: [docs/spec.md](docs/spec.md).
+command each. Article: [Camunda 7 → 8 in practice](docs/article/camunda-7-to-8-in-practice.md). Plan:
+[docs/spec.md](docs/spec.md).
 
 ![claim-handling process](docs/images/claim-handling.svg)
 
