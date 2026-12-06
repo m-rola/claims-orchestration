@@ -61,6 +61,9 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      # a consumer that starts before claims-service auto-creates claims.events: give it the same 3 partitions,
+      # otherwise it reads only partition 0 until its metadata refresh (5 min)
+      KAFKA_NUM_PARTITIONS: 3
     ports: ["29094:29094"]
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 > /dev/null"]

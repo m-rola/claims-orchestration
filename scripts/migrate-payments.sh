@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 MIGRATOR_VERSION=8.10.3
 PG_DRIVER_VERSION=42.7.13
 TOOLS=.tools/data-migrator-$MIGRATOR_VERSION
-NETWORK=$(docker network ls --format '{{.Name}}' | grep -m1 'claims-orchestration_default')
+NETWORK=$(docker compose ps -q postgres | head -1 | xargs docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}}{{end}}')
 
 psql() { docker compose exec -T postgres psql -U payments -d payments -tAc "$1"; }
 
