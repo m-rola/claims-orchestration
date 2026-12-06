@@ -1,6 +1,6 @@
 # Claims Orchestration — specification
 
-Status: **stage 3 in progress** — M1–M9 done (payout on Camunda 7.24 alongside Camunda 8); next M10 · spec 2026-12-05, updated 2026-12-06
+Status: **stage 3 in progress** — M1–M10 done (payout on Camunda 7.24, then migrated to Camunda 8 with its running instances); next M11, the article · spec 2026-12-05, updated 2026-12-06
 
 ## 1. Goal
 

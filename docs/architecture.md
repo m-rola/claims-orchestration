@@ -84,6 +84,11 @@ forms, a timer cycle, a BPMN error and compensation — what a migration to Camu
 
 ![payment](images/payment.svg)
 
+After the migration (M10, [ADR 0009](adr/0009-migrating-payment-to-camunda-8.md),
+[migration guide](migration/payment.md)) the same model — same ids, same layout, so the same picture — runs on
+the Camunda 8 cluster with job workers from `payment-service-c8`, which takes over the database, the Kafka
+consumer group and the topics. Before the cutover only one of the two payment services runs.
+
 ## How the parts talk
 
 | From | To | How | Why this way |

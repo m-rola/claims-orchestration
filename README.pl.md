@@ -7,10 +7,10 @@ z **Camunda 7** bez zatrzymywania działających procesów.
 
 [![CI](https://github.com/m-rola/claims-orchestration/actions/workflows/ci.yml/badge.svg)](https://github.com/m-rola/claims-orchestration/actions/workflows/ci.yml)
 
-Status: **etap 3 w toku** — cztery procesy w trzech serwisach: trzy na klastrze Camunda 8.10, a wypłata na
-**Camunda 7.24** działająca obok, przez Kafkę — stan, w którym jest większość firm w trakcie migracji.
-Uruchamiane jednym poleceniem. Dalej: migracja wypłaty na Camundę 8 razem z działającymi instancjami. Plan:
-[docs/spec.md](docs/spec.md).
+Status: **etap 3 w toku** — cztery procesy: trzy na klastrze Camunda 8.10 i wypłata, która startuje na
+**Camundzie 7.24** obok nich (przez Kafkę), a potem jest **migrowana na Camundę 8 razem z działającymi
+instancjami** oficjalnymi narzędziami Camundy — [opis migracji](docs/migration/payment.md). Każdy etap
+uruchamiany jednym poleceniem. Dalej: artykuł o migracji. Plan: [docs/spec.md](docs/spec.md).
 
 Dokumentacja techniczna (ADR, architektura, kontrakt zdarzeń, przewodnik demo) jest po angielsku.
 
@@ -26,6 +26,7 @@ Dokumentacja techniczna (ADR, architektura, kontrakt zdarzeń, przewodnik demo) 
 | Zdarzenia domenowe z **execution listenerów** przez transakcyjny outbox do Kafki | [ADR 0005](docs/adr/0005-domain-events-execution-listeners-and-outbox.md), [kontrakt zdarzeń](docs/events.md) |
 | Komunikacja proces–proces między serwisami: Kafka na wejściu, komunikaty Camundy na wyjściu, idempotentnie w obie strony | [ADR 0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md) |
 | **Camunda 7 i Camunda 8 obok siebie**: wypłata na Camundzie 7.24 (delegaty, JUEL, kompensacja) uruchamiana przez Camundę 8 i raportująca do niej przez Kafkę; inbox i outbox w transakcji silnika | [ADR 0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md), [`payment`](docs/images/payment.svg) |
+| **Migracja Camunda 7 → 8 z działającymi instancjami**: przerobione uwagi Diagram Convertera, delegaty i JUEL na job workery i FEEL, wspólna transakcja zastąpiona idempotencją, a potem Data Migrator przenoszący czekające wypłaty na to samo zadanie w Camundzie 8 | [opis migracji](docs/migration/payment.md), [ADR 0009](docs/adr/0009-migrating-payment-to-camunda-8.md), `scripts/migrate-payments.sh` |
 | Termin ustawowy (art. 817 KC) nad całą szkodą, testowany przesuwaniem zegara silnika | [ADR 0004](docs/adr/0004-statutory-deadline-and-terminate-end-events.md) |
 | AI, które czyta dokumenty, ale tylko rekomenduje; deterministyczne odtwarzanie w testach i demo | [ADR 0002](docs/adr/0002-ai-recommends-replay-by-default.md) |
 | Camunda Process Test: każdy element i przepływ każdego procesu na Camundzie 8 pokryty testami na prawdziwym silniku; camunda-bpm-assert dla Camundy 7 | `mvn verify` |
@@ -87,7 +88,8 @@ scripts/demo.sh
 ```
 
 Uruchamia Camundę 8, PostgreSQL, Kafkę i trzy serwisy, zgłasza dziewięć przykładowych szkód i pokazuje ich
-zdarzenia. Dalej według [przewodnika demo](docs/demo.md): Operate, likwidator i zasada czterech oczu
+zdarzenia. Potem `scripts/migrate-payments.sh` przenosi wypłaty, także te w toku, na Camundę 8.
+Dalej według [przewodnika demo](docs/demo.md): Operate, likwidator i zasada czterech oczu
 w Tasklist, brakujące dokumenty, wycena rzeczoznawcy, kontrola fraudu, wypłata w Cockpicie i Tasklist
 Camundy 7, Kafka i ścieżki zależne od czasu.
 
@@ -208,6 +210,7 @@ Prompt: [`prompts/estimate-review-v1.md`](claims-service/src/main/resources/prom
 | claims-service | http://localhost:8090 |
 | fraud-service | http://localhost:8091 (bez API; Kafka na wejściu, komunikaty Camundy na wyjściu) |
 | payment-service — Cockpit, Tasklist, REST Camundy 7 | http://localhost:8092/camunda, http://localhost:8092/engine-rest |
+| payment-service-c8 — po migracji (job workery; zadania w Tasklist Camundy 8) | http://localhost:8093 |
 | PostgreSQL | localhost:5434 |
 | Kafka | localhost:29094 |
 
@@ -228,6 +231,7 @@ i inbox — jedna transakcja). Przesłane dokumenty trafiają do
 | [0006](docs/adr/0006-expert-appraisal-as-called-process.md) | Wycena rzeczoznawcy jako wywoływany proces z jawnym kontraktem |
 | [0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md) | Kontrola fraudu: osobny serwis, start z Kafki, odpowiedź komunikatem |
 | [0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md) | Wypłaty na Camundzie 7, obok Camundy 8, przez Kafkę |
+| [0009](docs/adr/0009-migrating-payment-to-camunda-8.md) | Migracja wypłaty na Camundę 8 razem z działającymi instancjami |
 
 ## Testy
 
@@ -249,5 +253,8 @@ Camunda Process Test uruchamia Camundę w kontenerze, a Testcontainers PostgreSQ
   i śladem w księdze; `ClaimSettled` dostarczony dwa razy uruchamia jedną wypłatę; `PaymentCompleted` trafia
   do `payments.events`. `claims-service` pokrywa swoją stronę: wynik wypłaty dostarczony dwa razy zamyka szkodę
   raz.
+- `payment-service-c8`: te same przypadki na zmigrowanym modelu, każdy element i przepływ pokryty; wypłata
+  postawiona tam, gdzie czekała przeniesiona instancja, idzie dalej bez drugiej akceptacji; instancja z
+  `legacyId` czeka na migrator; ponowiony job księguje i przelewa raz; kontrakt Kafki bez zmian.
 
-Raporty pokrycia: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`.
+Raporty pokrycia: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`, `payment-service-c8/target/coverage-report/`.

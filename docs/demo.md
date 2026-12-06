@@ -110,6 +110,23 @@ start in *Collect bank details*. Payouts above 20,000 PLN (the 42,000 PLN apprai
 *Approve payout* by treasury, with a reminder every 48 hours; declining it ends the claim as *Payment
 cancelled*.
 
+### Migrating the payouts to Camunda 8
+
+```bash
+scripts/migrate-payments.sh
+```
+
+Stops the Camunda 7 service, checks that no payout is between two steps, starts `payment-service-c8` and runs
+Camunda's **Data Migrator**: every payout waiting in Camunda 7 continues in Camunda 8 at the same task, with its
+variables (the first run downloads the migrator, about 60 MB). Then:
+
+1. **Operate** — process *Claim payout*: the migrated instances, each with `legacyId` = its Camunda 7 id.
+2. **Tasklist** http://localhost:8088/tasklist as **marta** / marta: the same tasks as in Camunda 7 Tasklist,
+   now with Camunda Forms. Complete one — the claim closes as paid, exactly as before.
+3. The ledger query above: entries written by Camunda 7 and by Camunda 8 for the same payout.
+
+What changed and why: [migration guide](migration/payment.md).
+
 ## 7. Kafka — domain events
 
 ```bash

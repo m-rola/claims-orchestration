@@ -7,10 +7,10 @@ A multi-process insurance claims system on **Camunda 8**, and a worked example o
 
 [![CI](https://github.com/m-rola/claims-orchestration/actions/workflows/ci.yml/badge.svg)](https://github.com/m-rola/claims-orchestration/actions/workflows/ci.yml)
 
-Status: **stage 3 in progress** — four processes in three services: three on a Camunda 8.10 cluster, and the
-payout on **Camunda 7.24** running alongside, through Kafka — the state most companies are in mid-migration.
-Runnable with one command. Next: migrating the payout to Camunda 8 with its running instances. Plan:
-[docs/spec.md](docs/spec.md).
+Status: **stage 3 in progress** — four processes: three on a Camunda 8.10 cluster, and the payout, which starts
+on **Camunda 7.24** next to them (through Kafka) and is then **migrated to Camunda 8 with its running
+instances** using Camunda's official tooling — [migration guide](docs/migration/payment.md). Runnable with one
+command each. Next: an article on the migration. Plan: [docs/spec.md](docs/spec.md).
 
 ![claim-handling process](docs/images/claim-handling.svg)
 
@@ -24,6 +24,7 @@ Runnable with one command. Next: migrating the payout to Camunda 8 with its runn
 | Domain events from **execution listeners** through a transactional outbox to Kafka | [ADR 0005](docs/adr/0005-domain-events-execution-listeners-and-outbox.md), [event contract](docs/events.md) |
 | Process-to-process communication across services: Kafka in, Camunda messages out, idempotent both ways | [ADR 0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md) |
 | **Camunda 7 and Camunda 8 side by side**: a Camunda 7.24 payout (delegates, JUEL, compensation) driven by and reporting to Camunda 8 through Kafka; inbox and outbox in the engine's transaction | [ADR 0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md), [`payment`](docs/images/payment.svg) |
+| **Camunda 7 → 8 migration with running instances**: Diagram Converter findings worked through, delegates and JUEL to job workers and FEEL, a shared transaction replaced by idempotency, then the Data Migrator moving waiting payouts to the same task in Camunda 8 | [migration guide](docs/migration/payment.md), [ADR 0009](docs/adr/0009-migrating-payment-to-camunda-8.md), `scripts/migrate-payments.sh` |
 | Legal deadline (art. 817 KC) over the whole claim, tested by moving the engine clock | [ADR 0004](docs/adr/0004-statutory-deadline-and-terminate-end-events.md) |
 | AI that reads documents but only recommends; deterministic replay for tests and demos | [ADR 0002](docs/adr/0002-ai-recommends-replay-by-default.md) |
 | Camunda Process Test: every element and flow of every Camunda 8 process covered, against a real engine; camunda-bpm-assert for Camunda 7 | `mvn verify` |
@@ -83,7 +84,8 @@ scripts/demo.sh
 ```
 
 Starts Camunda 8, PostgreSQL, Kafka and the three services, reports nine sample claims and prints their events.
-Then follow the [demo guide](docs/demo.md): Operate, adjuster and four-eyes in Tasklist, missing documents,
+Then `scripts/migrate-payments.sh` moves the payouts, running ones included, to Camunda 8.
+Follow the [demo guide](docs/demo.md): Operate, adjuster and four-eyes in Tasklist, missing documents,
 expert appraisal, fraud check, the payout in Camunda 7 Cockpit and Tasklist, Kafka, and the time-dependent paths.
 
 ## Run for development
@@ -202,6 +204,7 @@ The prompt is [`prompts/estimate-review-v1.md`](claims-service/src/main/resource
 | claims-service | http://localhost:8090 |
 | fraud-service | http://localhost:8091 (no API; Kafka in, Camunda messages out) |
 | payment-service — Camunda 7 Cockpit, Tasklist, REST | http://localhost:8092/camunda, http://localhost:8092/engine-rest |
+| payment-service-c8 — after the migration (job workers; tasks in Camunda 8 Tasklist) | http://localhost:8093 |
 | PostgreSQL | localhost:5434 |
 | Kafka | localhost:29094 |
 
@@ -222,6 +225,7 @@ tables, ledger, outbox and inbox — one transaction). Uploaded documents are ke
 | [0006](docs/adr/0006-expert-appraisal-as-called-process.md) | Expert appraisal as a called process with an explicit contract |
 | [0007](docs/adr/0007-fraud-check-through-kafka-and-messages.md) | Fraud check: a separate service, started from Kafka, answering with a message |
 | [0008](docs/adr/0008-payment-on-camunda-7-alongside-camunda-8.md) | Payouts on Camunda 7, alongside Camunda 8, through Kafka |
+| [0009](docs/adr/0009-migrating-payment-to-camunda-8.md) | Migrating the payout to Camunda 8, running instances included |
 
 ## Tests
 
@@ -242,5 +246,8 @@ Camunda Process Test starts Camunda in a container, Testcontainers PostgreSQL an
   missing and invalid IBANs, approval and refusal, the 48-hour reminder, a rejected transfer with compensation
   and the ledger it leaves; a `ClaimSettled` delivered twice starts one payout; `PaymentCompleted` reaches
   `payments.events`. `claims-service` covers its side: a payment outcome delivered twice closes the claim once.
+- `payment-service-c8`: the same cases on the migrated model, every element and flow covered; a payout placed
+  where a migrated one waits continues without a second approval; an instance with `legacyId` waits for the
+  migrator; a retried job books and transfers once; the Kafka contract unchanged.
 
-Coverage reports: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`.
+Coverage reports: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`, `payment-service-c8/target/coverage-report/`.
