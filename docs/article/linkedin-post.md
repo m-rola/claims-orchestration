@@ -12,15 +12,15 @@ So I built a realistic case and went through it. Insurance claims run on Camunda
 
 Three things I'd tell any team starting this:
 
-1️⃣ The converter gives you a to-do list, not a migration. On one process: 18 findings, 5 of them "do this yourself". Everything where the model called Java code directly is yours to rewrite.
+1. The converter gives you a to-do list, not a migration. On one process: 18 findings, 5 of them "do this yourself". Everything where the model called Java code directly is yours to rewrite.
 
-2️⃣ The real cost is invisible in the diagrams. Camunda 7 shared your database transaction; Camunda 8 doesn't. Every step that books, sends or transfers must be safe to run twice. Make that list first.
+2. The real cost is invisible in the diagrams. Camunda 7 shared your database transaction; Camunda 8 doesn't. Every step that books, sends or transfers must be safe to run twice. Make that list first.
 
-3️⃣ Running processes move well, with exceptions you must know. Position and data move. Timers start counting again. "Undo" (compensation) state does not move at all, so the cutover needs your own preconditions.
+3. Running processes move well, with exceptions you must know. Position and data move. Timers start counting again. "Undo" (compensation) state does not move at all, so the cutover needs your own preconditions.
 
 What made the switch itself boring: both engines ran side by side on a message contract first. When payments moved, the claims side didn't change at all.
 
-Full write-up and a 90-second video of the cutover below. 👇 (The video repeats the same cutover on a fresh setup with four payments.)
+Full write-up and a 90-second video of the cutover below. The video repeats the same cutover on a fresh setup with four payments.
 
 If you're planning a Camunda 7 migration, I'm happy to compare notes.
 
@@ -36,15 +36,15 @@ Zbudowałem więc realistyczny przypadek i przez niego przeszedłem. Szkody ubez
 
 Trzy rzeczy, które powiedziałbym każdemu zespołowi na starcie:
 
-1️⃣ Konwerter daje listę zadań, a nie migrację. Na jednym procesie: 18 uwag, w tym 5 „zrób to sam”. Wszystko, gdzie model wołał kod Javy bezpośrednio, przepisujesz ty.
+1. Konwerter daje listę zadań, a nie migrację. Na jednym procesie: 18 uwag, w tym 5 „zrób to sam”. Wszystko, gdzie model wołał kod Javy bezpośrednio, przepisujesz ty.
 
-2️⃣ Prawdziwego kosztu nie widać na diagramach. Camunda 7 dzieliła z aplikacją transakcję bazodanową, Camunda 8 nie. Każdy krok, który księguje, wysyła albo robi przelew, musi być bezpieczny przy dwukrotnym wykonaniu. Tę listę zrób najpierw.
+2. Prawdziwego kosztu nie widać na diagramach. Camunda 7 dzieliła z aplikacją transakcję bazodanową, Camunda 8 nie. Każdy krok, który księguje, wysyła albo robi przelew, musi być bezpieczny przy dwukrotnym wykonaniu. Tę listę zrób najpierw.
 
-3️⃣ Trwające procesy przechodzą dobrze, z wyjątkami, które trzeba znać. Miejsce w procesie i dane przechodzą. Timery liczą od nowa. Stan „cofnięcia” (kompensacji) nie przechodzi wcale, więc przełączenie potrzebuje własnych warunków.
+3. Trwające procesy przechodzą dobrze, z wyjątkami, które trzeba znać. Miejsce w procesie i dane przechodzą. Timery liczą od nowa. Stan „cofnięcia” (kompensacji) nie przechodzi wcale, więc przełączenie potrzebuje własnych warunków.
 
 Dlaczego samo przełączenie było nudne: najpierw oba silniki działały obok siebie na kontrakcie komunikatów. Kiedy wypłaty się przeniosły, po stronie szkód nie zmieniło się nic.
 
-Pełny tekst i półtoraminutowe wideo z przełączenia poniżej. 👇 (Wideo powtarza to samo przełączenie na świeżym środowisku, z czterema wypłatami.)
+Pełny tekst i półtoraminutowe wideo z przełączenia poniżej. Wideo powtarza to samo przełączenie na świeżym środowisku, z czterema wypłatami.
 
 Jeśli planujesz migrację z Camundy 7, chętnie porównam doświadczenia.
 
