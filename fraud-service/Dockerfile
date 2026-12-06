@@ -6,6 +6,7 @@ COPY pom.xml .
 COPY claims-service/pom.xml claims-service/
 COPY fraud-service/pom.xml fraud-service/
 COPY payment-service/pom.xml payment-service/
+COPY payment-service-c8/pom.xml payment-service-c8/
 RUN mvn -B -q -pl fraud-service dependency:go-offline
 COPY fraud-service/src fraud-service/src
 RUN mvn -B -q -pl fraud-service -DskipTests package

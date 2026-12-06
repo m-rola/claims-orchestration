@@ -1,0 +1,22 @@
+{
+  "id": "collect-bank-details-form",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": { "name": "hand-written", "version": "1" },
+  "schemaVersion": 18,
+  "components": [
+    {
+      "id": "summary",
+      "type": "text",
+      "text": "=\"### Payout \" + paymentId + \" · claim \" + claimNumber + \"\\n\\nAmount: **\" + string(amountMinor / 100) + \" PLN**\" + (if transferRejection != null then \"\\n\\n> The bank rejected the last transfer: \" + transferRejection else \"\")"
+    },
+    {
+      "id": "bankAccount",
+      "key": "bankAccount",
+      "label": "Bank account (IBAN)",
+      "type": "textfield",
+      "validate": { "required": true }
+    }
+  ]
+}

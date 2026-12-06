@@ -128,6 +128,28 @@ services:
       kafka:
         condition: service_healthy
 
+  # The same payout after the migration to Camunda 8 (M10). Not started with the app: scripts/migrate-payments.sh
+  # stops payment-service, moves its running instances to Camunda 8 and starts this one in its place.
+  payment-service-c8:
+    profiles: [migrated]
+    build:
+      context: .
+      dockerfile: payment-service-c8/Dockerfile
+    ports: ["8093:8093"]
+    environment:
+      PAYMENTS_DB_URL: jdbc:postgresql://postgres:5432/payments
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      CAMUNDA_GRPC_ADDRESS: http://camunda:26500
+      CAMUNDA_REST_ADDRESS: http://camunda:8080
+    mem_limit: 512m
+    depends_on:
+      postgres:
+        condition: service_healthy
+      camunda:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
 volumes:
   claims-documents:
   postgres-data:

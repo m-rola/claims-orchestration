@@ -31,6 +31,8 @@
     <module>fraud-service</module>
     <!-- Camunda 7.24 needs Spring Boot 3: its own parent, built in the same reactor -->
     <module>payment-service</module>
+    <!-- the same payout after the migration to Camunda 8 (M10) -->
+    <module>payment-service-c8</module>
   </modules>
 
   <properties>

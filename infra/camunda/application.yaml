@@ -14,6 +14,7 @@ camunda:
     authorizations:
       enabled: false
     initialization:
+      # Treasury (marta) approves payouts once they run on Camunda 8 (M10).
       # Two adjusters to try four-eyes in Tasklist (one assesses, the other confirms) and a team lead for escalations.
       users:
         - username: "demo"
@@ -36,12 +37,17 @@ camunda:
           password: "tomasz"
           name: "Tomasz Zieliński (fraud investigator)"
           email: "tomasz@example.com"
+        - username: "marta"
+          password: "marta"
+          name: "Marta Lewandowska (treasury)"
+          email: "marta@example.com"
       defaultRoles.admin.users:
         - "demo"
         - "anna"
         - "piotr"
         - "ewa"
         - "tomasz"
+        - "marta"
   data:
     secondary-storage:
       type: rdbms

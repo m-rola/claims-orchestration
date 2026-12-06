@@ -1,0 +1,27 @@
+{
+  "id": "approve-payout-form",
+  "type": "default",
+  "executionPlatform": "Camunda Cloud",
+  "executionPlatformVersion": "8.10.0",
+  "exporter": { "name": "hand-written", "version": "1" },
+  "schemaVersion": 18,
+  "components": [
+    {
+      "id": "summary",
+      "type": "text",
+      "text": "=\"### Payout \" + paymentId + \" · claim \" + claimNumber + \"\\n\\nAmount: **\" + string(amountMinor / 100) + \" PLN** to \" + bankAccount"
+    },
+    {
+      "id": "approved",
+      "key": "approved",
+      "label": "Approve the payout",
+      "type": "checkbox"
+    },
+    {
+      "id": "approvalComment",
+      "key": "approvalComment",
+      "label": "Comment",
+      "type": "textfield"
+    }
+  ]
+}
