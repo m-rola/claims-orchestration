@@ -1,6 +1,6 @@
 # Migrating from Camunda 7 to 8. What happens to payouts already in flight?
 
-*A tested migration on a realistic system · [Polski](camunda-7-to-8-in-practice.pl.md)*
+*A hands-on migration of an insurance payout workflow · [Polski](camunda-7-to-8-in-practice.pl.md)*
 
 I migrated an insurance payout workflow from Camunda 7 to Camunda 8 with seven payouts in flight. Some were
 waiting for treasury approval, others for corrected bank details. One had already had a transfer rejected by the
@@ -24,13 +24,13 @@ and the claims closed. Nothing was lost, nothing was paid twice and nobody had t
 ## 1. Decide where you are going before you plan how
 
 Camunda 7 Community Edition got its last feature release, 7.24, on 14 October 2025. Standard Enterprise support
-runs until 9 April 2030. There are three realistic destinations, plus staying where you are:
+runs until 9 April 2030. There are three practical options:
 
 - **Camunda 8.** A new engine running as a separate cluster, not inside your application. You get scalability, a
   modern operations and task UI, and Camunda's roadmap, AI agents included. You rewrite the code around your
   processes. Self-managed production use requires an Enterprise license.
 - **A Camunda 7 fork: Operaton (community) or CIB seven (backed by CIB software).** Both are Apache-licensed and
-  run Camunda 7 code with little change. Their current releases, Operaton 2.2 and CIB seven 3.0, support Spring
+  can reuse much of an existing Camunda 7 codebase. Their current releases, Operaton 2.2 and CIB seven 3.0, support Spring
   Boot 4. Check who supports the version you would run, and for how long, in the support policy of the exact
   edition.
 - **Stay on Camunda 7 Enterprise until 2030.** Reasonable if the system is stable and will be replaced anyway.
@@ -72,24 +72,22 @@ and ask "what happens if this runs twice?" That list is your real migration effo
 
 ## 4. Running processes: what moves, what restarts, what does not move
 
-Camunda's Data Migrator reads the Camunda 7 database and recreates each running process in Camunda 8, at the
+Camunda's Data Migrator reads the Camunda 7 database and recreates supported running instances in Camunda 8, at the
 same step and with its process variables. For that to work, the steps in the new model must keep the same IDs as
 in the old one. Task assignments and due dates are not carried over; my tasks were offered to a candidate group
 defined in the model, so that did not matter here. Inside those limits it worked as documented. Three things
 deserve attention:
 
 - **The 48-hour reminder restarted.** The "remind treasury after 48 hours" timer counted from the moment of
-  migration. That is harmless for a reminder and wrong for a legal deadline; those need the remaining time
-  carried over.
+  migration. That was acceptable for this reminder. For a legal deadline, I would preserve the original due
+  time.
 - **Settings that running processes depend on must move into the model.** The approval threshold was an
   application setting. Moved into a variable set at start, it would simply be missing in processes started by
   Camunda 7. It became part of the model.
-- **Compensation state does not carry over.** This one would have caused a real error. Between "book the payout"
-  and "make the transfer", Camunda 7 remembers that the booking can be reversed (compensated) if the bank rejects
-  the transfer. The Data Migrator documents that this state is not migrated. I did not migrate a payout in that
-  state to see it fail; I made it a precondition instead. A payment moved at that moment would, after a
-  rejection, leave money booked that was never paid. The fix is simple once you know it: migrate only when no
-  payment is in that window.
+- **I excluded payouts with pending compensation.** After booking a payout, the workflow may still need to
+  reverse the ledger entry if the bank rejects the transfer. I did not verify that this pending compensation
+  would survive migration, and if it did not, a rejected transfer would leave money booked that was never paid.
+  So the cutover check required that no payout be in that state.
 
 **Takeaway:** read the migrator's limitations against your models, then add your own preconditions to the
 cutover. The tool can't know which states are dangerous for your business.
@@ -141,6 +139,7 @@ the estimate, though, have to come from your own inventory.
 - Script the cutover and rehearse it on a copy of production data.
 
 The whole system runs locally with one command: both engines side by side, then the migration. The 90-second
-video in the post shows the same cutover in a fresh environment with four payouts. If you are planning a Camunda 7 migration and want to compare notes, get in touch.
+video in the post shows the same cutover in a fresh environment with four payouts. If you are planning a Camunda 7
+migration and want to compare notes, get in touch.
 
 *Michal Rola*

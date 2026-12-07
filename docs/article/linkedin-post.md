@@ -16,7 +16,7 @@ Three things I'd tell any team starting this:
 
 2. The real cost is invisible in the diagrams. Camunda 7 shared your database transaction; Camunda 8 doesn't. Every step that books, sends or transfers must be safe to run twice. Make that list first.
 
-3. Running processes move well, with exceptions you must know. Position and data move. Timers start counting again. "Undo" (compensation) state does not move at all, so the cutover needs your own preconditions.
+3. Running processes move well, with exceptions you must know. Position and variables move. Timers start counting again. And some states are risky enough to keep out of the cutover: I excluded payouts that might still need their booking reversed.
 
 What made the switch itself boring: both engines ran side by side on a message contract first. When payments moved, the claims side didn't change at all.
 
@@ -40,7 +40,7 @@ Trzy rzeczy, które powiedziałbym każdemu zespołowi na starcie:
 
 2. Prawdziwego kosztu nie widać na diagramach. Camunda 7 dzieliła z aplikacją transakcję bazodanową, Camunda 8 nie. Każdy krok, który księguje, wysyła albo robi przelew, musi być bezpieczny przy dwukrotnym wykonaniu. Tę listę zrób najpierw.
 
-3. Trwające procesy przechodzą dobrze, z wyjątkami, które trzeba znać. Miejsce w procesie i dane przechodzą. Timery liczą od nowa. Stan „cofnięcia” (kompensacji) nie przechodzi wcale, więc przełączenie potrzebuje własnych warunków.
+3. Trwające procesy przechodzą dobrze, z wyjątkami, które trzeba znać. Miejsce w procesie i zmienne przechodzą. Timery liczą od nowa. A niektóre stany lepiej wyłączyć z przełączenia: wykluczyłem wypłaty, którym mogło jeszcze trzeba cofnąć księgowanie.
 
 Dlaczego samo przełączenie było nudne: najpierw oba silniki działały obok siebie na kontrakcie komunikatów. Kiedy wypłaty się przeniosły, po stronie szkód nie zmieniło się nic.
 
