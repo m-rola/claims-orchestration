@@ -1,4 +1,4 @@
-# Migracja z Camundy 7 na Camundę 8 bez zatrzymywania trwających procesów
+# Migracja z Camundy 7 do 8. Co z wypłatami, które są już w toku?
 
 *Czego się nauczyłem, przechodząc ją naprawdę, na realistycznym systemie · [English](camunda-7-to-8-in-practice.md)*
 
@@ -108,6 +108,22 @@ Camundę 8.
 
 **Wniosek:** jeśli twoje procesy w Camundzie 7 dzielą zmienne albo wołają się nawzajem bezpośrednio, zastąp to
 jasnym kontraktem (komunikaty, zdarzenia) *przed* migracją. Wtedy możesz przenosić jeden proces naraz.
+
+## Czego ten przykład nie obejmuje
+
+To jeden proces i kilka trwających wypłat. Wystarczy, żeby pokazać mechanikę, ale nie najtrudniejsze części
+dużego środowiska na Camundzie 7:
+
+- Setki wersji procesów i wiele procesów, które wywołują się nawzajem.
+- Delegaty Javy, skrypty Groovy albo JavaScript i własne pluginy silnika rozsiane po modelach.
+- Lata historii. Tutaj przeniosłem tylko trwające instancje (tryb runtime Data Migratora). Historia z Camundy 7
+  została w starej bazie, a o nią audytor w firmie regulowanej na pewno zapyta.
+- Skala: ile trwa migracja dziesiątek tysięcy instancji i co po drodze się wysypie.
+- Incydenty i nieudane zadania w chwili przełączenia.
+
+Tam idzie większość pracy. Metoda zostaje ta sama: raport konwertera jako lista zadań, efekty uboczne bezpieczne
+przy dwukrotnym wykonaniu, warunki przełączenia i próba na kopii danych produkcyjnych. Plan i wycenę trzeba
+jednak zbudować na własnej inwentaryzacji.
 
 ## Krótka lista kontrolna
 

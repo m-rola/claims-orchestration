@@ -220,6 +220,26 @@ serwisów są w tym samym PostgreSQL: `claims` (outbox) i `payments` (tabele sil
 i inbox — jedna transakcja). Przesłane dokumenty trafiają do
 `claims-service/data/documents` (w Dockerze: wolumen).
 
+## Zakres bezpieczeństwa
+
+To lokalne demo na fikcyjnych danych, a nie utwardzone wdrożenie. Świadomie pominięte:
+
+- **REST API usług nie ma uwierzytelniania.** W produkcji zgłoszenie szkody, wysyłka dokumentów, a przede
+  wszystkim wynik wyceny (`POST /api/claims/{numer}/appraisal`, rola rzeczoznawcy) wymagałyby logowania
+  przez OIDC i sprawdzenia roli.
+- **Camunda działa z `unprotectedApi: true` i wyłączonymi uprawnieniami**, a każdy użytkownik demo jest
+  administratorem. Zasada czterech oczu ufa więc przypisanej osobie
+  ([ADR 0003](docs/adr/0003-four-eyes-with-task-listeners.md)); w produkcji potrzebne są uprawnienia Camundy,
+  żeby przypisaną osobą był zalogowany użytkownik.
+- **Kafka działa bez szyfrowania i uwierzytelniania.** W produkcji potrzebne są TLS i SASL z ACL na topiki:
+  kto może zapisać `ClaimSettled`, ten może wywołać wypłatę.
+- **Hasła są demonstracyjne** (`postgres/postgres`, użytkownicy z hasłem równym nazwie).
+- **AI w trybie na żywo czyta dokumenty od klienta**, więc dokument może próbować sterować modelem (prompt
+  injection). Model tylko rekomenduje: sumy i walutę sprawdza kod, każdy sygnał kieruje szkodę do człowieka, a
+  automatycznie rozliczane są tylko małe szkody bez sygnałów. Tryb replay (domyślny) nie używa modelu.
+
+Wszystkie porty są wystawione tylko na `127.0.0.1`, więc stos nie jest dostępny z sieci lokalnej.
+
 ## Decyzje architektoniczne
 
 | ADR | |

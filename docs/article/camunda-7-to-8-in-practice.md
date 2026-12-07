@@ -1,4 +1,4 @@
-# Moving from Camunda 7 to Camunda 8 without stopping running processes
+# Migrating from Camunda 7 to 8. What happens to payouts already in flight?
 
 *What I learned by actually doing it, on a realistic system · [Polski](camunda-7-to-8-in-practice.pl.md)*
 
@@ -109,6 +109,22 @@ by Camunda 8.
 
 **Takeaway:** if your Camunda 7 processes share variables or call each other directly, replace that with a clear
 contract (messages, events) *before* you migrate. Then you can move one process at a time.
+
+## What this example does not cover
+
+This is one process with a handful of running payments. That is enough to show the mechanics, but not the
+hard parts of a large Camunda 7 estate:
+
+- Hundreds of process versions, and many processes calling each other.
+- Java delegates, Groovy or JavaScript scripts and custom engine plugins spread across the models.
+- Years of history. Here only the running instances moved (the Data Migrator's runtime mode). The Camunda 7
+  history stayed in the old database, which an auditor in a regulated company will ask about.
+- Volume: how long the migration takes for tens of thousands of instances, and what fails along the way.
+- Incidents and failed jobs at the moment of the cutover.
+
+Most of the effort goes there. The method stays the same: the converter report as a backlog, side effects that
+are safe to run twice, preconditions for the cutover, and a rehearsal on a copy of production data. The plan and
+the estimate, though, have to come from your own inventory.
 
 ## A short checklist
 

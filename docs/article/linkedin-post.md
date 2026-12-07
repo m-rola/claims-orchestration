@@ -4,7 +4,7 @@ Two versions of the short post that goes with the article and the video. Each is
 
 ## English
 
-I moved a Camunda 7 process to Camunda 8 while seven payments were in progress. None were lost and none were paid twice.
+In a reference project, I moved a Camunda 7 payout process to Camunda 8 while payments were still in flight. None were lost and none were paid twice.
 
 Camunda 7 Community got its last release in October 2025, so most teams on it are planning a move. The hard question is rarely the new engine. It is the processes that are running right now.
 
@@ -20,7 +20,7 @@ Three things I'd tell any team starting this:
 
 What made the switch itself boring: both engines ran side by side on a message contract first. When payments moved, the claims side didn't change at all.
 
-Full write-up and a 90-second video of the cutover below. The video repeats the same cutover on a fresh setup with four payments.
+Full write-up and a 90-second video of the cutover below.
 
 If you're planning a Camunda 7 migration, I'm happy to compare notes.
 
@@ -28,7 +28,7 @@ If you're planning a Camunda 7 migration, I'm happy to compare notes.
 
 ## Polski
 
-Przeniosłem proces z Camundy 7 na Camundę 8, kiedy w toku było siedem wypłat. Żadna nie zginęła, żadnej nie wypłacono dwa razy.
+W projekcie referencyjnym przeniosłem proces wypłat z Camundy 7 na Camundę 8, kiedy wypłaty były jeszcze w toku. Żadna nie zginęła, żadnej nie wypłacono dwa razy.
 
 Camunda 7 Community dostała ostatnie wydanie w październiku 2025, więc większość zespołów na niej planuje przejście. Najtrudniejsze pytanie rzadko dotyczy nowego silnika. Dotyczy procesów, które trwają właśnie teraz.
 
@@ -44,7 +44,7 @@ Trzy rzeczy, które powiedziałbym każdemu zespołowi na starcie:
 
 Dlaczego samo przełączenie było nudne: najpierw oba silniki działały obok siebie na kontrakcie komunikatów. Kiedy wypłaty się przeniosły, po stronie szkód nie zmieniło się nic.
 
-Pełny tekst i półtoraminutowe wideo z przełączenia poniżej. Wideo powtarza to samo przełączenie na świeżym środowisku, z czterema wypłatami.
+Pełny tekst i półtoraminutowe wideo z przełączenia poniżej.
 
 Jeśli planujesz migrację z Camundy 7, chętnie porównam doświadczenia.
 
