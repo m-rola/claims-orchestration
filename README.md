@@ -214,6 +214,25 @@ The services' own databases are in the same PostgreSQL: `claims` (outbox) and `p
 tables, ledger, outbox and inbox — one transaction). Uploaded documents are kept in
 `claims-service/data/documents` (in Docker: a volume).
 
+## Security scope
+
+This is a local demo with fictional data, not a hardened deployment. Deliberately left out:
+
+- **No authentication on the services' REST APIs.** In production, reporting a claim, sending documents and
+  above all the appraisal result (`POST /api/claims/{number}/appraisal`, the appraiser's role) would need
+  OIDC sign-in and a role check.
+- **Camunda runs with `unprotectedApi: true` and authorizations off**, and every demo user is an admin.
+  The four-eyes rule therefore trusts the assignee ([ADR 0003](docs/adr/0003-four-eyes-with-task-listeners.md));
+  production needs Camunda authorizations so the assignee is the signed-in user.
+- **Kafka is plaintext without authentication.** Production needs TLS and SASL with ACLs per topic:
+  whoever can write `ClaimSettled` can trigger a payout.
+- **Passwords are demo values** (`postgres/postgres`, users named after their password).
+- **Live AI reads documents the customer sends**, so a document could try to steer the model (prompt
+  injection). The model only recommends: totals and currency are checked in code, any signal sends the claim
+  to a person, and only small, clean claims are settled automatically. Replay mode (the default) uses no model.
+
+Every port is published on `127.0.0.1` only, so the stack is not reachable from the local network.
+
 ## Architecture decisions
 
 | ADR | |
