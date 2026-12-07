@@ -22,15 +22,9 @@ class PaymentProcessTest extends PaymentTestSupport {
                 .hasCompletedElements("validate-account", "book-payout", "execute-transfer", "publish-payment-completed", "payout-done")
                 .hasNotActivatedElements("approve-payout", "collect-bank-details")
                 .hasVariable("paymentId", "PAY-2026-00000001")
-                .hasVariable("transferId", "TRF-PAY-2026-00000001-" + transferJobKey(payout));
+                .hasVariable("transferId", "TRF-PAY-2026-00000001-1");
         assertThat(ledger()).containsExactly("BOOKING 450000");
         assertThat(outboxEvents()).containsExactly("PaymentCompleted");
-    }
-
-    private String transferJobKey(io.camunda.client.api.response.ProcessInstanceEvent payout) {
-        return client.newJobSearchRequest()
-                .filter(f -> f.processInstanceKey(payout.getProcessInstanceKey()).elementId("execute-transfer"))
-                .send().join().items().getFirst().getJobKey().toString();
     }
 
     @Test
@@ -96,8 +90,10 @@ class PaymentProcessTest extends PaymentTestSupport {
 
         complete(payout, "collect-bank-details", Map.of("bankAccount", OTHER_VALID_IBAN));
 
-        // already approved: the corrected account goes straight to booking
-        assertThatProcessInstance(payout).isCompleted().hasCompletedElements("payout-done");
+        // already approved: the corrected account goes straight to booking, as attempt 2 with its own reference
+        assertThatProcessInstance(payout).isCompleted().hasCompletedElements("payout-done")
+                .hasVariable("paymentAttempt", 2)
+                .hasVariable("transferId", "TRF-PAY-2026-00000001-2");
         assertThat(ledger()).containsExactly("BOOKING 3500000", "REVERSAL -3500000", "BOOKING 3500000");
         assertThat(outboxEvents()).containsExactly("PaymentCompleted");
     }

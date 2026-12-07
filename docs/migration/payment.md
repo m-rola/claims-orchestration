@@ -10,7 +10,7 @@ were running**, using Camunda's official tooling. Decisions: [ADR 0009](../adr/0
 | Runtime | Spring Boot 3.5, Java 21, embedded Camunda 7.24 | Spring Boot 4, Java 25, Camunda 8.10 cluster (job workers) |
 | Model | [`payment-service/.../payment.bpmn`](../../payment-service/src/main/resources/bpmn/payment.bpmn) | [`payment-service-c8/.../payment.bpmn`](../../payment-service-c8/src/main/resources/bpmn/payment.bpmn) — same process id, element ids and layout |
 | Forms | generated (`camunda:formData`) | Camunda Forms (`collect-bank-details.form`, `approve-payout.form`) |
-| Database | `payments`: engine tables, ledger, outbox, inbox | `payments`: the same ledger, outbox and inbox (+ `job_key` columns) |
+| Database | `payments`: engine tables, ledger, outbox, inbox | `payments`: the same ledger, outbox and inbox (+ `job_key` columns for tracing, `payment_attempt` in the ledger) |
 | Kafka | consumer group `payment-service` | the same group: continues from the same offsets |
 | Users | Camunda 7 identity (`marta`, group `treasury`) | Camunda 8 identity (`marta`), candidate group `treasury` |
 
@@ -39,8 +39,8 @@ Not visible to the converter, and the bigger part of the work: the code around t
 
 | Camunda 7 relied on | Camunda 8 equivalent |
 |---|---|
-| **One database transaction** for engine state, ledger, outbox and inbox | the engine is remote: every write is idempotent by **job key** (`ledger_entry.job_key`, `payment_outbox.job_key`, event id derived from the job key) |
-| Delegate called once per committed step | jobs delivered **at least once**: the bank call is idempotent by transfer reference (`paymentId-jobKey`) |
+| **One database transaction** for engine state, ledger, outbox and inbox | the engine is remote: every write is idempotent by the **business identity**, not the job key, which changes when a step runs again as a new job: one ledger booking and reversal per payment and attempt, outbox event id derived from payment id and event type |
+| Delegate called once per committed step | jobs delivered **at least once**, and a step moved back in Operate runs as a new job: the bank call is idempotent by transfer reference (`paymentId-paymentAttempt`); the attempt goes up only when new bank details are entered |
 | Inbox row and `startProcessInstanceByKey` in one transaction | inbox row committed only after Camunda accepted the start; a narrow window remains (ADR 0009) |
 | Generated forms rendered by Tasklist 7 | Camunda Forms deployed with the process |
 | JUEL calling Spring beans | FEEL over variables; logic that needs code is a job worker |

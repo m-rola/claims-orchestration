@@ -16,8 +16,9 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Was {@code ${paymentEvents.publish(execution, '...')}}, which wrote the outbox row in the engine's
- * transaction. Here the row is written by a job: the event id is derived from the job key, so a retried job
- * finds its row instead of adding one. The event type is a task header.
+ * transaction. Here the row is written by a job: the event id is derived from the payment id and the event type
+ * (each happens once per payout), so a retried job, or the step run again as a new job, finds its row instead
+ * of adding one. The event type is a task header.
  */
 @Component
 public class PaymentEventWorker {
@@ -34,8 +35,8 @@ public class PaymentEventWorker {
         this.clock = clock;
     }
 
-    static UUID eventId(long jobKey) {
-        return UUID.nameUUIDFromBytes(("payments-job-" + jobKey).getBytes(StandardCharsets.UTF_8));
+    static UUID eventId(String paymentId, String eventType) {
+        return UUID.nameUUIDFromBytes(("payments-" + paymentId + "-" + eventType).getBytes(StandardCharsets.UTF_8));
     }
 
     @JobWorker(type = "publish-payment-event")
@@ -57,7 +58,7 @@ public class PaymentEventWorker {
             default -> throw new IllegalStateException("Unknown payment event " + eventType);
         }
         String claimNumber = (String) v.get("claimNumber");
-        UUID eventId = eventId(job.getKey());
+        UUID eventId = eventId((String) v.get("paymentId"), eventType);
         Map<String, Object> envelope = new LinkedHashMap<>();
         envelope.put("eventId", eventId.toString());
         envelope.put("eventType", eventType);
@@ -68,7 +69,7 @@ public class PaymentEventWorker {
         jdbc.sql("""
                         INSERT INTO payment_outbox (event_id, job_key, claim_number, event_type, payload)
                         VALUES (:eventId, :jobKey, :claimNumber, :eventType, CAST(:payload AS json))
-                        ON CONFLICT (job_key) DO NOTHING
+                        ON CONFLICT (event_id) DO NOTHING
                         """)
                 .param("eventId", eventId).param("jobKey", job.getKey()).param("claimNumber", claimNumber)
                 .param("eventType", eventType).param("payload", json.writeValueAsString(envelope))
