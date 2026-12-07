@@ -1,6 +1,6 @@
 # Migracja z Camundy 7 do 8. Co z wypłatami, które są już w toku?
 
-*Przetestowana migracja na realistycznym systemie · [English](camunda-7-to-8-in-practice.md)*
+*Praktyczna migracja procesu wypłat odszkodowań · [English](camunda-7-to-8-in-practice.md)*
 
 Przeniosłem proces wypłat odszkodowań z Camundy 7 na Camundę 8, kiedy w toku było siedem wypłat. Część czekała na
 akceptację skarbnika, inne na poprawiony numer konta. W jednej bank zdążył już odrzucić przelew. Wszystkie siedem
@@ -24,13 +24,13 @@ zamknęły. Nic nie zginęło, nic nie wypłacono dwa razy i nikt nie musiał ni
 ## 1. Najpierw zdecyduj, dokąd idziesz, dopiero potem jak
 
 Camunda 7 Community Edition dostała ostatnie wydanie funkcjonalne, 7.24, 14 października 2025. Standardowe
-wsparcie Enterprise trwa do 9 kwietnia 2030. Realnie są trzy kierunki, plus zostanie na miejscu:
+wsparcie Enterprise trwa do 9 kwietnia 2030. Są trzy praktyczne opcje:
 
 - **Camunda 8.** Nowy silnik działający jako osobny klaster, nie wewnątrz aplikacji. Dostajesz skalowalność,
   nowoczesne narzędzia do obsługi procesów i zadań oraz rozwój produktu, łącznie z agentami AI. Kod wokół procesów
   piszesz od nowa. Produkcja we własnej infrastrukturze wymaga licencji Enterprise.
 - **Fork Camundy 7: Operaton (społecznościowy) lub CIB seven (rozwijany przez CIB software).** Oba na licencji
-  Apache, uruchamiają kod z Camundy 7 prawie bez zmian. Ich obecne wydania, Operaton 2.2 i CIB seven 3.0, wspierają
+  Apache, pozwalają ponownie użyć dużej części istniejącego kodu z Camundy 7. Ich obecne wydania, Operaton 2.2 i CIB seven 3.0, wspierają
   Spring Boot 4. Kto i jak długo wspiera wersję, której użyjesz, sprawdź w polityce wsparcia konkretnej edycji.
 - **Camunda 7 Enterprise do 2030.** Rozsądne, jeśli system jest stabilny i i tak zostanie wymieniony.
 
@@ -70,22 +70,20 @@ system, i zapytaj: „co się stanie, jeśli wykona się dwa razy?”. Ta lista 
 
 ## 4. Trwające procesy: co się przenosi, co startuje od nowa, a co nie przechodzi
 
-Data Migrator od Camundy czyta bazę Camundy 7 i odtwarza każdy trwający proces w Camundzie 8, w tym samym kroku i
+Data Migrator od Camundy czyta bazę Camundy 7 i odtwarza obsługiwane trwające instancje w Camundzie 8, w tym samym kroku i
 z jego zmiennymi. Warunek: kroki w nowym modelu muszą mieć te same identyfikatory co w starym. Przypisania i
 terminy zadań nie są przenoszone; moje zadania trafiały do grupy kandydatów zdefiniowanej w modelu, więc tutaj nie
 miało to znaczenia. W tych granicach zadziałał tak, jak opisuje dokumentacja. Trzy rzeczy wymagają uwagi:
 
-- **Przypomnienie po 48 godzinach liczyło od nowa.** Timer liczył się od chwili migracji. Dla przypomnienia to
-  bez znaczenia, dla terminu ustawowego to błąd; tam trzeba przenieść pozostały czas.
+- **Przypomnienie po 48 godzinach liczyło od nowa.** Timer liczył się od chwili migracji. Dla tego przypomnienia
+  było to do przyjęcia. Przy terminie ustawowym zachowałbym pierwotny termin.
 - **Ustawienia, od których zależą trwające procesy, muszą trafić do modelu.** Próg akceptacji był ustawieniem
   aplikacji. Gdybym przeniósł go do zmiennej ustawianej przy starcie, procesom zaczętym w Camundzie 7 po prostu by
   jej brakowało. Stał się częścią modelu.
-- **Stan kompensacji nie przechodzi.** To spowodowałoby prawdziwy błąd. Między „zaksięguj wypłatę” a „wykonaj
-  przelew” Camunda 7 pamięta, że księgowanie można odwrócić (skompensować), jeśli bank odrzuci przelew. Według
-  dokumentacji Data Migratora ten stan nie jest migrowany. Nie przenosiłem wypłaty w tym stanie, żeby zobaczyć
-  błąd; zrobiłem z tego warunek przełączenia. Wypłata przeniesiona w tym momencie zostawiłaby po odrzuceniu
-  zaksięgowane pieniądze, których nikt nie wypłacił. Rozwiązanie jest proste, kiedy się o tym wie: migruj tylko
-  wtedy, gdy żadna wypłata nie jest w tym oknie.
+- **Wykluczyłem wypłaty z oczekującą kompensacją.** Po zaksięgowaniu wypłaty proces może jeszcze musieć odwrócić
+  wpis w księdze, jeśli bank odrzuci przelew. Nie sprawdzałem, czy ta oczekująca kompensacja przetrwa migrację, a
+  gdyby nie przetrwała, odrzucony przelew zostawiłby zaksięgowane pieniądze, których nikt nie wypłacił. Dlatego
+  warunek przełączenia wymagał, żeby żadna wypłata nie była w tym stanie.
 
 **Wniosek:** przeczytaj ograniczenia migratora w kontekście swoich modeli i dopisz własne warunki do przełączenia.
 Narzędzie nie wie, które stany są niebezpieczne dla twojego biznesu.

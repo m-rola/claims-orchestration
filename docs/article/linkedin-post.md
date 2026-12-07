@@ -1,51 +1,52 @@
 # LinkedIn post
 
-Two versions of the short post that goes with the article and the video. Each is under 3,000 characters.
+Two versions of the short post shared with the article. Each is under 3,000 characters. The article card is
+attached by LinkedIn; the repository link goes in the first comment. The video gets its own post later.
 
 ## English
 
-In a reference project, I moved a Camunda 7 payout process to Camunda 8 while payments were still in flight. None were lost and none were paid twice.
+I migrated an insurance payout workflow from Camunda 7 to Camunda 8 with seven payouts in flight. All seven resumed where they had stopped and completed without duplicate payments.
 
-Camunda 7 Community got its last release in October 2025, so most teams on it are planning a move. The hard question is rarely the new engine. It is the processes that are running right now.
+In this reference project, Camunda 8 handled insurance claims, and an embedded Camunda 7 engine handled payouts. The two applications communicated only through Kafka. At cutover, the payouts were waiting for treasury approval or corrected bank details.
 
-So I built a realistic case and went through it. Insurance claims run on Camunda 8. Payouts run in an older Camunda 7 application. The two talk only through Kafka. Then I migrated the payout process with Camunda's official tools, while payments were waiting for a treasury approval or a corrected bank account.
+Three things I'd check before a migration:
 
-Three things I'd tell any team starting this:
+1. What the Diagram Converter leaves for you. It flagged 18 findings in one BPMN model. Five needed manual work. I also had to change how the workflow invoked Java code.
 
-1. The converter gives you a to-do list, not a migration. On one process: 18 findings, 5 of them "do this yourself". Everything where the model called Java code directly is yours to rewrite.
+2. What happens when a worker retries. In my Camunda 7 setup, the ledger entry, the outbox record and the process state shared a database transaction. In Camunda 8, a worker can receive the same job again after it has already done the work. I started by checking what a retry would do to each ledger entry, message and bank transfer.
 
-2. The real cost is invisible in the diagrams. Camunda 7 shared your database transaction; Camunda 8 doesn't. Every step that books, sends or transfers must be safe to run twice. Make that list first.
+3. Which states can move safely. Position and variables moved as expected. The 48-hour reminder restarted. I excluded payouts that might still need a ledger reversal, because I hadn't verified that the pending compensation would survive migration.
 
-3. Running processes move well, with exceptions you must know. Position and data move. Timers start counting again. "Undo" (compensation) state does not move at all, so the cutover needs your own preconditions.
+Both engines were already running side by side using the same Kafka message contract. The claims workflow needed no changes when I switched payouts to Camunda 8.
 
-What made the switch itself boring: both engines ran side by side on a message contract first. When payments moved, the claims side didn't change at all.
-
-Full write-up and a 90-second video of the cutover below.
+Full write-up in the article below. The code and the cutover script are linked in the first comment.
 
 If you're planning a Camunda 7 migration, I'm happy to compare notes.
 
 #Camunda #BPMN #ProcessAutomation #Java #Migration
 
+First comment: Code and the cutover script: https://github.com/m-rola/claims-orchestration
+
 ## Polski
 
-W projekcie referencyjnym przeniosłem proces wypłat z Camundy 7 na Camundę 8, kiedy wypłaty były jeszcze w toku. Żadna nie zginęła, żadnej nie wypłacono dwa razy.
+Przeniosłem proces wypłat odszkodowań z Camundy 7 na Camundę 8, kiedy w toku było siedem wypłat. Wszystkie siedem ruszyło dalej tam, gdzie się zatrzymały, i zakończyło się bez podwójnych wypłat.
 
-Camunda 7 Community dostała ostatnie wydanie w październiku 2025, więc większość zespołów na niej planuje przejście. Najtrudniejsze pytanie rzadko dotyczy nowego silnika. Dotyczy procesów, które trwają właśnie teraz.
+W tym projekcie referencyjnym szkody obsługiwała Camunda 8, a wypłaty aplikacja z osadzoną Camundą 7. Obie aplikacje komunikowały się wyłącznie przez Kafkę. W chwili przełączenia wypłaty czekały na akceptację skarbnika albo na poprawiony numer konta.
 
-Zbudowałem więc realistyczny przypadek i przez niego przeszedłem. Szkody ubezpieczeniowe działają na Camundzie 8, wypłaty w starszej aplikacji na Camundzie 7, a jedno z drugim rozmawia tylko przez Kafkę. Potem przeniosłem proces wypłaty oficjalnymi narzędziami Camundy, kiedy wypłaty czekały na akceptację skarbnika albo poprawiony numer konta.
+Trzy rzeczy, które sprawdziłbym przed migracją:
 
-Trzy rzeczy, które powiedziałbym każdemu zespołowi na starcie:
+1. Co zostawia ci Diagram Converter. Na jednym modelu BPMN zgłosił 18 uwag, z czego pięć wymagało ręcznej pracy. Musiałem też zmienić sposób, w jaki proces wywoływał kod Javy.
 
-1. Konwerter daje listę zadań, a nie migrację. Na jednym procesie: 18 uwag, w tym 5 „zrób to sam”. Wszystko, gdzie model wołał kod Javy bezpośrednio, przepisujesz ty.
+2. Co się dzieje, gdy worker ponawia krok. W mojej aplikacji na Camundzie 7 wpis w księdze, rekord w outboksie i stan procesu dzieliły jedną transakcję bazodanową. W Camundzie 8 worker może dostać to samo zadanie ponownie, choć już wykonał pracę. Zacząłem od sprawdzenia, co ponowienie zrobi z każdym wpisem w księdze, komunikatem i przelewem.
 
-2. Prawdziwego kosztu nie widać na diagramach. Camunda 7 dzieliła z aplikacją transakcję bazodanową, Camunda 8 nie. Każdy krok, który księguje, wysyła albo robi przelew, musi być bezpieczny przy dwukrotnym wykonaniu. Tę listę zrób najpierw.
+3. Które stany można bezpiecznie przenieść. Miejsce w procesie i zmienne przeszły zgodnie z oczekiwaniami. Przypomnienie po 48 godzinach liczyło od nowa. Wykluczyłem wypłaty, którym mogło jeszcze trzeba cofnąć księgowanie, bo nie sprawdziłem, czy oczekująca kompensacja przetrwa migrację.
 
-3. Trwające procesy przechodzą dobrze, z wyjątkami, które trzeba znać. Miejsce w procesie i dane przechodzą. Timery liczą od nowa. Stan „cofnięcia” (kompensacji) nie przechodzi wcale, więc przełączenie potrzebuje własnych warunków.
+Oba silniki działały już obok siebie na tym samym kontrakcie komunikatów w Kafce. Kiedy przełączyłem wypłaty na Camundę 8, proces szkód nie wymagał żadnych zmian.
 
-Dlaczego samo przełączenie było nudne: najpierw oba silniki działały obok siebie na kontrakcie komunikatów. Kiedy wypłaty się przeniosły, po stronie szkód nie zmieniło się nic.
-
-Pełny tekst i półtoraminutowe wideo z przełączenia poniżej.
+Pełny opis w artykule poniżej. Link do kodu i skryptu przełączenia w pierwszym komentarzu.
 
 Jeśli planujesz migrację z Camundy 7, chętnie porównam doświadczenia.
 
 #Camunda #BPMN #AutomatyzacjaProcesów #Java #Migracja
+
+Pierwszy komentarz: Kod i skrypt przełączenia: https://github.com/m-rola/claims-orchestration
