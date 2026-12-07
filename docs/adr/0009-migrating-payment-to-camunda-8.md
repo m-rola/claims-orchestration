@@ -19,8 +19,13 @@ for this: the Migration Analyzer / Diagram Converter and the Data Migrator (8.10
   `docs/migration/converter-output`; the final model is reviewed line by line (`docs/migration/payment.md`).
 - **A new module, the same data.** `payment-service-c8` (Spring Boot 4, job workers) uses the same database for
   the ledger, outbox and inbox, and the same Kafka consumer group, so the cutover loses and repeats nothing.
-- **Idempotency instead of a shared transaction.** Writes are keyed by job key, the outbox event id is derived
-  from the job key, the bank transfer is idempotent by reference.
+- **Idempotency instead of a shared transaction, keyed by the business identity.** A job delivered twice keeps
+  its job key, but the same step run again (an operator moving the token back in Operate, a recreated
+  instance) is a new job with a new key, so the job key does not identify a payment. The bank transfer
+  reference is `paymentId-paymentAttempt`, the ledger has one booking and one reversal per payment and attempt,
+  and the outbox event id is derived from the payment id and the event type. `paymentAttempt` starts at 1 and
+  goes up only when someone enters new bank details (output mapping of "Collect bank details"), so a new
+  account after a rejection is a new transfer, and nothing else is. The job key is still stored, for tracing.
 - **Running instances move with the Data Migrator** (runtime mode), after two preconditions the migrator does
   not check for us: no Camunda 7 async jobs (a payout between booking and transfer would lose its compensation
   subscription) and no incidents. The start event listener is `=if legacyId != null then "migrator" else "noop"`

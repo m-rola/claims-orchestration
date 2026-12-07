@@ -34,7 +34,7 @@ public abstract class PaymentTestSupport {
     @Autowired
     protected JdbcClient jdbc;
 
-    /** Camunda Process Test resets the engine per test, so job keys repeat: the job-keyed tables are cleared. */
+    /** Camunda Process Test resets the engine per test, so payment ids and job keys repeat: the tables are cleared. */
     @BeforeEach
     void clearTables() {
         jdbc.sql("DELETE FROM ledger_entry").update();

@@ -15,7 +15,9 @@ import org.springframework.stereotype.Component;
 
 /**
  * The Camunda 7 delegates and bean expressions as job workers. The engine no longer shares a transaction with
- * this database: every write is keyed by the job key, so a job delivered twice writes once.
+ * this database, and a job can arrive twice. Every write that moves money is keyed by the payout's business
+ * identity, payment id and attempt, not by the job key: a redelivered job keeps its key, but a step run again
+ * (an operator moving the token back in Operate, a recreated instance) gets a new job with a new key.
  */
 @Component
 public class PaymentWorkers {
@@ -45,26 +47,36 @@ public class PaymentWorkers {
     /** Was {@code ${bookPayout}}. */
     @JobWorker(type = "book-payout")
     public void bookPayout(ActivatedJob job, @Variable String claimNumber, @Variable String paymentId,
-                           @Variable long amountMinor) {
-        ledger(job.getKey(), claimNumber, paymentId, "BOOKING", amountMinor);
+                           @Variable Integer paymentAttempt, @Variable long amountMinor) {
+        ledger(job.getKey(), claimNumber, paymentId, attempt(paymentAttempt), "BOOKING", amountMinor);
     }
 
     /** Was {@code ${reverseBooking}}: compensation handler of "Book payout". */
     @JobWorker(type = "reverse-booking")
     public void reverseBooking(ActivatedJob job, @Variable String claimNumber, @Variable String paymentId,
-                               @Variable long amountMinor) {
-        ledger(job.getKey(), claimNumber, paymentId, "REVERSAL", -amountMinor);
+                               @Variable Integer paymentAttempt, @Variable long amountMinor) {
+        ledger(job.getKey(), claimNumber, paymentId, attempt(paymentAttempt), "REVERSAL", -amountMinor);
         log.info("Payout {}: booking reversed", claimNumber);
     }
 
-    private void ledger(long jobKey, String claimNumber, String paymentId, String kind, long amountMinor) {
+    /**
+     * The attempt starts at 1 and goes up only when someone enters new bank details after a rejection or an
+     * invalid account (output mapping of "Collect bank details"), so it is the same for every run of one
+     * attempt, whatever the job.
+     */
+    static int attempt(Integer paymentAttempt) {
+        return paymentAttempt == null ? 1 : paymentAttempt;
+    }
+
+    /** The job key is kept for tracing only; one booking and one reversal per payment attempt. */
+    private void ledger(long jobKey, String claimNumber, String paymentId, int attempt, String kind, long amountMinor) {
         jdbc.sql("""
-                        INSERT INTO ledger_entry (claim_number, payment_id, kind, amount_minor, job_key)
-                        VALUES (:claimNumber, :paymentId, :kind, :amountMinor, :jobKey)
-                        ON CONFLICT (job_key) DO NOTHING
+                        INSERT INTO ledger_entry (claim_number, payment_id, payment_attempt, kind, amount_minor, job_key)
+                        VALUES (:claimNumber, :paymentId, :attempt, :kind, :amountMinor, :jobKey)
+                        ON CONFLICT (payment_id, payment_attempt, kind) DO NOTHING
                         """)
-                .param("claimNumber", claimNumber).param("paymentId", paymentId).param("kind", kind)
-                .param("amountMinor", amountMinor).param("jobKey", jobKey)
+                .param("claimNumber", claimNumber).param("paymentId", paymentId).param("attempt", attempt)
+                .param("kind", kind).param("amountMinor", amountMinor).param("jobKey", jobKey)
                 .update();
     }
 
@@ -74,11 +86,11 @@ public class PaymentWorkers {
      * message becomes the variable the Camunda 7 model set with {@code camunda:errorMessageVariable}.
      */
     @JobWorker(type = "execute-transfer", retryBackoff = 10_000)
-    public Map<String, Object> executeTransfer(ActivatedJob job, @Variable String paymentId,
+    public Map<String, Object> executeTransfer(@Variable String paymentId, @Variable Integer paymentAttempt,
                                                @Variable String bankAccount, @Variable long amountMinor) {
         try {
-            // one reference per attempt to pay: a retried job reuses it, a new account after a rejection does not
-            String transferId = bank.transfer(bankAccount, amountMinor, paymentId + "-" + job.getKey());
+            // one reference per attempt to pay: any job of the same attempt reuses it, new bank details do not
+            String transferId = bank.transfer(bankAccount, amountMinor, paymentId + "-" + attempt(paymentAttempt));
             return Map.of("transferId", transferId);
         } catch (FakeBank.TransferRejectedException e) {
             throw CamundaError.bpmnError("TRANSFER_REJECTED", e.getMessage(), Map.of("transferRejection", e.getMessage()));

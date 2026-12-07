@@ -54,6 +54,11 @@
         <zeebe:userTask />
         <zeebe:formDefinition formId="collect-bank-details-form" />
         <zeebe:assignmentDefinition candidateGroups="treasury" />
+        <!-- new bank details = a new attempt to pay: a new transfer reference, its own booking and reversal -->
+        <zeebe:ioMapping>
+          <zeebe:output source="=bankAccount" target="bankAccount" />
+          <zeebe:output source="=(if paymentAttempt = null then 1 else paymentAttempt) + 1" target="paymentAttempt" />
+        </zeebe:ioMapping>
       </bpmn:extensionElements>
       <bpmn:incoming>flow-account-invalid</bpmn:incoming>
       <bpmn:incoming>flow-compensated</bpmn:incoming>

@@ -114,7 +114,8 @@ Fraud confirmed by an investigator; the claim is refused (`claim-refused-fraud`)
 
 Published by `payment-service` (Camunda 7) through its outbox, in the transaction of the step
 ([ADR 0008](adr/0008-payment-on-camunda-7-alongside-camunda-8.md)), and after the migration by
-`payment-service-c8` through the same outbox, idempotent by job key
+`payment-service-c8` through the same outbox, idempotent by payment id and event type (one event of each type
+per payout, whichever job writes it)
 ([ADR 0009](adr/0009-migrating-payment-to-camunda-8.md)). Same envelope, key and headers as `claims.events`;
 the instance is `processInstanceId` (Camunda 7) or `processInstanceKey` (Camunda 8). Consumed by
 `claims-service`, which correlates them to the waiting claim as Camunda 8 messages (message id = `eventId`).
