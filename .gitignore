@@ -21,3 +21,4 @@ data/
 
 # Demo videos and the scripts that record them (large; shared outside git)
 .media/
+__pycache__/
