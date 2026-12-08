@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Migration Cockpit · Camunda 7 → 8 with payouts in flight</title>
+  <meta name="description" content="The Camunda 7 to Camunda 8 cutover of a claims system, replayed from a real run: payouts move between engines while they wait, and nothing is paid twice.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4471c'/%3E%3Cpath d='M9 16h14M18 11l5 5-5 5' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#player">Skip to the player</a>
+  <header class="top">
+    <div class="top__title">
+      <h1>Migration Cockpit</h1>
+      <p>Camunda 7 → 8 with payouts in flight — replayed from a real run of
+        <a href="https://github.com/m-rola/claims-orchestration">claims-orchestration</a></p>
+    </div>
+    <nav class="top__links" aria-label="More">
+      <a href="https://github.com/m-rola/claims-orchestration/blob/main/docs/migration/payment.md">How it was migrated</a>
+      <a href="https://github.com/m-rola/claims-orchestration">Source</a>
+    </nav>
+  </header>
+
+  <main id="player" class="player" aria-busy="true">
+    <ol class="phases" id="phases" aria-label="Phases"></ol>
+    <section class="caption" aria-live="polite">
+      <h2 id="caption-title">Loading the recording…</h2>
+      <p id="caption-text"></p>
+    </section>
+
+    <div class="stage">
+      <section class="engine engine--c7" aria-labelledby="c7-title">
+        <header class="engine__head">
+          <h3 id="c7-title">Camunda 7 <span class="muted">· payment-service, embedded engine</span></h3>
+          <span class="engine__state" id="c7-state">running</span>
+        </header>
+        <div class="engine__canvas" id="c7"></div>
+      </section>
+      <section class="engine engine--c8" aria-labelledby="c8-title">
+        <header class="engine__head">
+          <h3 id="c8-title">Camunda 8 <span class="muted">· payment-service-c8, job workers</span></h3>
+          <span class="engine__state" id="c8-state">not deployed</span>
+        </header>
+        <div class="engine__canvas" id="c8"></div>
+      </section>
+
+      <aside class="side" aria-label="What happened">
+        <div class="guard" id="guard">
+          <span class="guard__label">Double payouts</span>
+          <span class="guard__value" id="double">0</span>
+          <span class="guard__hint" id="guard-hint">money sent twice for one claim</span>
+        </div>
+        <dl class="counters" id="counters"></dl>
+        <h3 class="side__title">Kafka</h3>
+        <ol class="feed" id="feed" aria-label="Kafka records, newest first"></ol>
+        <h3 class="side__title">Ledger <span class="muted">· payments database</span></h3>
+        <ol class="ledger" id="ledger" aria-label="Ledger rows, newest first"></ol>
+      </aside>
+    </div>
+
+    <section class="payouts" aria-labelledby="payouts-title">
+      <h3 id="payouts-title">Payouts <span class="muted">· click one for its whole history</span></h3>
+      <div class="payouts__list" id="payouts"></div>
+      <div class="history" id="history" hidden></div>
+    </section>
+
+    <div class="transport" role="group" aria-label="Playback">
+      <button type="button" class="btn btn--play" id="play" aria-label="Play">▶</button>
+      <button type="button" class="btn" id="next" title="Next phase (→)">Next phase</button>
+      <label class="speed">Speed
+        <select id="speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+      </label>
+      <div class="scrub">
+        <div class="scrub__phases" id="scrub-phases" aria-hidden="true"></div>
+        <input type="range" id="scrub" min="0" max="1000" value="0" step="1" aria-label="Position in the recording">
+      </div>
+      <span class="clock" id="clock">0:00</span>
+    </div>
+    <div class="flights" id="flights" aria-hidden="true"></div>
+  </main>
+
+  <footer class="foot">
+    <p>Recorded <span id="recorded"></span> on a laptop: Camunda <span id="v7"></span> and <span id="v8"></span>, Data Migrator
+      <span id="vm"></span>, Kafka, PostgreSQL. Fictional claims and accounts. The page replays the recording; nothing runs at view time.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

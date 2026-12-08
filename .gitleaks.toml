@@ -1,0 +1,8 @@
+# Default gitleaks rules, plus one exception: fictional claim numbers (CLM-2026-12345678) in the Migration Cockpit
+# recording are Kafka record keys, not API keys.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Claim numbers"
+regexes = ['''^CLM-\d{4}-\d{8}$''']

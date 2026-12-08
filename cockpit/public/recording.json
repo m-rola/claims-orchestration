@@ -1,0 +1,3112 @@
+{
+ "meta": {
+  "recordedAt": "2026-12-08T00:28:53+00:00",
+  "start": 1796689657979,
+  "end": 1796689733762,
+  "camunda7": "7.24",
+  "camunda8": "8.10",
+  "dataMigrator": "8.10.3"
+ },
+ "phases": [
+  {
+   "id": "before",
+   "start": 1796689657979,
+   "end": 1796689676805
+  },
+  {
+   "id": "cutover",
+   "start": 1796689676805,
+   "end": 1796689727346
+  },
+  {
+   "id": "after",
+   "start": 1796689727346,
+   "end": 1796689733762
+  }
+ ],
+ "claims": {
+  "fast": "CLM-2026-47096685",
+  "rjct": "CLM-2026-24918150",
+  "glass1": "CLM-2026-10075007",
+  "glass2": "CLM-2026-10506810",
+  "glass3": "CLM-2026-42259505",
+  "glass4": "CLM-2026-55981793",
+  "four": "CLM-2026-99304959",
+  "appr": "CLM-2026-34078157",
+  "theft": "CLM-2026-14397122",
+  "frau": "CLM-2026-04844946",
+  "post": "CLM-2026-71357928"
+ },
+ "instances": [
+  {
+   "id": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-24918150",
+   "start": 1796689659505,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-47096685",
+   "start": 1796689659349,
+   "end": 1796689659478,
+   "state": "COMPLETED"
+  },
+  {
+   "id": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-10506810",
+   "start": 1796689660911,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-42259505",
+   "start": 1796689662446,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-55981793",
+   "start": 1796689663982,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-99304959",
+   "start": 1796689667594,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-10075007",
+   "start": 1796689659460,
+   "end": 1796689672609,
+   "state": "COMPLETED"
+  },
+  {
+   "id": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-34078157",
+   "start": 1796689672653,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c8:2251799813685365",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-47096685",
+   "start": 1796689658188,
+   "end": 1796689660116,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685420",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-24918150",
+   "start": 1796689658610,
+   "end": 1796689727931,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685439",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-10075007",
+   "start": 1796689658658,
+   "end": 1796689673123,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685573",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-10506810",
+   "start": 1796689660205,
+   "end": 1796689728386,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685643",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-42259505",
+   "start": 1796689661741,
+   "end": null,
+   "state": "ACTIVE",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685713",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-55981793",
+   "start": 1796689663269,
+   "end": null,
+   "state": "ACTIVE",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685783",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-99304959",
+   "start": 1796689664799,
+   "end": null,
+   "state": "ACTIVE",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685802",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-34078157",
+   "start": 1796689664822,
+   "end": 1796689727931,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685825",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-14397122",
+   "start": 1796689664858,
+   "end": 1796689665098,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685855",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-04844946",
+   "start": 1796689664885,
+   "end": 1796689667707,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813686432",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-71357928",
+   "start": 1796689727524,
+   "end": 1796689728877,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813686259",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-24918150",
+   "start": 1796689708258,
+   "end": 1796689727665,
+   "state": "COMPLETED",
+   "legacyId": "2cc4deed-f29e-11f1-bcfc-3ea84fc6e726"
+  },
+  {
+   "id": "c8:2251799813686274",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-10506810",
+   "start": 1796689708362,
+   "end": 1796689727820,
+   "state": "COMPLETED",
+   "legacyId": "2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726"
+  },
+  {
+   "id": "c8:2251799813686287",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-42259505",
+   "start": 1796689708458,
+   "end": null,
+   "state": "ACTIVE",
+   "legacyId": "2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726"
+  },
+  {
+   "id": "c8:2251799813686300",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-55981793",
+   "start": 1796689708559,
+   "end": null,
+   "state": "ACTIVE",
+   "legacyId": "2f700117-f29e-11f1-bcfc-3ea84fc6e726"
+  },
+  {
+   "id": "c8:2251799813686313",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-99304959",
+   "start": 1796689708636,
+   "end": null,
+   "state": "ACTIVE",
+   "legacyId": "319726f0-f29e-11f1-bcfc-3ea84fc6e726"
+  },
+  {
+   "id": "c8:2251799813686326",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-34078157",
+   "start": 1796689708739,
+   "end": 1796689727542,
+   "state": "COMPLETED",
+   "legacyId": "349b184c-f29e-11f1-bcfc-3ea84fc6e726"
+  },
+  {
+   "id": "c8:2251799813686564",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-71357928",
+   "start": 1796689728327,
+   "end": 1796689728527,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685972",
+   "engine": "c8",
+   "process": "expert-appraisal",
+   "claim": "CLM-2026-34078157",
+   "start": 1796689665228,
+   "end": 1796689669608,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813686011",
+   "engine": "c8",
+   "process": "fraud-check",
+   "claim": "CLM-2026-04844946",
+   "start": 1796689665603,
+   "end": 1796689667577,
+   "state": "COMPLETED",
+   "legacyId": null
+  }
+ ],
+ "steps": [
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689659401,
+   "end": 1796689659402
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "approval-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689659402,
+   "end": 1796689659402
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "book-payout",
+   "type": "serviceTask",
+   "start": 1796689659402,
+   "end": 1796689659407
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689659373,
+   "end": 1796689659398
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689659399,
+   "end": 1796689659401
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "execute-transfer",
+   "type": "serviceTask",
+   "start": 1796689659462,
+   "end": 1796689659468
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-done",
+   "type": "noneEndEvent",
+   "start": 1796689659478,
+   "end": 1796689659478
+  },
+  {
+   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "publish-payment-completed",
+   "type": "serviceTask",
+   "start": 1796689659469,
+   "end": 1796689659477
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689659509,
+   "end": 1796689659509
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689659462,
+   "end": 1796689659462
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689659461,
+   "end": 1796689659461
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689659461,
+   "end": 1796689659462
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689659463,
+   "end": 1796689672561
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "approval-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689659510,
+   "end": 1796689659510
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "book-payout",
+   "type": "serviceTask",
+   "start": 1796689659510,
+   "end": 1796689659511
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689659507,
+   "end": 1796689659508
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689659508,
+   "end": 1796689659509
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689659557,
+   "end": null
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "compensate-booking",
+   "type": "intermediateCompensationThrowEvent",
+   "start": 1796689659551,
+   "end": 1796689659556
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "execute-transfer",
+   "type": "serviceTask",
+   "start": 1796689659543,
+   "end": 1796689659550
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "reverse-booking",
+   "type": "serviceTask",
+   "start": 1796689659555,
+   "end": 1796689659556
+  },
+  {
+   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "transfer-rejected",
+   "type": "boundaryError",
+   "start": 1796689659550,
+   "end": 1796689659551
+  },
+  {
+   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689660913,
+   "end": 1796689660913
+  },
+  {
+   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689660914,
+   "end": null
+  },
+  {
+   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689660912,
+   "end": 1796689660913
+  },
+  {
+   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689660913,
+   "end": 1796689660913
+  },
+  {
+   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689662449,
+   "end": 1796689662450
+  },
+  {
+   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689662450,
+   "end": null
+  },
+  {
+   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689662448,
+   "end": 1796689662448
+  },
+  {
+   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689662448,
+   "end": 1796689662449
+  },
+  {
+   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689663985,
+   "end": 1796689663985
+  },
+  {
+   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689663985,
+   "end": null
+  },
+  {
+   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689663983,
+   "end": 1796689663984
+  },
+  {
+   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689663984,
+   "end": 1796689663985
+  },
+  {
+   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689667597,
+   "end": 1796689667598
+  },
+  {
+   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689667598,
+   "end": null
+  },
+  {
+   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689667596,
+   "end": 1796689667596
+  },
+  {
+   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689667597,
+   "end": 1796689667597
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689672564,
+   "end": 1796689672564
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "approval-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689672564,
+   "end": 1796689672564
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "book-payout",
+   "type": "serviceTask",
+   "start": 1796689672564,
+   "end": 1796689672566
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689672562,
+   "end": 1796689672564
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "execute-transfer",
+   "type": "serviceTask",
+   "start": 1796689672601,
+   "end": 1796689672606
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-done",
+   "type": "noneEndEvent",
+   "start": 1796689672609,
+   "end": 1796689672609
+  },
+  {
+   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "publish-payment-completed",
+   "type": "serviceTask",
+   "start": 1796689672606,
+   "end": 1796689672608
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689672655,
+   "end": 1796689672655
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796689672654,
+   "end": 1796689672654
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796689672655,
+   "end": 1796689673762
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689672654,
+   "end": 1796689672655
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689673764,
+   "end": 1796689673764
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "approval-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796689673765,
+   "end": 1796689673765
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "approve-payout",
+   "type": "userTask",
+   "start": 1796689673771,
+   "end": null
+  },
+  {
+   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796689673763,
+   "end": 1796689673764
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689658188,
+   "end": 1796689658188
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689658188,
+   "end": 1796689658304
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689658304,
+   "end": 1796689658343
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689658343,
+   "end": 1796689658343
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689658343,
+   "end": 1796689658343
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689658343,
+   "end": 1796689658526
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689658526,
+   "end": 1796689658597
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689658597,
+   "end": 1796689658597
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689658597,
+   "end": 1796689658667
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689658667,
+   "end": 1796689658740
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689658740,
+   "end": 1796689660082
+  },
+  {
+   "instance": "c8:2251799813685365",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796689660082,
+   "end": 1796689660116
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689658610,
+   "end": 1796689658610
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689658610,
+   "end": 1796689658710
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689658710,
+   "end": 1796689658784
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689658784,
+   "end": 1796689658784
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689658784,
+   "end": 1796689658784
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689658784,
+   "end": 1796689659058
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689659058,
+   "end": 1796689659109
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689659109,
+   "end": 1796689659109
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689659109,
+   "end": 1796689659156
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689659156,
+   "end": 1796689659228
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689659228,
+   "end": 1796689727865
+  },
+  {
+   "instance": "c8:2251799813685420",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796689727865,
+   "end": 1796689727931
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689658658,
+   "end": 1796689658658
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689658658,
+   "end": 1796689658723
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689658723,
+   "end": 1796689658797
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689658797,
+   "end": 1796689658797
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689658797,
+   "end": 1796689658797
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689658797,
+   "end": 1796689659072
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689659072,
+   "end": 1796689659125
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689659125,
+   "end": 1796689659125
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689659125,
+   "end": 1796689659160
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689659160,
+   "end": 1796689659243
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689659243,
+   "end": 1796689673091
+  },
+  {
+   "instance": "c8:2251799813685439",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796689673091,
+   "end": 1796689673123
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689660205,
+   "end": 1796689660205
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689660205,
+   "end": 1796689660237
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689660237,
+   "end": 1796689660275
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689660275,
+   "end": 1796689660275
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689660275,
+   "end": 1796689660275
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689660275,
+   "end": 1796689660300
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689660300,
+   "end": 1796689660355
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689660355,
+   "end": 1796689660355
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689660355,
+   "end": 1796689660396
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689660396,
+   "end": 1796689660474
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689660474,
+   "end": 1796689728339
+  },
+  {
+   "instance": "c8:2251799813685573",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796689728339,
+   "end": 1796689728386
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689661741,
+   "end": 1796689661741
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689661741,
+   "end": 1796689661776
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689661776,
+   "end": 1796689661811
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689661811,
+   "end": 1796689661811
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689661811,
+   "end": 1796689661811
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689661811,
+   "end": 1796689661840
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689661840,
+   "end": 1796689661896
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689661896,
+   "end": 1796689661896
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689661896,
+   "end": 1796689661935
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689661935,
+   "end": 1796689662009
+  },
+  {
+   "instance": "c8:2251799813685643",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689662009,
+   "end": null
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689663269,
+   "end": 1796689663269
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689663269,
+   "end": 1796689663300
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689663300,
+   "end": 1796689663329
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689663329,
+   "end": 1796689663329
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689663329,
+   "end": 1796689663329
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689663329,
+   "end": 1796689663361
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689663361,
+   "end": 1796689663417
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689663417,
+   "end": 1796689663417
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689663417,
+   "end": 1796689663449
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689663449,
+   "end": 1796689663532
+  },
+  {
+   "instance": "c8:2251799813685713",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689663532,
+   "end": null
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689664799,
+   "end": 1796689664799
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689664799,
+   "end": 1796689664836
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689664836,
+   "end": 1796689664878
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689664878,
+   "end": 1796689664878
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689664878,
+   "end": 1796689664878
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689664878,
+   "end": 1796689664914
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689664914,
+   "end": 1796689664978
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689664978,
+   "end": 1796689664978
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "assess-claim",
+   "type": "USER_TASK",
+   "start": 1796689664978,
+   "end": 1796689666225
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "decision-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689666225,
+   "end": 1796689666225
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "four-eyes-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689666225,
+   "end": 1796689666225
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "confirm-assessment",
+   "type": "USER_TASK",
+   "start": 1796689666225,
+   "end": 1796689667355
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "confirmed-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689667355,
+   "end": 1796689667355
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689667355,
+   "end": 1796689667387
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689667387,
+   "end": 1796689667433
+  },
+  {
+   "instance": "c8:2251799813685783",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689667433,
+   "end": null
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689664822,
+   "end": 1796689664822
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689664822,
+   "end": 1796689664953
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689664953,
+   "end": 1796689665024
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689665024,
+   "end": 1796689665024
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689665024,
+   "end": 1796689665024
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689665024,
+   "end": 1796689665086
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689665086,
+   "end": 1796689665228
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689665228,
+   "end": 1796689665228
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "expert-appraisal",
+   "type": "CALL_ACTIVITY",
+   "start": 1796689665228,
+   "end": 1796689669608
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "assess-claim",
+   "type": "USER_TASK",
+   "start": 1796689669608,
+   "end": 1796689670699
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "decision-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689670699,
+   "end": 1796689670699
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "four-eyes-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689670699,
+   "end": 1796689670699
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "confirm-assessment",
+   "type": "USER_TASK",
+   "start": 1796689670699,
+   "end": 1796689672433
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "confirmed-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689672433,
+   "end": 1796689672433
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689672433,
+   "end": 1796689672460
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689672460,
+   "end": 1796689672497
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689672497,
+   "end": 1796689727807
+  },
+  {
+   "instance": "c8:2251799813685802",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796689727807,
+   "end": 1796689727931
+  },
+  {
+   "instance": "c8:2251799813685825",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689664858,
+   "end": 1796689664858
+  },
+  {
+   "instance": "c8:2251799813685825",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689664858,
+   "end": 1796689664971
+  },
+  {
+   "instance": "c8:2251799813685825",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689664971,
+   "end": 1796689665036
+  },
+  {
+   "instance": "c8:2251799813685825",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689665036,
+   "end": 1796689665036
+  },
+  {
+   "instance": "c8:2251799813685825",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689665036,
+   "end": 1796689665036
+  },
+  {
+   "instance": "c8:2251799813685825",
+   "element": "claim-declined",
+   "type": "END_EVENT",
+   "start": 1796689665036,
+   "end": 1796689665098
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689664885,
+   "end": 1796689664885
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689664885,
+   "end": 1796689664974
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689664974,
+   "end": 1796689665054
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689665054,
+   "end": 1796689665054
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689665054,
+   "end": 1796689665054
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689665054,
+   "end": 1796689665106
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689665106,
+   "end": 1796689665229
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689665229,
+   "end": 1796689665229
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "request-fraud-check",
+   "type": "SERVICE_TASK",
+   "start": 1796689665229,
+   "end": 1796689665330
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "wait-for-fraud-result",
+   "type": "RECEIVE_TASK",
+   "start": 1796689665330,
+   "end": 1796689667600
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "fraud-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689667600,
+   "end": 1796689667600
+  },
+  {
+   "instance": "c8:2251799813685855",
+   "element": "claim-refused-fraud",
+   "type": "END_EVENT",
+   "start": 1796689667600,
+   "end": 1796689667707
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796689727524,
+   "end": 1796689727524
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796689727524,
+   "end": 1796689727563
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796689727563,
+   "end": 1796689727613
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689727613,
+   "end": 1796689727613
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727613,
+   "end": 1796689727613
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796689727613,
+   "end": 1796689727650
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689727650,
+   "end": 1796689727700
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727700,
+   "end": 1796689727700
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796689727700,
+   "end": 1796689727749
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796689727749,
+   "end": 1796689727829
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796689727829,
+   "end": 1796689728846
+  },
+  {
+   "instance": "c8:2251799813686432",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796689728846,
+   "end": 1796689728877
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689708258,
+   "end": 1796689708903
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "collect-bank-details",
+   "type": "USER_TASK",
+   "start": 1796689708903,
+   "end": 1796689727435
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "validate-account",
+   "type": "SERVICE_TASK",
+   "start": 1796689727435,
+   "end": 1796689727477
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "account-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727477,
+   "end": 1796689727477
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "approval-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727477,
+   "end": 1796689727477
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "book-payout",
+   "type": "SERVICE_TASK",
+   "start": 1796689727477,
+   "end": 1796689727547
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "execute-transfer",
+   "type": "SERVICE_TASK",
+   "start": 1796689727547,
+   "end": 1796689727615
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "publish-payment-completed",
+   "type": "SERVICE_TASK",
+   "start": 1796689727615,
+   "end": 1796689727665
+  },
+  {
+   "instance": "c8:2251799813686259",
+   "element": "payout-done",
+   "type": "END_EVENT",
+   "start": 1796689727665,
+   "end": 1796689727665
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689708362,
+   "end": 1796689708927
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "collect-bank-details",
+   "type": "USER_TASK",
+   "start": 1796689708927,
+   "end": 1796689727490
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "validate-account",
+   "type": "SERVICE_TASK",
+   "start": 1796689727490,
+   "end": 1796689727598
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "account-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727598,
+   "end": 1796689727598
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "approval-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727598,
+   "end": 1796689727598
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "book-payout",
+   "type": "SERVICE_TASK",
+   "start": 1796689727598,
+   "end": 1796689727673
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "execute-transfer",
+   "type": "SERVICE_TASK",
+   "start": 1796689727673,
+   "end": 1796689727740
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "publish-payment-completed",
+   "type": "SERVICE_TASK",
+   "start": 1796689727740,
+   "end": 1796689727820
+  },
+  {
+   "instance": "c8:2251799813686274",
+   "element": "payout-done",
+   "type": "END_EVENT",
+   "start": 1796689727820,
+   "end": 1796689727820
+  },
+  {
+   "instance": "c8:2251799813686287",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689708458,
+   "end": 1796689708948
+  },
+  {
+   "instance": "c8:2251799813686287",
+   "element": "collect-bank-details",
+   "type": "USER_TASK",
+   "start": 1796689708948,
+   "end": null
+  },
+  {
+   "instance": "c8:2251799813686300",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689708559,
+   "end": 1796689708971
+  },
+  {
+   "instance": "c8:2251799813686300",
+   "element": "collect-bank-details",
+   "type": "USER_TASK",
+   "start": 1796689708971,
+   "end": null
+  },
+  {
+   "instance": "c8:2251799813686313",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689708636,
+   "end": 1796689708994
+  },
+  {
+   "instance": "c8:2251799813686313",
+   "element": "collect-bank-details",
+   "type": "USER_TASK",
+   "start": 1796689708994,
+   "end": null
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689708739,
+   "end": 1796689709013
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "approve-payout",
+   "type": "USER_TASK",
+   "start": 1796689709013,
+   "end": 1796689727386
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "approved-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689727386,
+   "end": 1796689727386
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "book-payout",
+   "type": "SERVICE_TASK",
+   "start": 1796689727386,
+   "end": 1796689727446
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "execute-transfer",
+   "type": "SERVICE_TASK",
+   "start": 1796689727446,
+   "end": 1796689727487
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "publish-payment-completed",
+   "type": "SERVICE_TASK",
+   "start": 1796689727487,
+   "end": 1796689727542
+  },
+  {
+   "instance": "c8:2251799813686326",
+   "element": "payout-done",
+   "type": "END_EVENT",
+   "start": 1796689727542,
+   "end": 1796689727542
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796689728327,
+   "end": 1796689728375
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "validate-account",
+   "type": "SERVICE_TASK",
+   "start": 1796689728375,
+   "end": 1796689728412
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "account-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689728412,
+   "end": 1796689728412
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "approval-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689728412,
+   "end": 1796689728412
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "book-payout",
+   "type": "SERVICE_TASK",
+   "start": 1796689728412,
+   "end": 1796689728442
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "execute-transfer",
+   "type": "SERVICE_TASK",
+   "start": 1796689728442,
+   "end": 1796689728468
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "publish-payment-completed",
+   "type": "SERVICE_TASK",
+   "start": 1796689728468,
+   "end": 1796689728527
+  },
+  {
+   "instance": "c8:2251799813686564",
+   "element": "payout-done",
+   "type": "END_EVENT",
+   "start": 1796689728527,
+   "end": 1796689728527
+  },
+  {
+   "instance": "c8:2251799813685972",
+   "element": "appraisal-requested",
+   "type": "START_EVENT",
+   "start": 1796689665228,
+   "end": 1796689665228
+  },
+  {
+   "instance": "c8:2251799813685972",
+   "element": "assign-appraiser",
+   "type": "SERVICE_TASK",
+   "start": 1796689665228,
+   "end": 1796689665340
+  },
+  {
+   "instance": "c8:2251799813685972",
+   "element": "wait-for-report",
+   "type": "RECEIVE_TASK",
+   "start": 1796689665340,
+   "end": 1796689669608
+  },
+  {
+   "instance": "c8:2251799813685972",
+   "element": "evaluate-appraisal",
+   "type": "SCRIPT_TASK",
+   "start": 1796689669608,
+   "end": 1796689669608
+  },
+  {
+   "instance": "c8:2251799813685972",
+   "element": "appraisal-completed",
+   "type": "END_EVENT",
+   "start": 1796689669608,
+   "end": 1796689669608
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "fraud-check-requested",
+   "type": "START_EVENT",
+   "start": 1796689665603,
+   "end": 1796689665603
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "score-claim",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796689665603,
+   "end": 1796689665603
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "sum-score",
+   "type": "SCRIPT_TASK",
+   "start": 1796689665603,
+   "end": 1796689665603
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "investigate-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796689665603,
+   "end": 1796689665603
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "investigate-claim",
+   "type": "USER_TASK",
+   "start": 1796689665603,
+   "end": 1796689667510
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "report-result",
+   "type": "SERVICE_TASK",
+   "start": 1796689667510,
+   "end": 1796689667577
+  },
+  {
+   "instance": "c8:2251799813686011",
+   "element": "result-reported",
+   "type": "END_EVENT",
+   "start": 1796689667577,
+   "end": 1796689667577
+  }
+ ],
+ "kafka": [
+  {
+   "topic": "claims.events",
+   "at": 1796689658744,
+   "key": "CLM-2026-47096685",
+   "type": "ClaimReported",
+   "eventId": "12b62ce2-ac35-3993-b178-94de610f7102",
+   "payload": {
+    "eventId": "12b62ce2-ac35-3993-b178-94de610f7102",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-47096685",
+    "occurredAt": "2026-12-08T00:27:38.252347860Z",
+    "processInstanceKey": 2251799813685365,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659294,
+   "key": "CLM-2026-47096685",
+   "type": "ClaimRouted",
+   "eventId": "2b10c437-c580-3b1a-9285-15c0325386ba",
+   "payload": {
+    "eventId": "2b10c437-c580-3b1a-9285-15c0325386ba",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-47096685",
+    "occurredAt": "2026-12-08T00:27:38.579040706Z",
+    "processInstanceKey": 2251799813685365,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659305,
+   "key": "CLM-2026-24918150",
+   "type": "ClaimReported",
+   "eventId": "9bbee2c8-2ed2-3dbb-99fa-fd0091dbf591",
+   "payload": {
+    "eventId": "9bbee2c8-2ed2-3dbb-99fa-fd0091dbf591",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-24918150",
+    "occurredAt": "2026-12-08T00:27:38.700039302Z",
+    "processInstanceKey": 2251799813685420,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659313,
+   "key": "CLM-2026-10075007",
+   "type": "ClaimReported",
+   "eventId": "d742f57f-0947-3909-9a9c-921168f2ab15",
+   "payload": {
+    "eventId": "d742f57f-0947-3909-9a9c-921168f2ab15",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-10075007",
+    "occurredAt": "2026-12-08T00:27:38.705584199Z",
+    "processInstanceKey": 2251799813685439,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659323,
+   "key": "CLM-2026-47096685",
+   "type": "ClaimSettled",
+   "eventId": "5c1e26fe-9eab-3e33-b8bc-32669ddda9bb",
+   "payload": {
+    "eventId": "5c1e26fe-9eab-3e33-b8bc-32669ddda9bb",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-47096685",
+    "occurredAt": "2026-12-08T00:27:38.709785735Z",
+    "processInstanceKey": 2251799813685365,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": "PL48109010140000000123456789",
+     "route": "FAST_TRACK",
+     "amountMinor": 95000,
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659331,
+   "key": "CLM-2026-24918150",
+   "type": "ClaimRouted",
+   "eventId": "60bb9b44-0d16-3cc0-ab8b-37703e50c04d",
+   "payload": {
+    "eventId": "60bb9b44-0d16-3cc0-ab8b-37703e50c04d",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-24918150",
+    "occurredAt": "2026-12-08T00:27:39.100284719Z",
+    "processInstanceKey": 2251799813685420,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659339,
+   "key": "CLM-2026-10075007",
+   "type": "ClaimRouted",
+   "eventId": "3af0ff9e-b54b-3146-9d78-2a56a6266950",
+   "payload": {
+    "eventId": "3af0ff9e-b54b-3146-9d78-2a56a6266950",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-10075007",
+    "occurredAt": "2026-12-08T00:27:39.105771595Z",
+    "processInstanceKey": 2251799813685439,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659347,
+   "key": "CLM-2026-24918150",
+   "type": "ClaimSettled",
+   "eventId": "cca3208a-0f5a-3b0c-9f65-0f8319b8703b",
+   "payload": {
+    "eventId": "cca3208a-0f5a-3b0c-9f65-0f8319b8703b",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-24918150",
+    "occurredAt": "2026-12-08T00:27:39.219628921Z",
+    "processInstanceKey": 2251799813685420,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": "PL02124010000000000000000000",
+     "route": "FAST_TRACK",
+     "amountMinor": 95000,
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689659356,
+   "key": "CLM-2026-10075007",
+   "type": "ClaimSettled",
+   "eventId": "0dbcb254-b3a6-3364-94f1-6cc3c79d3599",
+   "payload": {
+    "eventId": "0dbcb254-b3a6-3364-94f1-6cc3c79d3599",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-10075007",
+    "occurredAt": "2026-12-08T00:27:39.224241425Z",
+    "processInstanceKey": 2251799813685439,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": null,
+     "route": "FAST_TRACK",
+     "amountMinor": 95000,
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796689660038,
+   "key": "CLM-2026-47096685",
+   "type": "PaymentCompleted",
+   "eventId": "1423cd37-a725-48fa-8987-1336bb0279d0",
+   "payload": {
+    "eventId": "1423cd37-a725-48fa-8987-1336bb0279d0",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-47096685",
+    "occurredAt": "2026-12-08T00:27:39.470965022Z",
+    "processInstanceId": "2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+    "data": {
+     "paymentId": "PAY-2026-47096685",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-47096685",
+     "bankAccount": "PL** **** 6789",
+     "paidAt": "2026-12-08T00:27:39.470820499Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689660368,
+   "key": "CLM-2026-47096685",
+   "type": "ClaimPaid",
+   "eventId": "68d6a4b0-9552-3f50-9eb6-8e83e3f3e656",
+   "payload": {
+    "eventId": "68d6a4b0-9552-3f50-9eb6-8e83e3f3e656",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-47096685",
+    "occurredAt": "2026-12-08T00:27:40.102901212Z",
+    "processInstanceKey": 2251799813685365,
+    "data": {
+     "paymentId": "PAY-2026-47096685",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:27:39.470820499Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689660376,
+   "key": "CLM-2026-10506810",
+   "type": "ClaimReported",
+   "eventId": "e297ced1-eabc-3256-92e0-1d26a53a087b",
+   "payload": {
+    "eventId": "e297ced1-eabc-3256-92e0-1d26a53a087b",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-10506810",
+    "occurredAt": "2026-12-08T00:27:40.227526294Z",
+    "processInstanceKey": 2251799813685573,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689660384,
+   "key": "CLM-2026-10506810",
+   "type": "ClaimRouted",
+   "eventId": "0faaa164-dd3d-3d7b-a861-5c490fb17047",
+   "payload": {
+    "eventId": "0faaa164-dd3d-3d7b-a861-5c490fb17047",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-10506810",
+    "occurredAt": "2026-12-08T00:27:40.345079751Z",
+    "processInstanceKey": 2251799813685573,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689660899,
+   "key": "CLM-2026-10506810",
+   "type": "ClaimSettled",
+   "eventId": "5ffde928-37cf-3d9b-a652-b79b544322dd",
+   "payload": {
+    "eventId": "5ffde928-37cf-3d9b-a652-b79b544322dd",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-10506810",
+    "occurredAt": "2026-12-08T00:27:40.466278537Z",
+    "processInstanceKey": 2251799813685573,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": null,
+     "route": "FAST_TRACK",
+     "amountMinor": 95000,
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689661914,
+   "key": "CLM-2026-42259505",
+   "type": "ClaimReported",
+   "eventId": "fa91f85b-e077-30eb-bb2d-b1c9d89ae790",
+   "payload": {
+    "eventId": "fa91f85b-e077-30eb-bb2d-b1c9d89ae790",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-42259505",
+    "occurredAt": "2026-12-08T00:27:41.768501505Z",
+    "processInstanceKey": 2251799813685643,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689661923,
+   "key": "CLM-2026-42259505",
+   "type": "ClaimRouted",
+   "eventId": "ab1abd08-add5-33e7-9c53-51fc4107f26c",
+   "payload": {
+    "eventId": "ab1abd08-add5-33e7-9c53-51fc4107f26c",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-42259505",
+    "occurredAt": "2026-12-08T00:27:41.886067195Z",
+    "processInstanceKey": 2251799813685643,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689662435,
+   "key": "CLM-2026-42259505",
+   "type": "ClaimSettled",
+   "eventId": "0d5c4fac-a90e-3309-b3ee-045082acf8f1",
+   "payload": {
+    "eventId": "0d5c4fac-a90e-3309-b3ee-045082acf8f1",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-42259505",
+    "occurredAt": "2026-12-08T00:27:42.001385595Z",
+    "processInstanceKey": 2251799813685643,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": null,
+     "route": "FAST_TRACK",
+     "amountMinor": 95000,
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689663449,
+   "key": "CLM-2026-55981793",
+   "type": "ClaimReported",
+   "eventId": "e577f866-2f58-397b-bb5a-83bb56bf8ea4",
+   "payload": {
+    "eventId": "e577f866-2f58-397b-bb5a-83bb56bf8ea4",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-55981793",
+    "occurredAt": "2026-12-08T00:27:43.293586284Z",
+    "processInstanceKey": 2251799813685713,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689663457,
+   "key": "CLM-2026-55981793",
+   "type": "ClaimRouted",
+   "eventId": "f82590a3-06e9-36d8-98e1-8d2d9a7f45b3",
+   "payload": {
+    "eventId": "f82590a3-06e9-36d8-98e1-8d2d9a7f45b3",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-55981793",
+    "occurredAt": "2026-12-08T00:27:43.409377121Z",
+    "processInstanceKey": 2251799813685713,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689663972,
+   "key": "CLM-2026-55981793",
+   "type": "ClaimSettled",
+   "eventId": "72eb6d35-472b-3c20-8e87-ab5d17f657a4",
+   "payload": {
+    "eventId": "72eb6d35-472b-3c20-8e87-ab5d17f657a4",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-55981793",
+    "occurredAt": "2026-12-08T00:27:43.525103034Z",
+    "processInstanceKey": 2251799813685713,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": null,
+     "route": "FAST_TRACK",
+     "amountMinor": 95000,
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689664985,
+   "key": "CLM-2026-99304959",
+   "type": "ClaimReported",
+   "eventId": "49b862a1-308f-3a7c-9cc4-150985de9bcf",
+   "payload": {
+    "eventId": "49b862a1-308f-3a7c-9cc4-150985de9bcf",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-99304959",
+    "occurredAt": "2026-12-08T00:27:44.822203036Z",
+    "processInstanceKey": 2251799813685783,
+    "data": {
+     "policyNumber": "POL-300-400",
+     "incidentDate": "2026-11-20",
+     "damageType": "COLLISION",
+     "estimatedAmountMinor": 1850000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689664993,
+   "key": "CLM-2026-34078157",
+   "type": "ClaimReported",
+   "eventId": "c7a28643-ccc9-3eff-9d4e-942e73261e27",
+   "payload": {
+    "eventId": "c7a28643-ccc9-3eff-9d4e-942e73261e27",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:27:44.945532456Z",
+    "processInstanceKey": 2251799813685802,
+    "data": {
+     "policyNumber": "POL-300-400",
+     "incidentDate": "2026-11-20",
+     "damageType": "COLLISION",
+     "estimatedAmountMinor": 4200000,
+     "estimateAttached": false,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665002,
+   "key": "CLM-2026-14397122",
+   "type": "ClaimReported",
+   "eventId": "17a5a38a-1905-3fea-bd53-f2ef79640f24",
+   "payload": {
+    "eventId": "17a5a38a-1905-3fea-bd53-f2ef79640f24",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-14397122",
+    "occurredAt": "2026-12-08T00:27:44.950081973Z",
+    "processInstanceKey": 2251799813685825,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "THEFT",
+     "estimatedAmountMinor": 3000000,
+     "estimateAttached": false,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665011,
+   "key": "CLM-2026-04844946",
+   "type": "ClaimReported",
+   "eventId": "6bd1d1e9-917b-31b1-99ce-8b3e8f49e837",
+   "payload": {
+    "eventId": "6bd1d1e9-917b-31b1-99ce-8b3e8f49e837",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-04844946",
+    "occurredAt": "2026-12-08T00:27:44.953858650Z",
+    "processInstanceKey": 2251799813685855,
+    "data": {
+     "policyNumber": "POL-300-400",
+     "incidentDate": "2026-11-20",
+     "damageType": "THEFT",
+     "estimatedAmountMinor": 6000000,
+     "estimateAttached": false,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665020,
+   "key": "CLM-2026-99304959",
+   "type": "ClaimRouted",
+   "eventId": "fb5f2e79-88fc-3d1a-b582-fe259487bbfa",
+   "payload": {
+    "eventId": "fb5f2e79-88fc-3d1a-b582-fe259487bbfa",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-99304959",
+    "occurredAt": "2026-12-08T00:27:44.959687605Z",
+    "processInstanceKey": 2251799813685783,
+    "data": {
+     "route": "ADJUSTER",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665535,
+   "key": "CLM-2026-14397122",
+   "type": "ClaimDeclined",
+   "eventId": "52c9b20d-e839-38be-8b51-6f020ce59f34",
+   "payload": {
+    "eventId": "52c9b20d-e839-38be-8b51-6f020ce59f34",
+    "eventType": "ClaimDeclined",
+    "claimNumber": "CLM-2026-14397122",
+    "occurredAt": "2026-12-08T00:27:45.083099117Z",
+    "processInstanceKey": 2251799813685825,
+    "data": {
+     "reason": "DAMAGE_NOT_COVERED"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665543,
+   "key": "CLM-2026-34078157",
+   "type": "ClaimRouted",
+   "eventId": "89bc7c8b-c4fd-37b9-9022-4f3fcff2f8ee",
+   "payload": {
+    "eventId": "89bc7c8b-c4fd-37b9-9022-4f3fcff2f8ee",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:27:45.206111005Z",
+    "processInstanceKey": 2251799813685802,
+    "data": {
+     "route": "EXPERT_APPRAISAL",
+     "signals": [
+      "MISSING_ESTIMATE"
+     ]
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665551,
+   "key": "CLM-2026-04844946",
+   "type": "ClaimRouted",
+   "eventId": "e9e635b2-13b1-3eaf-994b-b9744bf0865a",
+   "payload": {
+    "eventId": "e9e635b2-13b1-3eaf-994b-b9744bf0865a",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-04844946",
+    "occurredAt": "2026-12-08T00:27:45.210740986Z",
+    "processInstanceKey": 2251799813685855,
+    "data": {
+     "route": "FRAUD_CHECK",
+     "signals": [
+      "MISSING_ESTIMATE"
+     ]
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665559,
+   "key": "CLM-2026-04844946",
+   "type": "FraudCheckRequested",
+   "eventId": "08de3cc0-7701-3bfb-b7a8-00fd739a0fe9",
+   "payload": {
+    "eventId": "08de3cc0-7701-3bfb-b7a8-00fd739a0fe9",
+    "eventType": "FraudCheckRequested",
+    "claimNumber": "CLM-2026-04844946",
+    "occurredAt": "2026-12-08T00:27:45.324022873Z",
+    "processInstanceKey": 2251799813685855,
+    "data": {
+     "policyNumber": "POL-300-400",
+     "policyValidFrom": "2026-06-01",
+     "incidentDate": "2026-11-20",
+     "damageType": "THEFT",
+     "description": "Car stolen from a car park",
+     "estimatedAmountMinor": 6000000,
+     "estimateAttached": false,
+     "signals": [
+      "MISSING_ESTIMATE"
+     ]
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689665567,
+   "key": "CLM-2026-34078157",
+   "type": "AppraisalOrdered",
+   "eventId": "ed22a365-2d03-3150-beee-053ec3d3b064",
+   "payload": {
+    "eventId": "ed22a365-2d03-3150-beee-053ec3d3b064",
+    "eventType": "AppraisalOrdered",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:27:45.327559818Z",
+    "processInstanceKey": 2251799813685972,
+    "data": {
+     "appraiserId": "APR-01",
+     "appraiserName": "Biuro Wycen Północ (fictional)",
+     "attempt": 1,
+     "damageType": "COLLISION",
+     "estimatedAmountMinor": 4200000
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689667583,
+   "key": "CLM-2026-99304959",
+   "type": "ClaimSettled",
+   "eventId": "cfd4f6da-f318-31b2-b960-6a2ab8b1d457",
+   "payload": {
+    "eventId": "cfd4f6da-f318-31b2-b960-6a2ab8b1d457",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-99304959",
+    "occurredAt": "2026-12-08T00:27:47.419365824Z",
+    "processInstanceKey": 2251799813685783,
+    "data": {
+     "policyNumber": "POL-300-400",
+     "bankAccount": null,
+     "route": "ADJUSTER",
+     "amountMinor": 1850000,
+     "costMinor": 1850000,
+     "deductibleMinor": 0,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689668102,
+   "key": "CLM-2026-04844946",
+   "type": "FraudCheckCompleted",
+   "eventId": "909ebb1d-85a3-3596-9394-3cd272f88023",
+   "payload": {
+    "eventId": "909ebb1d-85a3-3596-9394-3cd272f88023",
+    "eventType": "FraudCheckCompleted",
+    "claimNumber": "CLM-2026-04844946",
+    "occurredAt": "2026-12-08T00:27:47.581104351Z",
+    "processInstanceKey": 2251799813685855,
+    "data": {
+     "result": "CONFIRMED",
+     "score": 50,
+     "reasons": [
+      "THEFT",
+      "HIGH_AMOUNT_NO_ESTIMATE"
+     ]
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689668109,
+   "key": "CLM-2026-04844946",
+   "type": "ClaimRefusedForFraud",
+   "eventId": "a10f7f1d-c7e5-3ee4-a589-202f7b3f60d1",
+   "payload": {
+    "eventId": "a10f7f1d-c7e5-3ee4-a589-202f7b3f60d1",
+    "eventType": "ClaimRefusedForFraud",
+    "claimNumber": "CLM-2026-04844946",
+    "occurredAt": "2026-12-08T00:27:47.698652434Z",
+    "processInstanceKey": 2251799813685855,
+    "data": {
+     "reasons": [
+      "THEFT",
+      "HIGH_AMOUNT_NO_ESTIMATE"
+     ],
+     "investigatedBy": "tomasz"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689669626,
+   "key": "CLM-2026-34078157",
+   "type": "AppraisalReportReceived",
+   "eventId": "4b4149ed-4607-3bd0-9dbb-a0b001164226",
+   "payload": {
+    "eventId": "4b4149ed-4607-3bd0-9dbb-a0b001164226",
+    "eventType": "AppraisalReportReceived",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:27:49.588827833Z",
+    "processInstanceKey": 2251799813685972,
+    "data": {
+     "appraiserId": "APR-01",
+     "assessedCostMinor": 3900000,
+     "totalLoss": false
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689672643,
+   "key": "CLM-2026-34078157",
+   "type": "ClaimSettled",
+   "eventId": "d5e183f2-6fde-30a9-ac0d-b0b8df34a0da",
+   "payload": {
+    "eventId": "d5e183f2-6fde-30a9-ac0d-b0b8df34a0da",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:27:52.490192332Z",
+    "processInstanceKey": 2251799813685802,
+    "data": {
+     "policyNumber": "POL-300-400",
+     "bankAccount": null,
+     "route": "EXPERT_APPRAISAL",
+     "amountMinor": 3900000,
+     "costMinor": 3900000,
+     "deductibleMinor": 0,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796689673087,
+   "key": "CLM-2026-10075007",
+   "type": "PaymentCompleted",
+   "eventId": "318866f4-e079-4351-aebc-e404c732b221",
+   "payload": {
+    "eventId": "318866f4-e079-4351-aebc-e404c732b221",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-10075007",
+    "occurredAt": "2026-12-08T00:27:52.607026687Z",
+    "processInstanceId": "2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+    "data": {
+     "paymentId": "PAY-2026-10075007",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-10075007",
+     "bankAccount": "PL** **** 2874",
+     "paidAt": "2026-12-08T00:27:52.606980048Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689673154,
+   "key": "CLM-2026-10075007",
+   "type": "ClaimPaid",
+   "eventId": "2b729914-f97d-385b-85f9-47ad9d72e34d",
+   "payload": {
+    "eventId": "2b729914-f97d-385b-85f9-47ad9d72e34d",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-10075007",
+    "occurredAt": "2026-12-08T00:27:53.116833780Z",
+    "processInstanceKey": 2251799813685439,
+    "data": {
+     "paymentId": "PAY-2026-10075007",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:27:52.606980048Z"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796689727775,
+   "key": "CLM-2026-34078157",
+   "type": "PaymentCompleted",
+   "eventId": "42642fe7-8d27-304a-b7d3-d80a726af819",
+   "payload": {
+    "eventId": "42642fe7-8d27-304a-b7d3-d80a726af819",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:28:47.523364277Z",
+    "processInstanceKey": 2251799813686326,
+    "data": {
+     "paymentId": "PAY-2026-34078157",
+     "amountMinor": 3900000,
+     "transferId": "TRF-PAY-2026-34078157-1",
+     "bankAccount": "PL** **** 5387",
+     "paidAt": "2026-12-08T00:28:47.522740434Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689727779,
+   "key": "CLM-2026-71357928",
+   "type": "ClaimReported",
+   "eventId": "04946e38-9ffd-3bc3-923c-c3989998796d",
+   "payload": {
+    "eventId": "04946e38-9ffd-3bc3-923c-c3989998796d",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-71357928",
+    "occurredAt": "2026-12-08T00:28:47.553314903Z",
+    "processInstanceKey": 2251799813686432,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 140000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689727787,
+   "key": "CLM-2026-71357928",
+   "type": "ClaimRouted",
+   "eventId": "d5bb9dc3-038b-3e5c-a45b-a2501ba34083",
+   "payload": {
+    "eventId": "d5bb9dc3-038b-3e5c-a45b-a2501ba34083",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-71357928",
+    "occurredAt": "2026-12-08T00:28:47.688569170Z",
+    "processInstanceKey": 2251799813686432,
+    "data": {
+     "route": "FAST_TRACK",
+     "signals": []
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796689727811,
+   "key": "CLM-2026-24918150",
+   "type": "PaymentCompleted",
+   "eventId": "7a4669d6-efe3-370b-a7b3-bfe7ae54658a",
+   "payload": {
+    "eventId": "7a4669d6-efe3-370b-a7b3-bfe7ae54658a",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-24918150",
+    "occurredAt": "2026-12-08T00:28:47.648263845Z",
+    "processInstanceKey": 2251799813686259,
+    "data": {
+     "paymentId": "PAY-2026-24918150",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-24918150-2",
+     "bankAccount": "PL** **** 5432",
+     "paidAt": "2026-12-08T00:28:47.648118968Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689728300,
+   "key": "CLM-2026-71357928",
+   "type": "ClaimSettled",
+   "eventId": "73fbb4a9-31a8-31eb-be6a-69775714b6fc",
+   "payload": {
+    "eventId": "73fbb4a9-31a8-31eb-be6a-69775714b6fc",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-71357928",
+    "occurredAt": "2026-12-08T00:28:47.809196676Z",
+    "processInstanceKey": 2251799813686432,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": "PL48109010140000000123456789",
+     "route": "FAST_TRACK",
+     "amountMinor": 90000,
+     "costMinor": 140000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689728307,
+   "key": "CLM-2026-34078157",
+   "type": "ClaimPaid",
+   "eventId": "b0462c02-c1b7-3a44-add6-bed36a8d9706",
+   "payload": {
+    "eventId": "b0462c02-c1b7-3a44-add6-bed36a8d9706",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-34078157",
+    "occurredAt": "2026-12-08T00:28:47.924393269Z",
+    "processInstanceKey": 2251799813685802,
+    "data": {
+     "paymentId": "PAY-2026-34078157",
+     "amountMinor": 3900000,
+     "paidAt": "2026-12-08T00:28:47.522740434Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689728316,
+   "key": "CLM-2026-24918150",
+   "type": "ClaimPaid",
+   "eventId": "28a96c66-dcf5-3966-b47a-9d83b35c27f9",
+   "payload": {
+    "eventId": "28a96c66-dcf5-3966-b47a-9d83b35c27f9",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-24918150",
+    "occurredAt": "2026-12-08T00:28:47.929486475Z",
+    "processInstanceKey": 2251799813685420,
+    "data": {
+     "paymentId": "PAY-2026-24918150",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:28:47.648118968Z"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796689728324,
+   "key": "CLM-2026-10506810",
+   "type": "PaymentCompleted",
+   "eventId": "b21c0f05-cab7-3b62-a275-3388e18f8c20",
+   "payload": {
+    "eventId": "b21c0f05-cab7-3b62-a275-3388e18f8c20",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-10506810",
+    "occurredAt": "2026-12-08T00:28:47.796716808Z",
+    "processInstanceKey": 2251799813686274,
+    "data": {
+     "paymentId": "PAY-2026-10506810",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-10506810-2",
+     "bankAccount": "PL** **** 0000",
+     "paidAt": "2026-12-08T00:28:47.796560138Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689728829,
+   "key": "CLM-2026-10506810",
+   "type": "ClaimPaid",
+   "eventId": "284f7d1c-9a06-32f5-a398-9c92f7ac0afe",
+   "payload": {
+    "eventId": "284f7d1c-9a06-32f5-a398-9c92f7ac0afe",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-10506810",
+    "occurredAt": "2026-12-08T00:28:48.373722389Z",
+    "processInstanceKey": 2251799813685573,
+    "data": {
+     "paymentId": "PAY-2026-10506810",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:28:47.796560138Z"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796689728837,
+   "key": "CLM-2026-71357928",
+   "type": "PaymentCompleted",
+   "eventId": "eb68553c-8fbe-3f0f-9804-ec5d6d43f664",
+   "payload": {
+    "eventId": "eb68553c-8fbe-3f0f-9804-ec5d6d43f664",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-71357928",
+    "occurredAt": "2026-12-08T00:28:48.509510882Z",
+    "processInstanceKey": 2251799813686564,
+    "data": {
+     "paymentId": "PAY-2026-71357928",
+     "amountMinor": 90000,
+     "transferId": "TRF-PAY-2026-71357928-1",
+     "bankAccount": "PL** **** 6789",
+     "paidAt": "2026-12-08T00:28:48.509368577Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796689729340,
+   "key": "CLM-2026-71357928",
+   "type": "ClaimPaid",
+   "eventId": "5056e468-04c6-37ac-bc7c-0995c5079061",
+   "payload": {
+    "eventId": "5056e468-04c6-37ac-bc7c-0995c5079061",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-71357928",
+    "occurredAt": "2026-12-08T00:28:48.870757715Z",
+    "processInstanceKey": 2251799813686432,
+    "data": {
+     "paymentId": "PAY-2026-71357928",
+     "amountMinor": 90000,
+     "paidAt": "2026-12-08T00:28:48.509368577Z"
+    }
+   }
+  }
+ ],
+ "ledger": [
+  {
+   "claim": "CLM-2026-47096685",
+   "paymentId": "PAY-2026-47096685",
+   "attempt": null,
+   "kind": "BOOKING",
+   "amountMinor": 95000,
+   "jobKey": null,
+   "at": 1796689659340
+  },
+  {
+   "claim": "CLM-2026-24918150",
+   "paymentId": "PAY-2026-24918150",
+   "attempt": null,
+   "kind": "BOOKING",
+   "amountMinor": 95000,
+   "jobKey": null,
+   "at": 1796689659504
+  },
+  {
+   "claim": "CLM-2026-24918150",
+   "paymentId": "PAY-2026-24918150",
+   "attempt": null,
+   "kind": "REVERSAL",
+   "amountMinor": -95000,
+   "jobKey": null,
+   "at": 1796689659533
+  },
+  {
+   "claim": "CLM-2026-10075007",
+   "paymentId": "PAY-2026-10075007",
+   "attempt": null,
+   "kind": "BOOKING",
+   "amountMinor": 95000,
+   "jobKey": null,
+   "at": 1796689672549
+  },
+  {
+   "claim": "CLM-2026-34078157",
+   "paymentId": "PAY-2026-34078157",
+   "attempt": 1,
+   "kind": "BOOKING",
+   "amountMinor": 3900000,
+   "jobKey": 2251799813686392,
+   "at": 1796689727419
+  },
+  {
+   "claim": "CLM-2026-24918150",
+   "paymentId": "PAY-2026-24918150",
+   "attempt": 2,
+   "kind": "BOOKING",
+   "amountMinor": 95000,
+   "jobKey": 2251799813686417,
+   "at": 1796689727532
+  },
+  {
+   "claim": "CLM-2026-10506810",
+   "paymentId": "PAY-2026-10506810",
+   "attempt": 2,
+   "kind": "BOOKING",
+   "amountMinor": 95000,
+   "jobKey": 2251799813686473,
+   "at": 1796689727657
+  },
+  {
+   "claim": "CLM-2026-71357928",
+   "paymentId": "PAY-2026-71357928",
+   "attempt": 1,
+   "kind": "BOOKING",
+   "amountMinor": 90000,
+   "jobKey": 2251799813686597,
+   "at": 1796689728435
+  }
+ ],
+ "migrationMapping": [
+  {
+   "c7_id": "2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "c8_key": "2251799813686259",
+   "type": "RUNTIME_PROCESS_INSTANCE",
+   "create_time": "2026-12-08T00:27:39.505+00:00",
+   "skip_reason": null,
+   "partition_id": null
+  },
+  {
+   "c7_id": "2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "c8_key": "2251799813686274",
+   "type": "RUNTIME_PROCESS_INSTANCE",
+   "create_time": "2026-12-08T00:27:40.911+00:00",
+   "skip_reason": null,
+   "partition_id": null
+  },
+  {
+   "c7_id": "2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "c8_key": "2251799813686287",
+   "type": "RUNTIME_PROCESS_INSTANCE",
+   "create_time": "2026-12-08T00:27:42.446+00:00",
+   "skip_reason": null,
+   "partition_id": null
+  },
+  {
+   "c7_id": "2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "c8_key": "2251799813686300",
+   "type": "RUNTIME_PROCESS_INSTANCE",
+   "create_time": "2026-12-08T00:27:43.982+00:00",
+   "skip_reason": null,
+   "partition_id": null
+  },
+  {
+   "c7_id": "319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "c8_key": "2251799813686313",
+   "type": "RUNTIME_PROCESS_INSTANCE",
+   "create_time": "2026-12-08T00:27:47.594+00:00",
+   "skip_reason": null,
+   "partition_id": null
+  },
+  {
+   "c7_id": "349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "c8_key": "2251799813686326",
+   "type": "RUNTIME_PROCESS_INSTANCE",
+   "create_time": "2026-12-08T00:27:52.653+00:00",
+   "skip_reason": null,
+   "partition_id": null
+  }
+ ],
+ "models": {
+  "c7Payment": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\"\n                  xmlns:camunda=\"http://camunda.org/schema/1.0/bpmn\"\n                  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                  id=\"payment-definitions\" targetNamespace=\"http://rolaconsulting.it/claims/payment\"\n                  exporter=\"hand-written\" exporterVersion=\"1\">\n\n  <bpmn:error id=\"error-transfer-rejected\" name=\"Transfer rejected\" errorCode=\"TRANSFER_REJECTED\" />\n\n  <bpmn:process id=\"payment\" name=\"Claim payout\" isExecutable=\"true\" camunda:historyTimeToLive=\"P180D\">\n    <bpmn:documentation>Pays out a settled claim (Camunda 7). Started by ClaimSettled from the Camunda 8 claims system; ends with PaymentCompleted or PaymentCancelled on payments.events.</bpmn:documentation>\n\n    <bpmn:startEvent id=\"payout-requested\" name=\"Claim settled\">\n      <bpmn:extensionElements>\n        <camunda:executionListener event=\"end\"\n            expression=\"${execution.setVariable('paymentId', paymentIds.forClaim(execution.processBusinessKey))}\" />\n      </bpmn:extensionElements>\n      <bpmn:outgoing>flow-start</bpmn:outgoing>\n    </bpmn:startEvent>\n\n    <bpmn:serviceTask id=\"validate-account\" name=\"Validate bank account\" camunda:delegateExpression=\"${validateBankAccount}\">\n      <bpmn:incoming>flow-start</bpmn:incoming>\n      <bpmn:incoming>flow-corrected</bpmn:incoming>\n      <bpmn:outgoing>flow-validated</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:exclusiveGateway id=\"account-gateway\" name=\"Account valid?\" default=\"flow-account-invalid\">\n      <bpmn:incoming>flow-validated</bpmn:incoming>\n      <bpmn:outgoing>flow-account-valid</bpmn:outgoing>\n      <bpmn:outgoing>flow-account-invalid</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:userTask id=\"collect-bank-details\" name=\"Collect bank details\" camunda:candidateGroups=\"treasury\">\n      <bpmn:documentation>Ask the customer for a correct account number and enter it.</bpmn:documentation>\n      <bpmn:extensionElements>\n        <camunda:formData>\n          <camunda:formField id=\"bankAccount\" label=\"Bank account (IBAN)\" type=\"string\">\n            <camunda:validation>\n              <camunda:constraint name=\"required\" />\n            </camunda:validation>\n          </camunda:formField>\n        </camunda:formData>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-account-invalid</bpmn:incoming>\n      <bpmn:incoming>flow-compensated</bpmn:incoming>\n      <bpmn:outgoing>flow-corrected</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:exclusiveGateway id=\"approval-gateway\" name=\"Needs approval?\" default=\"flow-no-approval\">\n      <bpmn:incoming>flow-account-valid</bpmn:incoming>\n      <bpmn:outgoing>flow-needs-approval</bpmn:outgoing>\n      <bpmn:outgoing>flow-no-approval</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:userTask id=\"approve-payout\" name=\"Approve payout\" camunda:candidateGroups=\"treasury\">\n      <bpmn:extensionElements>\n        <camunda:formData>\n          <camunda:formField id=\"approved\" label=\"Approve the payout\" type=\"boolean\" />\n          <camunda:formField id=\"approvalComment\" label=\"Comment\" type=\"string\" />\n        </camunda:formData>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-needs-approval</bpmn:incoming>\n      <bpmn:outgoing>flow-to-approved-gateway</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:boundaryEvent id=\"approval-overdue\" name=\"48 h\" cancelActivity=\"false\" attachedToRef=\"approve-payout\">\n      <bpmn:outgoing>flow-overdue</bpmn:outgoing>\n      <bpmn:timerEventDefinition id=\"approval-overdue-timer\">\n        <bpmn:timeCycle xsi:type=\"bpmn:tFormalExpression\">R/PT48H</bpmn:timeCycle>\n      </bpmn:timerEventDefinition>\n    </bpmn:boundaryEvent>\n\n    <bpmn:serviceTask id=\"send-approval-reminder\" name=\"Remind treasury\" camunda:expression=\"${approvalReminder.send(execution)}\">\n      <bpmn:incoming>flow-overdue</bpmn:incoming>\n      <bpmn:outgoing>flow-reminded</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"reminder-sent\" name=\"Reminder sent\">\n      <bpmn:incoming>flow-reminded</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:exclusiveGateway id=\"approved-gateway\" name=\"Approved?\" default=\"flow-rejected\">\n      <bpmn:incoming>flow-to-approved-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-approved</bpmn:outgoing>\n      <bpmn:outgoing>flow-rejected</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:serviceTask id=\"publish-payment-cancelled\" name=\"Report payout cancelled\"\n                      camunda:expression=\"${paymentEvents.publish(execution, 'PaymentCancelled')}\">\n      <bpmn:incoming>flow-rejected</bpmn:incoming>\n      <bpmn:outgoing>flow-cancelled</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"payout-cancelled\" name=\"Payout cancelled\">\n      <bpmn:incoming>flow-cancelled</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:serviceTask id=\"book-payout\" name=\"Book payout\" camunda:delegateExpression=\"${bookPayout}\">\n      <bpmn:incoming>flow-no-approval</bpmn:incoming>\n      <bpmn:incoming>flow-approved</bpmn:incoming>\n      <bpmn:outgoing>flow-booked</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:boundaryEvent id=\"booking-compensation\" attachedToRef=\"book-payout\">\n      <bpmn:compensateEventDefinition id=\"booking-compensation-definition\" />\n    </bpmn:boundaryEvent>\n\n    <bpmn:serviceTask id=\"reverse-booking\" name=\"Reverse booking\" isForCompensation=\"true\"\n                      camunda:delegateExpression=\"${reverseBooking}\" />\n\n    <bpmn:serviceTask id=\"execute-transfer\" name=\"Execute transfer\" camunda:asyncBefore=\"true\"\n                      camunda:delegateExpression=\"${executeTransfer}\">\n      <bpmn:extensionElements>\n        <camunda:failedJobRetryTimeCycle>R3/PT10S</camunda:failedJobRetryTimeCycle>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-booked</bpmn:incoming>\n      <bpmn:outgoing>flow-transferred</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:boundaryEvent id=\"transfer-rejected\" name=\"Transfer rejected\" attachedToRef=\"execute-transfer\">\n      <bpmn:outgoing>flow-to-compensation</bpmn:outgoing>\n      <bpmn:errorEventDefinition id=\"transfer-rejected-definition\" errorRef=\"error-transfer-rejected\"\n                                 camunda:errorMessageVariable=\"transferRejection\" />\n    </bpmn:boundaryEvent>\n\n    <bpmn:intermediateThrowEvent id=\"compensate-booking\" name=\"Undo booking\">\n      <bpmn:incoming>flow-to-compensation</bpmn:incoming>\n      <bpmn:outgoing>flow-compensated</bpmn:outgoing>\n      <bpmn:compensateEventDefinition id=\"compensate-booking-definition\" activityRef=\"book-payout\" waitForCompletion=\"true\" />\n    </bpmn:intermediateThrowEvent>\n\n    <bpmn:serviceTask id=\"publish-payment-completed\" name=\"Report payout completed\"\n                      camunda:expression=\"${paymentEvents.publish(execution, 'PaymentCompleted')}\">\n      <bpmn:incoming>flow-transferred</bpmn:incoming>\n      <bpmn:outgoing>flow-published</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"payout-done\" name=\"Payout done\">\n      <bpmn:incoming>flow-published</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:sequenceFlow id=\"flow-start\" sourceRef=\"payout-requested\" targetRef=\"validate-account\" />\n    <bpmn:sequenceFlow id=\"flow-validated\" sourceRef=\"validate-account\" targetRef=\"account-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-account-valid\" name=\"yes\" sourceRef=\"account-gateway\" targetRef=\"approval-gateway\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${accountValid}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-account-invalid\" name=\"no\" sourceRef=\"account-gateway\" targetRef=\"collect-bank-details\" />\n    <bpmn:sequenceFlow id=\"flow-corrected\" sourceRef=\"collect-bank-details\" targetRef=\"validate-account\" />\n    <bpmn:sequenceFlow id=\"flow-needs-approval\" name=\"above threshold, not yet approved\" sourceRef=\"approval-gateway\" targetRef=\"approve-payout\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${paymentPolicy.needsApproval(amountMinor) and execution.getVariable('approved') == null}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-no-approval\" sourceRef=\"approval-gateway\" targetRef=\"book-payout\" />\n    <bpmn:sequenceFlow id=\"flow-overdue\" sourceRef=\"approval-overdue\" targetRef=\"send-approval-reminder\" />\n    <bpmn:sequenceFlow id=\"flow-reminded\" sourceRef=\"send-approval-reminder\" targetRef=\"reminder-sent\" />\n    <bpmn:sequenceFlow id=\"flow-to-approved-gateway\" sourceRef=\"approve-payout\" targetRef=\"approved-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-approved\" name=\"yes\" sourceRef=\"approved-gateway\" targetRef=\"book-payout\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">${approved}</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-rejected\" name=\"no\" sourceRef=\"approved-gateway\" targetRef=\"publish-payment-cancelled\" />\n    <bpmn:sequenceFlow id=\"flow-cancelled\" sourceRef=\"publish-payment-cancelled\" targetRef=\"payout-cancelled\" />\n    <bpmn:sequenceFlow id=\"flow-booked\" sourceRef=\"book-payout\" targetRef=\"execute-transfer\" />\n    <bpmn:sequenceFlow id=\"flow-transferred\" sourceRef=\"execute-transfer\" targetRef=\"publish-payment-completed\" />\n    <bpmn:sequenceFlow id=\"flow-published\" sourceRef=\"publish-payment-completed\" targetRef=\"payout-done\" />\n    <bpmn:sequenceFlow id=\"flow-to-compensation\" sourceRef=\"transfer-rejected\" targetRef=\"compensate-booking\" />\n    <bpmn:sequenceFlow id=\"flow-compensated\" sourceRef=\"compensate-booking\" targetRef=\"collect-bank-details\" />\n\n    <bpmn:association id=\"booking-compensation-association\" associationDirection=\"One\"\n                      sourceRef=\"booking-compensation\" targetRef=\"reverse-booking\" />\n  </bpmn:process>\n\n  <bpmndi:BPMNDiagram id=\"payment-diagram\">\n    <bpmndi:BPMNPlane id=\"payment-plane\" bpmnElement=\"payment\">\n      <bpmndi:BPMNShape id=\"payout-requested_di\" bpmnElement=\"payout-requested\">\n        <dc:Bounds x=\"152\" y=\"282\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"137\" y=\"325\" width=\"66\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"validate-account_di\" bpmnElement=\"validate-account\">\n        <dc:Bounds x=\"230\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"account-gateway_di\" bpmnElement=\"account-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"375\" y=\"275\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"364\" y=\"245\" width=\"72\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"collect-bank-details_di\" bpmnElement=\"collect-bank-details\">\n        <dc:Bounds x=\"350\" y=\"520\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approval-gateway_di\" bpmnElement=\"approval-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"465\" y=\"275\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"448\" y=\"332\" width=\"84\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approve-payout_di\" bpmnElement=\"approve-payout\">\n        <dc:Bounds x=\"560\" y=\"120\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approval-overdue_di\" bpmnElement=\"approval-overdue\">\n        <dc:Bounds x=\"592\" y=\"102\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"630\" y=\"82\" width=\"24\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"send-approval-reminder_di\" bpmnElement=\"send-approval-reminder\">\n        <dc:Bounds x=\"560\" y=\"-20\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"reminder-sent_di\" bpmnElement=\"reminder-sent\">\n        <dc:Bounds x=\"712\" y=\"2\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"694\" y=\"45\" width=\"72\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approved-gateway_di\" bpmnElement=\"approved-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"705\" y=\"135\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"702\" y=\"112\" width=\"56\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"publish-payment-cancelled_di\" bpmnElement=\"publish-payment-cancelled\">\n        <dc:Bounds x=\"810\" y=\"120\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"payout-cancelled_di\" bpmnElement=\"payout-cancelled\">\n        <dc:Bounds x=\"962\" y=\"142\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"937\" y=\"185\" width=\"86\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"book-payout_di\" bpmnElement=\"book-payout\">\n        <dc:Bounds x=\"810\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"booking-compensation_di\" bpmnElement=\"booking-compensation\">\n        <dc:Bounds x=\"842\" y=\"322\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"reverse-booking_di\" bpmnElement=\"reverse-booking\">\n        <dc:Bounds x=\"810\" y=\"400\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"execute-transfer_di\" bpmnElement=\"execute-transfer\">\n        <dc:Bounds x=\"960\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"transfer-rejected_di\" bpmnElement=\"transfer-rejected\">\n        <dc:Bounds x=\"992\" y=\"322\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1034\" y=\"360\" width=\"86\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"compensate-booking_di\" bpmnElement=\"compensate-booking\">\n        <dc:Bounds x=\"992\" y=\"542\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"977\" y=\"585\" width=\"66\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"publish-payment-completed_di\" bpmnElement=\"publish-payment-completed\">\n        <dc:Bounds x=\"1110\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"payout-done_di\" bpmnElement=\"payout-done\">\n        <dc:Bounds x=\"1262\" y=\"282\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1250\" y=\"325\" width=\"60\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNEdge id=\"flow-start_di\" bpmnElement=\"flow-start\">\n        <di:waypoint x=\"188\" y=\"300\" /><di:waypoint x=\"230\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-validated_di\" bpmnElement=\"flow-validated\">\n        <di:waypoint x=\"330\" y=\"300\" /><di:waypoint x=\"375\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-account-valid_di\" bpmnElement=\"flow-account-valid\">\n        <di:waypoint x=\"425\" y=\"300\" /><di:waypoint x=\"465\" y=\"300\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"436\" y=\"282\" width=\"18\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-account-invalid_di\" bpmnElement=\"flow-account-invalid\">\n        <di:waypoint x=\"400\" y=\"325\" /><di:waypoint x=\"400\" y=\"520\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"406\" y=\"380\" width=\"14\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-corrected_di\" bpmnElement=\"flow-corrected\">\n        <di:waypoint x=\"350\" y=\"560\" /><di:waypoint x=\"280\" y=\"560\" /><di:waypoint x=\"280\" y=\"340\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-needs-approval_di\" bpmnElement=\"flow-needs-approval\">\n        <di:waypoint x=\"490\" y=\"275\" /><di:waypoint x=\"490\" y=\"160\" /><di:waypoint x=\"560\" y=\"160\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"400\" y=\"200\" width=\"84\" height=\"40\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-no-approval_di\" bpmnElement=\"flow-no-approval\">\n        <di:waypoint x=\"515\" y=\"300\" /><di:waypoint x=\"810\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-overdue_di\" bpmnElement=\"flow-overdue\">\n        <di:waypoint x=\"610\" y=\"102\" /><di:waypoint x=\"610\" y=\"60\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-reminded_di\" bpmnElement=\"flow-reminded\">\n        <di:waypoint x=\"660\" y=\"20\" /><di:waypoint x=\"712\" y=\"20\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-approved-gateway_di\" bpmnElement=\"flow-to-approved-gateway\">\n        <di:waypoint x=\"660\" y=\"160\" /><di:waypoint x=\"705\" y=\"160\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-approved_di\" bpmnElement=\"flow-approved\">\n        <di:waypoint x=\"730\" y=\"185\" /><di:waypoint x=\"730\" y=\"280\" /><di:waypoint x=\"810\" y=\"280\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"736\" y=\"220\" width=\"18\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-rejected_di\" bpmnElement=\"flow-rejected\">\n        <di:waypoint x=\"755\" y=\"160\" /><di:waypoint x=\"810\" y=\"160\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"776\" y=\"142\" width=\"14\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-cancelled_di\" bpmnElement=\"flow-cancelled\">\n        <di:waypoint x=\"910\" y=\"160\" /><di:waypoint x=\"962\" y=\"160\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-booked_di\" bpmnElement=\"flow-booked\">\n        <di:waypoint x=\"910\" y=\"300\" /><di:waypoint x=\"960\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-transferred_di\" bpmnElement=\"flow-transferred\">\n        <di:waypoint x=\"1060\" y=\"300\" /><di:waypoint x=\"1110\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-published_di\" bpmnElement=\"flow-published\">\n        <di:waypoint x=\"1210\" y=\"300\" /><di:waypoint x=\"1262\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-compensation_di\" bpmnElement=\"flow-to-compensation\">\n        <di:waypoint x=\"1010\" y=\"358\" /><di:waypoint x=\"1010\" y=\"542\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-compensated_di\" bpmnElement=\"flow-compensated\">\n        <di:waypoint x=\"992\" y=\"560\" /><di:waypoint x=\"450\" y=\"560\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"booking-compensation-association_di\" bpmnElement=\"booking-compensation-association\">\n        <di:waypoint x=\"860\" y=\"358\" /><di:waypoint x=\"860\" y=\"400\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+  "c8Payment": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\"\n                  xmlns:zeebe=\"http://camunda.org/schema/zeebe/1.0\"\n                  xmlns:modeler=\"http://camunda.org/schema/modeler/1.0\"\n                  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                  id=\"payment-definitions\" targetNamespace=\"http://rolaconsulting.it/claims/payment\"\n                  exporter=\"hand-written\" exporterVersion=\"1\"\n                  modeler:executionPlatform=\"Camunda Cloud\" modeler:executionPlatformVersion=\"8.10.0\">\n\n  <!--\n    Stage 3 (M10): the payout migrated from Camunda 7.24 (payment-service/.../payment.bpmn) to Camunda 8.\n    Same process id, same element ids and layout: the Data Migrator moves running Camunda 7 instances to the\n    element with the same id here. What changed is in docs/migration/payment.md.\n  -->\n  <bpmn:error id=\"error-transfer-rejected\" name=\"Transfer rejected\" errorCode=\"TRANSFER_REJECTED\" />\n\n  <bpmn:process id=\"payment\" name=\"Claim payout\" isExecutable=\"true\">\n    <bpmn:documentation>Pays out a settled claim (Camunda 8). Started by ClaimSettled from the claims process; ends with PaymentCompleted or PaymentCancelled on payments.events.</bpmn:documentation>\n\n    <bpmn:startEvent id=\"payout-requested\" name=\"Claim settled\">\n      <bpmn:extensionElements>\n        <!-- Data Migrator: migrated instances (legacyId set) wait here for the migrator; new ones pass a no-op job -->\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"end\" type=\"=if legacyId != null then &quot;migrator&quot; else &quot;noop&quot;\" />\n        </zeebe:executionListeners>\n        <zeebe:ioMapping>\n          <zeebe:output source=\"=if paymentId != null then paymentId else &quot;PAY-&quot; + substring after(claimNumber, &quot;-&quot;)\" target=\"paymentId\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:outgoing>flow-start</bpmn:outgoing>\n    </bpmn:startEvent>\n\n    <bpmn:serviceTask id=\"validate-account\" name=\"Validate bank account\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"validate-bank-account\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-start</bpmn:incoming>\n      <bpmn:incoming>flow-corrected</bpmn:incoming>\n      <bpmn:outgoing>flow-validated</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:exclusiveGateway id=\"account-gateway\" name=\"Account valid?\" default=\"flow-account-invalid\">\n      <bpmn:incoming>flow-validated</bpmn:incoming>\n      <bpmn:outgoing>flow-account-valid</bpmn:outgoing>\n      <bpmn:outgoing>flow-account-invalid</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:userTask id=\"collect-bank-details\" name=\"Collect bank details\">\n      <bpmn:documentation>Ask the customer for a correct account number and enter it.</bpmn:documentation>\n      <bpmn:extensionElements>\n        <zeebe:userTask />\n        <zeebe:formDefinition formId=\"collect-bank-details-form\" />\n        <zeebe:assignmentDefinition candidateGroups=\"treasury\" />\n        <!-- new bank details = a new attempt to pay: a new transfer reference, its own booking and reversal -->\n        <zeebe:ioMapping>\n          <zeebe:output source=\"=bankAccount\" target=\"bankAccount\" />\n          <zeebe:output source=\"=(if paymentAttempt = null then 1 else paymentAttempt) + 1\" target=\"paymentAttempt\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-account-invalid</bpmn:incoming>\n      <bpmn:incoming>flow-compensated</bpmn:incoming>\n      <bpmn:outgoing>flow-corrected</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:exclusiveGateway id=\"approval-gateway\" name=\"Needs approval?\" default=\"flow-no-approval\">\n      <bpmn:incoming>flow-account-valid</bpmn:incoming>\n      <bpmn:outgoing>flow-needs-approval</bpmn:outgoing>\n      <bpmn:outgoing>flow-no-approval</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:userTask id=\"approve-payout\" name=\"Approve payout\">\n      <bpmn:extensionElements>\n        <zeebe:userTask />\n        <zeebe:formDefinition formId=\"approve-payout-form\" />\n        <zeebe:assignmentDefinition candidateGroups=\"treasury\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-needs-approval</bpmn:incoming>\n      <bpmn:outgoing>flow-to-approved-gateway</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:boundaryEvent id=\"approval-overdue\" name=\"48 h\" cancelActivity=\"false\" attachedToRef=\"approve-payout\">\n      <bpmn:outgoing>flow-overdue</bpmn:outgoing>\n      <bpmn:timerEventDefinition id=\"approval-overdue-timer\">\n        <bpmn:timeCycle xsi:type=\"bpmn:tFormalExpression\">R/PT48H</bpmn:timeCycle>\n      </bpmn:timerEventDefinition>\n    </bpmn:boundaryEvent>\n\n    <bpmn:serviceTask id=\"send-approval-reminder\" name=\"Remind treasury\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"remind-treasury\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-overdue</bpmn:incoming>\n      <bpmn:outgoing>flow-reminded</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"reminder-sent\" name=\"Reminder sent\">\n      <bpmn:incoming>flow-reminded</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:exclusiveGateway id=\"approved-gateway\" name=\"Approved?\" default=\"flow-rejected\">\n      <bpmn:incoming>flow-to-approved-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-approved</bpmn:outgoing>\n      <bpmn:outgoing>flow-rejected</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:serviceTask id=\"publish-payment-cancelled\" name=\"Report payout cancelled\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"publish-payment-event\" />\n        <zeebe:taskHeaders>\n          <zeebe:header key=\"eventType\" value=\"PaymentCancelled\" />\n        </zeebe:taskHeaders>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-rejected</bpmn:incoming>\n      <bpmn:outgoing>flow-cancelled</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"payout-cancelled\" name=\"Payout cancelled\">\n      <bpmn:incoming>flow-cancelled</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:serviceTask id=\"book-payout\" name=\"Book payout\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"book-payout\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-no-approval</bpmn:incoming>\n      <bpmn:incoming>flow-approved</bpmn:incoming>\n      <bpmn:outgoing>flow-booked</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:boundaryEvent id=\"booking-compensation\" attachedToRef=\"book-payout\">\n      <bpmn:compensateEventDefinition id=\"booking-compensation-definition\" />\n    </bpmn:boundaryEvent>\n\n    <bpmn:serviceTask id=\"reverse-booking\" name=\"Reverse booking\" isForCompensation=\"true\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"reverse-booking\" />\n      </bpmn:extensionElements>\n    </bpmn:serviceTask>\n\n    <bpmn:serviceTask id=\"execute-transfer\" name=\"Execute transfer\">\n      <bpmn:extensionElements>\n        <!-- retries replace failedJobRetryTimeCycle R3/PT10S; the 10 s backoff is set by the worker -->\n        <zeebe:taskDefinition type=\"execute-transfer\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-booked</bpmn:incoming>\n      <bpmn:outgoing>flow-transferred</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:boundaryEvent id=\"transfer-rejected\" name=\"Transfer rejected\" attachedToRef=\"execute-transfer\">\n      <bpmn:extensionElements>\n        <!-- was camunda:errorMessageVariable: the error's variables are local to the catch event until mapped -->\n        <zeebe:ioMapping>\n          <zeebe:output source=\"=transferRejection\" target=\"transferRejection\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:outgoing>flow-to-compensation</bpmn:outgoing>\n      <bpmn:errorEventDefinition id=\"transfer-rejected-definition\" errorRef=\"error-transfer-rejected\" />\n    </bpmn:boundaryEvent>\n\n    <bpmn:intermediateThrowEvent id=\"compensate-booking\" name=\"Undo booking\">\n      <bpmn:incoming>flow-to-compensation</bpmn:incoming>\n      <bpmn:outgoing>flow-compensated</bpmn:outgoing>\n      <bpmn:compensateEventDefinition id=\"compensate-booking-definition\" activityRef=\"book-payout\" waitForCompletion=\"true\" />\n    </bpmn:intermediateThrowEvent>\n\n    <bpmn:serviceTask id=\"publish-payment-completed\" name=\"Report payout completed\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"publish-payment-event\" />\n        <zeebe:taskHeaders>\n          <zeebe:header key=\"eventType\" value=\"PaymentCompleted\" />\n        </zeebe:taskHeaders>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-transferred</bpmn:incoming>\n      <bpmn:outgoing>flow-published</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"payout-done\" name=\"Payout done\">\n      <bpmn:incoming>flow-published</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:sequenceFlow id=\"flow-start\" sourceRef=\"payout-requested\" targetRef=\"validate-account\" />\n    <bpmn:sequenceFlow id=\"flow-validated\" sourceRef=\"validate-account\" targetRef=\"account-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-account-valid\" name=\"yes\" sourceRef=\"account-gateway\" targetRef=\"approval-gateway\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=accountValid</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-account-invalid\" name=\"no\" sourceRef=\"account-gateway\" targetRef=\"collect-bank-details\" />\n    <bpmn:sequenceFlow id=\"flow-corrected\" sourceRef=\"collect-bank-details\" targetRef=\"validate-account\" />\n    <bpmn:sequenceFlow id=\"flow-needs-approval\" name=\"above threshold, not yet approved\" sourceRef=\"approval-gateway\" targetRef=\"approve-payout\">\n      <!--\n        was ${paymentPolicy.needsApproval(amountMinor) and execution.getVariable('approved') == null}, the threshold\n        in Spring configuration. Now in the model: a variable set at start would be missing in migrated instances.\n      -->\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=amountMinor &gt; 2000000 and approved = null</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-no-approval\" sourceRef=\"approval-gateway\" targetRef=\"book-payout\" />\n    <bpmn:sequenceFlow id=\"flow-overdue\" sourceRef=\"approval-overdue\" targetRef=\"send-approval-reminder\" />\n    <bpmn:sequenceFlow id=\"flow-reminded\" sourceRef=\"send-approval-reminder\" targetRef=\"reminder-sent\" />\n    <bpmn:sequenceFlow id=\"flow-to-approved-gateway\" sourceRef=\"approve-payout\" targetRef=\"approved-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-approved\" name=\"yes\" sourceRef=\"approved-gateway\" targetRef=\"book-payout\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=approved</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-rejected\" name=\"no\" sourceRef=\"approved-gateway\" targetRef=\"publish-payment-cancelled\" />\n    <bpmn:sequenceFlow id=\"flow-cancelled\" sourceRef=\"publish-payment-cancelled\" targetRef=\"payout-cancelled\" />\n    <bpmn:sequenceFlow id=\"flow-booked\" sourceRef=\"book-payout\" targetRef=\"execute-transfer\" />\n    <bpmn:sequenceFlow id=\"flow-transferred\" sourceRef=\"execute-transfer\" targetRef=\"publish-payment-completed\" />\n    <bpmn:sequenceFlow id=\"flow-published\" sourceRef=\"publish-payment-completed\" targetRef=\"payout-done\" />\n    <bpmn:sequenceFlow id=\"flow-to-compensation\" sourceRef=\"transfer-rejected\" targetRef=\"compensate-booking\" />\n    <bpmn:sequenceFlow id=\"flow-compensated\" sourceRef=\"compensate-booking\" targetRef=\"collect-bank-details\" />\n\n    <bpmn:association id=\"booking-compensation-association\" associationDirection=\"One\"\n                      sourceRef=\"booking-compensation\" targetRef=\"reverse-booking\" />\n  </bpmn:process>\n\n  <bpmndi:BPMNDiagram id=\"payment-diagram\">\n    <bpmndi:BPMNPlane id=\"payment-plane\" bpmnElement=\"payment\">\n      <bpmndi:BPMNShape id=\"payout-requested_di\" bpmnElement=\"payout-requested\">\n        <dc:Bounds x=\"152\" y=\"282\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"137\" y=\"325\" width=\"66\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"validate-account_di\" bpmnElement=\"validate-account\">\n        <dc:Bounds x=\"230\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"account-gateway_di\" bpmnElement=\"account-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"375\" y=\"275\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"364\" y=\"245\" width=\"72\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"collect-bank-details_di\" bpmnElement=\"collect-bank-details\">\n        <dc:Bounds x=\"350\" y=\"520\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approval-gateway_di\" bpmnElement=\"approval-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"465\" y=\"275\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"448\" y=\"332\" width=\"84\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approve-payout_di\" bpmnElement=\"approve-payout\">\n        <dc:Bounds x=\"560\" y=\"120\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approval-overdue_di\" bpmnElement=\"approval-overdue\">\n        <dc:Bounds x=\"592\" y=\"102\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"630\" y=\"82\" width=\"24\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"send-approval-reminder_di\" bpmnElement=\"send-approval-reminder\">\n        <dc:Bounds x=\"560\" y=\"-20\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"reminder-sent_di\" bpmnElement=\"reminder-sent\">\n        <dc:Bounds x=\"712\" y=\"2\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"694\" y=\"45\" width=\"72\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"approved-gateway_di\" bpmnElement=\"approved-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"705\" y=\"135\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"702\" y=\"112\" width=\"56\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"publish-payment-cancelled_di\" bpmnElement=\"publish-payment-cancelled\">\n        <dc:Bounds x=\"810\" y=\"120\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"payout-cancelled_di\" bpmnElement=\"payout-cancelled\">\n        <dc:Bounds x=\"962\" y=\"142\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"937\" y=\"185\" width=\"86\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"book-payout_di\" bpmnElement=\"book-payout\">\n        <dc:Bounds x=\"810\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"booking-compensation_di\" bpmnElement=\"booking-compensation\">\n        <dc:Bounds x=\"842\" y=\"322\" width=\"36\" height=\"36\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"reverse-booking_di\" bpmnElement=\"reverse-booking\">\n        <dc:Bounds x=\"810\" y=\"400\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"execute-transfer_di\" bpmnElement=\"execute-transfer\">\n        <dc:Bounds x=\"960\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"transfer-rejected_di\" bpmnElement=\"transfer-rejected\">\n        <dc:Bounds x=\"992\" y=\"322\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1034\" y=\"360\" width=\"86\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"compensate-booking_di\" bpmnElement=\"compensate-booking\">\n        <dc:Bounds x=\"992\" y=\"542\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"977\" y=\"585\" width=\"66\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"publish-payment-completed_di\" bpmnElement=\"publish-payment-completed\">\n        <dc:Bounds x=\"1110\" y=\"260\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"payout-done_di\" bpmnElement=\"payout-done\">\n        <dc:Bounds x=\"1262\" y=\"282\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1250\" y=\"325\" width=\"60\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNEdge id=\"flow-start_di\" bpmnElement=\"flow-start\">\n        <di:waypoint x=\"188\" y=\"300\" /><di:waypoint x=\"230\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-validated_di\" bpmnElement=\"flow-validated\">\n        <di:waypoint x=\"330\" y=\"300\" /><di:waypoint x=\"375\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-account-valid_di\" bpmnElement=\"flow-account-valid\">\n        <di:waypoint x=\"425\" y=\"300\" /><di:waypoint x=\"465\" y=\"300\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"436\" y=\"282\" width=\"18\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-account-invalid_di\" bpmnElement=\"flow-account-invalid\">\n        <di:waypoint x=\"400\" y=\"325\" /><di:waypoint x=\"400\" y=\"520\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"406\" y=\"380\" width=\"14\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-corrected_di\" bpmnElement=\"flow-corrected\">\n        <di:waypoint x=\"350\" y=\"560\" /><di:waypoint x=\"280\" y=\"560\" /><di:waypoint x=\"280\" y=\"340\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-needs-approval_di\" bpmnElement=\"flow-needs-approval\">\n        <di:waypoint x=\"490\" y=\"275\" /><di:waypoint x=\"490\" y=\"160\" /><di:waypoint x=\"560\" y=\"160\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"400\" y=\"200\" width=\"84\" height=\"40\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-no-approval_di\" bpmnElement=\"flow-no-approval\">\n        <di:waypoint x=\"515\" y=\"300\" /><di:waypoint x=\"810\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-overdue_di\" bpmnElement=\"flow-overdue\">\n        <di:waypoint x=\"610\" y=\"102\" /><di:waypoint x=\"610\" y=\"60\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-reminded_di\" bpmnElement=\"flow-reminded\">\n        <di:waypoint x=\"660\" y=\"20\" /><di:waypoint x=\"712\" y=\"20\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-approved-gateway_di\" bpmnElement=\"flow-to-approved-gateway\">\n        <di:waypoint x=\"660\" y=\"160\" /><di:waypoint x=\"705\" y=\"160\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-approved_di\" bpmnElement=\"flow-approved\">\n        <di:waypoint x=\"730\" y=\"185\" /><di:waypoint x=\"730\" y=\"280\" /><di:waypoint x=\"810\" y=\"280\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"736\" y=\"220\" width=\"18\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-rejected_di\" bpmnElement=\"flow-rejected\">\n        <di:waypoint x=\"755\" y=\"160\" /><di:waypoint x=\"810\" y=\"160\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"776\" y=\"142\" width=\"14\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-cancelled_di\" bpmnElement=\"flow-cancelled\">\n        <di:waypoint x=\"910\" y=\"160\" /><di:waypoint x=\"962\" y=\"160\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-booked_di\" bpmnElement=\"flow-booked\">\n        <di:waypoint x=\"910\" y=\"300\" /><di:waypoint x=\"960\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-transferred_di\" bpmnElement=\"flow-transferred\">\n        <di:waypoint x=\"1060\" y=\"300\" /><di:waypoint x=\"1110\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-published_di\" bpmnElement=\"flow-published\">\n        <di:waypoint x=\"1210\" y=\"300\" /><di:waypoint x=\"1262\" y=\"300\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-compensation_di\" bpmnElement=\"flow-to-compensation\">\n        <di:waypoint x=\"1010\" y=\"358\" /><di:waypoint x=\"1010\" y=\"542\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-compensated_di\" bpmnElement=\"flow-compensated\">\n        <di:waypoint x=\"992\" y=\"560\" /><di:waypoint x=\"450\" y=\"560\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"booking-compensation-association_di\" bpmnElement=\"booking-compensation-association\">\n        <di:waypoint x=\"860\" y=\"358\" /><di:waypoint x=\"860\" y=\"400\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n",
+  "claim": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<bpmn:definitions xmlns:bpmn=\"http://www.omg.org/spec/BPMN/20100524/MODEL\"\n                  xmlns:bpmndi=\"http://www.omg.org/spec/BPMN/20100524/DI\"\n                  xmlns:dc=\"http://www.omg.org/spec/DD/20100524/DC\"\n                  xmlns:di=\"http://www.omg.org/spec/DD/20100524/DI\"\n                  xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n                  xmlns:zeebe=\"http://camunda.org/schema/zeebe/1.0\"\n                  xmlns:modeler=\"http://camunda.org/schema/modeler/1.0\"\n                  id=\"claim-handling-definitions\"\n                  targetNamespace=\"http://rolaconsulting.it/claims\"\n                  exporter=\"hand-written\"\n                  modeler:executionPlatform=\"Camunda Cloud\"\n                  modeler:executionPlatformVersion=\"8.10.0\">\n\n  <!--\n    Stage 1 (M1-M5), stage 2 (M6: expert appraisal as a call activity above 30,000 PLN; M7: fraud check by another\n    service, through Kafka and a message back):\n      claim reported -> statutory deadline -> policy -> coverage (DMN) -> AI estimate review -> routing (DMN)\n      -> fast-track settlement, or [expert appraisal | fraud check ->] adjuster (form): approve (four-eyes above 10,000 PLN) / decline / request documents.\n    Missing documents: wait for the message, reminder every 7 days, closed after 30 days.\n    Art. 817 KC: payment within 30 days of the notification. Day 21 escalates to a team lead, day 30 records the breach.\n    Outcome end events terminate the instance, so open escalations and reminders end with the claim.\n    Money in grosze (ADR 0001). Four-eyes by task listeners (ADR 0003).\n    Stage 3 (M9): the payout is done by the payment process on Camunda 7.24 (payment-service), through Kafka.\n    Domain events (M5, ADR 0005): execution listeners and the notification tasks run job type \"publish-event\",\n    which writes the step's event to the outbox; the relay publishes it to Kafka (claims.events).\n  -->\n  <bpmn:message id=\"message-documents-received\" name=\"documents-received\">\n    <bpmn:extensionElements>\n      <zeebe:subscription correlationKey=\"=claimNumber\" />\n    </bpmn:extensionElements>\n  </bpmn:message>\n\n  <bpmn:message id=\"message-fraud-check-completed\" name=\"fraud-check-completed\">\n    <bpmn:extensionElements>\n      <zeebe:subscription correlationKey=\"=claimNumber\" />\n    </bpmn:extensionElements>\n  </bpmn:message>\n\n  <bpmn:message id=\"message-payment-completed\" name=\"payment-completed\">\n    <bpmn:extensionElements>\n      <zeebe:subscription correlationKey=\"=claimNumber\" />\n    </bpmn:extensionElements>\n  </bpmn:message>\n\n  <bpmn:message id=\"message-payment-cancelled\" name=\"payment-cancelled\">\n    <bpmn:extensionElements>\n      <zeebe:subscription correlationKey=\"=claimNumber\" />\n    </bpmn:extensionElements>\n  </bpmn:message>\n\n  <bpmn:process id=\"claim-handling\" name=\"Claim handling\" isExecutable=\"true\">\n    <bpmn:startEvent id=\"claim-reported\" name=\"Claim reported\">\n      <bpmn:outgoing>flow-to-set-deadline</bpmn:outgoing>\n    </bpmn:startEvent>\n\n    <bpmn:scriptTask id=\"set-deadline\" name=\"Set statutory deadline\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"end\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n        <zeebe:script expression=\"=string(date(now() + duration(&#34;P30D&#34;)))\" resultVariable=\"statutoryDeadline\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-set-deadline</bpmn:incoming>\n      <bpmn:outgoing>flow-to-load-policy</bpmn:outgoing>\n    </bpmn:scriptTask>\n\n    <bpmn:serviceTask id=\"load-policy\" name=\"Load policy\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"load-policy\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-load-policy</bpmn:incoming>\n      <bpmn:outgoing>flow-to-check-coverage</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:businessRuleTask id=\"check-coverage\" name=\"Check coverage\">\n      <bpmn:extensionElements>\n        <zeebe:calledDecision decisionId=\"coverage-decision\" resultVariable=\"coverage\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-check-coverage</bpmn:incoming>\n      <bpmn:outgoing>flow-to-covered-gateway</bpmn:outgoing>\n    </bpmn:businessRuleTask>\n\n    <bpmn:exclusiveGateway id=\"covered-gateway\" name=\"Covered?\" default=\"flow-not-covered\">\n      <bpmn:incoming>flow-to-covered-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-covered</bpmn:outgoing>\n      <bpmn:outgoing>flow-not-covered</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:endEvent id=\"claim-declined\" name=\"Claim declined\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-not-covered</bpmn:incoming>\n      <bpmn:terminateEventDefinition id=\"claim-declined-terminate\" />\n    </bpmn:endEvent>\n\n    <bpmn:serviceTask id=\"review-estimate\" name=\"Review estimate (AI)\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"review-estimate\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-covered</bpmn:incoming>\n      <bpmn:outgoing>flow-to-determine-route</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:businessRuleTask id=\"determine-route\" name=\"Determine route\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"end\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n        <zeebe:calledDecision decisionId=\"routing-decision\" resultVariable=\"route\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-determine-route</bpmn:incoming>\n      <bpmn:outgoing>flow-to-route-gateway</bpmn:outgoing>\n    </bpmn:businessRuleTask>\n\n    <bpmn:exclusiveGateway id=\"route-gateway\" name=\"Route\" default=\"flow-adjuster\">\n      <bpmn:incoming>flow-to-route-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-fast-track</bpmn:outgoing>\n      <bpmn:outgoing>flow-adjuster</bpmn:outgoing>\n      <bpmn:outgoing>flow-expert-appraisal</bpmn:outgoing>\n      <bpmn:outgoing>flow-fraud-check</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <!-- Stage 2: the fraud check is another service. It hears FraudCheckRequested on Kafka and answers with a message. -->\n    <bpmn:serviceTask id=\"request-fraud-check\" name=\"Request fraud check\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"publish-event\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-fraud-check</bpmn:incoming>\n      <bpmn:outgoing>flow-to-wait-for-fraud-result</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:receiveTask id=\"wait-for-fraud-result\" name=\"Wait for fraud check\" messageRef=\"message-fraud-check-completed\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"end\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-wait-for-fraud-result</bpmn:incoming>\n      <bpmn:outgoing>flow-to-fraud-gateway</bpmn:outgoing>\n    </bpmn:receiveTask>\n\n    <bpmn:exclusiveGateway id=\"fraud-gateway\" name=\"Fraud confirmed?\" default=\"flow-fraud-cleared\">\n      <bpmn:incoming>flow-to-fraud-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-fraud-confirmed</bpmn:outgoing>\n      <bpmn:outgoing>flow-fraud-cleared</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:endEvent id=\"claim-refused-fraud\" name=\"Refused: fraud\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-fraud-confirmed</bpmn:incoming>\n      <bpmn:terminateEventDefinition id=\"claim-refused-fraud-terminate\" />\n    </bpmn:endEvent>\n\n    <!-- Stage 2: a separate process, only claim data goes in and only the appraisal comes back -->\n    <bpmn:callActivity id=\"expert-appraisal\" name=\"Expert appraisal\">\n      <bpmn:extensionElements>\n        <zeebe:calledElement processId=\"expert-appraisal\" propagateAllParentVariables=\"false\" propagateAllChildVariables=\"false\" />\n        <zeebe:ioMapping>\n          <zeebe:input source=\"=claimNumber\" target=\"claimNumber\" />\n          <zeebe:input source=\"=policyNumber\" target=\"policyNumber\" />\n          <zeebe:input source=\"=damageType\" target=\"damageType\" />\n          <zeebe:input source=\"=description\" target=\"description\" />\n          <zeebe:input source=\"=estimatedAmountMinor\" target=\"estimatedAmountMinor\" />\n          <zeebe:input source=\"=estimateDocument\" target=\"estimateDocument\" />\n          <zeebe:output source=\"=appraisal\" target=\"appraisal\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-expert-appraisal</bpmn:incoming>\n      <bpmn:outgoing>flow-appraisal-done</bpmn:outgoing>\n    </bpmn:callActivity>\n\n    <bpmn:userTask id=\"assess-claim\" name=\"Assess claim\">\n      <bpmn:extensionElements>\n        <zeebe:userTask />\n        <zeebe:formDefinition formId=\"assess-claim-form\" />\n        <zeebe:assignmentDefinition candidateGroups=\"adjusters\" />\n        <zeebe:taskSchedule dueDate=\"=date and time(date(statutoryDeadline), time(&#34;23:59:59@Europe/Warsaw&#34;))\" />\n        <zeebe:taskListeners>\n          <zeebe:taskListener eventType=\"completing\" type=\"record-assessor\" retries=\"3\" />\n        </zeebe:taskListeners>\n        <zeebe:ioMapping>\n          <zeebe:output source=\"={decision: decision, approvedCostMinor: if decision = &#34;APPROVE&#34; then round half up(approvedCostPln * 100, 0) else null, requestedDocuments: if decision = &#34;REQUEST_DOCUMENTS&#34; then requestedDocuments else null, comment: comment}\" target=\"assessment\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-adjuster</bpmn:incoming>\n      <bpmn:incoming>flow-returned</bpmn:incoming>\n      <bpmn:incoming>flow-documents-received</bpmn:incoming>\n      <bpmn:incoming>flow-appraisal-done</bpmn:incoming>\n      <bpmn:incoming>flow-fraud-cleared</bpmn:incoming>\n      <bpmn:outgoing>flow-to-decision-gateway</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:exclusiveGateway id=\"decision-gateway\" name=\"Decision\" default=\"flow-rejected\">\n      <bpmn:incoming>flow-to-decision-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-approved</bpmn:outgoing>\n      <bpmn:outgoing>flow-documents-needed</bpmn:outgoing>\n      <bpmn:outgoing>flow-rejected</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:endEvent id=\"claim-rejected\" name=\"Claim rejected by adjuster\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-rejected</bpmn:incoming>\n      <bpmn:terminateEventDefinition id=\"claim-rejected-terminate\" />\n    </bpmn:endEvent>\n\n    <bpmn:serviceTask id=\"request-documents\" name=\"Request documents\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"publish-event\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-documents-needed</bpmn:incoming>\n      <bpmn:outgoing>flow-to-wait-for-documents</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:receiveTask id=\"wait-for-documents\" name=\"Wait for documents\" messageRef=\"message-documents-received\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"end\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n        <zeebe:ioMapping>\n          <zeebe:output source=\"=append(if receivedDocuments = null then [] else receivedDocuments, document)\" target=\"receivedDocuments\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-wait-for-documents</bpmn:incoming>\n      <bpmn:outgoing>flow-documents-received</bpmn:outgoing>\n    </bpmn:receiveTask>\n\n    <bpmn:boundaryEvent id=\"documents-reminder\" name=\"Every 7 days\" cancelActivity=\"false\" attachedToRef=\"wait-for-documents\">\n      <bpmn:outgoing>flow-to-send-reminder</bpmn:outgoing>\n      <bpmn:timerEventDefinition id=\"documents-reminder-timer\">\n        <bpmn:timeCycle xsi:type=\"bpmn:tFormalExpression\">R3/P7D</bpmn:timeCycle>\n      </bpmn:timerEventDefinition>\n    </bpmn:boundaryEvent>\n\n    <bpmn:serviceTask id=\"send-reminder\" name=\"Send reminder\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"publish-event\" retries=\"3\" />\n        <zeebe:ioMapping>\n          <zeebe:output source=\"=if remindersSent = null then 1 else remindersSent + 1\" target=\"remindersSent\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-send-reminder</bpmn:incoming>\n      <bpmn:outgoing>flow-to-reminder-sent</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:endEvent id=\"reminder-sent\" name=\"Reminder sent\">\n      <bpmn:incoming>flow-to-reminder-sent</bpmn:incoming>\n    </bpmn:endEvent>\n\n    <bpmn:boundaryEvent id=\"documents-overdue\" name=\"30 days\" attachedToRef=\"wait-for-documents\">\n      <bpmn:outgoing>flow-to-abandoned</bpmn:outgoing>\n      <bpmn:timerEventDefinition id=\"documents-overdue-timer\">\n        <bpmn:timeDuration xsi:type=\"bpmn:tFormalExpression\">P30D</bpmn:timeDuration>\n      </bpmn:timerEventDefinition>\n    </bpmn:boundaryEvent>\n\n    <bpmn:endEvent id=\"claim-abandoned\" name=\"Closed: no documents\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-abandoned</bpmn:incoming>\n      <bpmn:terminateEventDefinition id=\"claim-abandoned-terminate\" />\n    </bpmn:endEvent>\n\n    <bpmn:exclusiveGateway id=\"four-eyes-gateway\" name=\"Above 10,000 PLN?\" default=\"flow-below-threshold\">\n      <bpmn:incoming>flow-approved</bpmn:incoming>\n      <bpmn:outgoing>flow-above-threshold</bpmn:outgoing>\n      <bpmn:outgoing>flow-below-threshold</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:userTask id=\"confirm-assessment\" name=\"Confirm assessment (four-eyes)\">\n      <bpmn:extensionElements>\n        <zeebe:userTask />\n        <zeebe:formDefinition formId=\"confirm-assessment-form\" />\n        <zeebe:assignmentDefinition candidateGroups=\"adjusters\" />\n        <zeebe:taskSchedule dueDate=\"=date and time(date(statutoryDeadline), time(&#34;23:59:59@Europe/Warsaw&#34;))\" />\n        <zeebe:taskListeners>\n          <zeebe:taskListener eventType=\"completing\" type=\"four-eyes-check\" retries=\"3\" />\n        </zeebe:taskListeners>\n        <zeebe:ioMapping>\n          <zeebe:output source=\"={result: confirmation, comment: confirmationComment}\" target=\"confirmation\" />\n        </zeebe:ioMapping>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-above-threshold</bpmn:incoming>\n      <bpmn:outgoing>flow-to-confirmed-gateway</bpmn:outgoing>\n    </bpmn:userTask>\n\n    <bpmn:exclusiveGateway id=\"confirmed-gateway\" name=\"Confirmed?\" default=\"flow-returned\">\n      <bpmn:incoming>flow-to-confirmed-gateway</bpmn:incoming>\n      <bpmn:outgoing>flow-confirmed</bpmn:outgoing>\n      <bpmn:outgoing>flow-returned</bpmn:outgoing>\n    </bpmn:exclusiveGateway>\n\n    <bpmn:serviceTask id=\"calculate-settlement\" name=\"Calculate settlement\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"calculate-settlement\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-fast-track</bpmn:incoming>\n      <bpmn:incoming>flow-below-threshold</bpmn:incoming>\n      <bpmn:incoming>flow-confirmed</bpmn:incoming>\n      <bpmn:outgoing>flow-to-request-payment</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <!-- Stage 3: the payout runs in the payment process (Camunda 7.24, payment-service). It hears ClaimSettled on\n         Kafka and answers through payments.events, which claims-service turns into these messages. -->\n    <bpmn:serviceTask id=\"request-payment\" name=\"Request payment\">\n      <bpmn:extensionElements>\n        <zeebe:taskDefinition type=\"publish-event\" retries=\"3\" />\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-request-payment</bpmn:incoming>\n      <bpmn:outgoing>flow-to-wait-for-payment</bpmn:outgoing>\n    </bpmn:serviceTask>\n\n    <bpmn:receiveTask id=\"wait-for-payment\" name=\"Wait for payment\" messageRef=\"message-payment-completed\">\n      <bpmn:incoming>flow-to-wait-for-payment</bpmn:incoming>\n      <bpmn:outgoing>flow-to-paid</bpmn:outgoing>\n    </bpmn:receiveTask>\n\n    <bpmn:boundaryEvent id=\"payment-cancelled\" name=\"Payment cancelled\" attachedToRef=\"wait-for-payment\">\n      <bpmn:outgoing>flow-to-payment-cancelled</bpmn:outgoing>\n      <bpmn:messageEventDefinition id=\"payment-cancelled-definition\" messageRef=\"message-payment-cancelled\" />\n    </bpmn:boundaryEvent>\n\n    <bpmn:endEvent id=\"claim-paid\" name=\"Claim paid\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-paid</bpmn:incoming>\n      <bpmn:terminateEventDefinition id=\"claim-paid-terminate\" />\n    </bpmn:endEvent>\n\n    <bpmn:endEvent id=\"claim-payment-cancelled\" name=\"Payout cancelled\">\n      <bpmn:extensionElements>\n        <zeebe:executionListeners>\n          <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n        </zeebe:executionListeners>\n      </bpmn:extensionElements>\n      <bpmn:incoming>flow-to-payment-cancelled</bpmn:incoming>\n      <bpmn:terminateEventDefinition id=\"claim-payment-cancelled-terminate\" />\n    </bpmn:endEvent>\n\n    <!-- Art. 817 KC: escalate on day 21, record the breach on day 30. Both run alongside the claim. -->\n    <bpmn:subProcess id=\"deadline-escalation\" name=\"Deadline escalation\" triggeredByEvent=\"true\">\n      <bpmn:startEvent id=\"day-21\" name=\"21 days after report\" isInterrupting=\"false\">\n        <bpmn:outgoing>flow-to-review-overdue</bpmn:outgoing>\n        <bpmn:timerEventDefinition id=\"day-21-timer\">\n          <bpmn:timeDuration xsi:type=\"bpmn:tFormalExpression\">P21D</bpmn:timeDuration>\n        </bpmn:timerEventDefinition>\n      </bpmn:startEvent>\n      <bpmn:userTask id=\"review-overdue-claim\" name=\"Review overdue claim\">\n        <bpmn:extensionElements>\n          <zeebe:executionListeners>\n            <zeebe:executionListener eventType=\"start\" type=\"publish-event\" retries=\"3\" />\n          </zeebe:executionListeners>\n          <zeebe:userTask />\n          <zeebe:formDefinition formId=\"review-overdue-claim-form\" />\n          <zeebe:assignmentDefinition candidateGroups=\"team-leads\" />\n          <zeebe:taskSchedule dueDate=\"=date and time(date(statutoryDeadline), time(&#34;23:59:59@Europe/Warsaw&#34;))\" />\n          <zeebe:priority priority=\"90\" />\n          <zeebe:ioMapping>\n            <zeebe:output source=\"=action\" target=\"escalationAction\" />\n          </zeebe:ioMapping>\n        </bpmn:extensionElements>\n        <bpmn:incoming>flow-to-review-overdue</bpmn:incoming>\n        <bpmn:outgoing>flow-to-escalation-handled</bpmn:outgoing>\n      </bpmn:userTask>\n      <bpmn:endEvent id=\"escalation-handled\" name=\"Escalation handled\">\n        <bpmn:incoming>flow-to-escalation-handled</bpmn:incoming>\n      </bpmn:endEvent>\n      <bpmn:sequenceFlow id=\"flow-to-review-overdue\" sourceRef=\"day-21\" targetRef=\"review-overdue-claim\" />\n      <bpmn:sequenceFlow id=\"flow-to-escalation-handled\" sourceRef=\"review-overdue-claim\" targetRef=\"escalation-handled\" />\n    </bpmn:subProcess>\n\n    <bpmn:subProcess id=\"deadline-breach\" name=\"Deadline missed\" triggeredByEvent=\"true\">\n      <bpmn:startEvent id=\"day-30\" name=\"30 days after report\" isInterrupting=\"false\">\n        <bpmn:outgoing>flow-to-record-breach</bpmn:outgoing>\n        <bpmn:timerEventDefinition id=\"day-30-timer\">\n          <bpmn:timeDuration xsi:type=\"bpmn:tFormalExpression\">P30D</bpmn:timeDuration>\n        </bpmn:timerEventDefinition>\n      </bpmn:startEvent>\n      <bpmn:serviceTask id=\"record-deadline-breach\" name=\"Record deadline breach\">\n        <bpmn:extensionElements>\n          <zeebe:taskDefinition type=\"publish-event\" retries=\"3\" />\n          <zeebe:ioMapping>\n            <zeebe:output source=\"=true\" target=\"statutoryDeadlineMissed\" />\n          </zeebe:ioMapping>\n        </bpmn:extensionElements>\n        <bpmn:incoming>flow-to-record-breach</bpmn:incoming>\n        <bpmn:outgoing>flow-to-breach-recorded</bpmn:outgoing>\n      </bpmn:serviceTask>\n      <bpmn:endEvent id=\"breach-recorded\" name=\"Breach recorded\">\n        <bpmn:incoming>flow-to-breach-recorded</bpmn:incoming>\n      </bpmn:endEvent>\n      <bpmn:sequenceFlow id=\"flow-to-record-breach\" sourceRef=\"day-30\" targetRef=\"record-deadline-breach\" />\n      <bpmn:sequenceFlow id=\"flow-to-breach-recorded\" sourceRef=\"record-deadline-breach\" targetRef=\"breach-recorded\" />\n    </bpmn:subProcess>\n\n    <bpmn:sequenceFlow id=\"flow-to-set-deadline\" sourceRef=\"claim-reported\" targetRef=\"set-deadline\" />\n    <bpmn:sequenceFlow id=\"flow-to-load-policy\" sourceRef=\"set-deadline\" targetRef=\"load-policy\" />\n    <bpmn:sequenceFlow id=\"flow-to-check-coverage\" sourceRef=\"load-policy\" targetRef=\"check-coverage\" />\n    <bpmn:sequenceFlow id=\"flow-to-covered-gateway\" sourceRef=\"check-coverage\" targetRef=\"covered-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-covered\" name=\"Yes\" sourceRef=\"covered-gateway\" targetRef=\"review-estimate\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=coverage.covered</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-not-covered\" name=\"No\" sourceRef=\"covered-gateway\" targetRef=\"claim-declined\" />\n    <bpmn:sequenceFlow id=\"flow-to-determine-route\" sourceRef=\"review-estimate\" targetRef=\"determine-route\" />\n    <bpmn:sequenceFlow id=\"flow-to-route-gateway\" sourceRef=\"determine-route\" targetRef=\"route-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-fast-track\" name=\"Fast track\" sourceRef=\"route-gateway\" targetRef=\"calculate-settlement\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=route = \"FAST_TRACK\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-adjuster\" name=\"Adjuster\" sourceRef=\"route-gateway\" targetRef=\"assess-claim\" />\n    <bpmn:sequenceFlow id=\"flow-expert-appraisal\" name=\"Expert appraisal\" sourceRef=\"route-gateway\" targetRef=\"expert-appraisal\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=route = \"EXPERT_APPRAISAL\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-appraisal-done\" sourceRef=\"expert-appraisal\" targetRef=\"assess-claim\" />\n    <bpmn:sequenceFlow id=\"flow-fraud-check\" name=\"Fraud check\" sourceRef=\"route-gateway\" targetRef=\"request-fraud-check\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=route = \"FRAUD_CHECK\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-to-wait-for-fraud-result\" sourceRef=\"request-fraud-check\" targetRef=\"wait-for-fraud-result\" />\n    <bpmn:sequenceFlow id=\"flow-to-fraud-gateway\" sourceRef=\"wait-for-fraud-result\" targetRef=\"fraud-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-fraud-confirmed\" name=\"Yes\" sourceRef=\"fraud-gateway\" targetRef=\"claim-refused-fraud\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=fraudCheck.result = \"CONFIRMED\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-fraud-cleared\" name=\"No\" sourceRef=\"fraud-gateway\" targetRef=\"assess-claim\" />\n    <bpmn:sequenceFlow id=\"flow-to-decision-gateway\" sourceRef=\"assess-claim\" targetRef=\"decision-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-approved\" name=\"Approve\" sourceRef=\"decision-gateway\" targetRef=\"four-eyes-gateway\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=assessment.decision = \"APPROVE\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-documents-needed\" name=\"Request documents\" sourceRef=\"decision-gateway\" targetRef=\"request-documents\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=assessment.decision = \"REQUEST_DOCUMENTS\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-rejected\" name=\"Decline\" sourceRef=\"decision-gateway\" targetRef=\"claim-rejected\" />\n    <bpmn:sequenceFlow id=\"flow-to-wait-for-documents\" sourceRef=\"request-documents\" targetRef=\"wait-for-documents\" />\n    <bpmn:sequenceFlow id=\"flow-documents-received\" name=\"Documents received\" sourceRef=\"wait-for-documents\" targetRef=\"assess-claim\" />\n    <bpmn:sequenceFlow id=\"flow-to-send-reminder\" sourceRef=\"documents-reminder\" targetRef=\"send-reminder\" />\n    <bpmn:sequenceFlow id=\"flow-to-reminder-sent\" sourceRef=\"send-reminder\" targetRef=\"reminder-sent\" />\n    <bpmn:sequenceFlow id=\"flow-to-abandoned\" sourceRef=\"documents-overdue\" targetRef=\"claim-abandoned\" />\n    <bpmn:sequenceFlow id=\"flow-above-threshold\" name=\"Yes\" sourceRef=\"four-eyes-gateway\" targetRef=\"confirm-assessment\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=assessment.approvedCostMinor &gt; 1000000</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-below-threshold\" name=\"No\" sourceRef=\"four-eyes-gateway\" targetRef=\"calculate-settlement\" />\n    <bpmn:sequenceFlow id=\"flow-to-confirmed-gateway\" sourceRef=\"confirm-assessment\" targetRef=\"confirmed-gateway\" />\n    <bpmn:sequenceFlow id=\"flow-confirmed\" name=\"Confirm\" sourceRef=\"confirmed-gateway\" targetRef=\"calculate-settlement\">\n      <bpmn:conditionExpression xsi:type=\"bpmn:tFormalExpression\">=confirmation.result = \"CONFIRM\"</bpmn:conditionExpression>\n    </bpmn:sequenceFlow>\n    <bpmn:sequenceFlow id=\"flow-returned\" name=\"Return\" sourceRef=\"confirmed-gateway\" targetRef=\"assess-claim\" />\n    <bpmn:sequenceFlow id=\"flow-to-request-payment\" sourceRef=\"calculate-settlement\" targetRef=\"request-payment\" />\n    <bpmn:sequenceFlow id=\"flow-to-wait-for-payment\" sourceRef=\"request-payment\" targetRef=\"wait-for-payment\" />\n    <bpmn:sequenceFlow id=\"flow-to-paid\" name=\"Paid\" sourceRef=\"wait-for-payment\" targetRef=\"claim-paid\" />\n    <bpmn:sequenceFlow id=\"flow-to-payment-cancelled\" sourceRef=\"payment-cancelled\" targetRef=\"claim-payment-cancelled\" />\n  </bpmn:process>\n\n  <bpmndi:BPMNDiagram id=\"claim-handling-diagram\">\n    <bpmndi:BPMNPlane id=\"claim-handling-plane\" bpmnElement=\"claim-handling\">\n      <!-- main line, y = 200 -->\n      <bpmndi:BPMNShape id=\"claim-reported-shape\" bpmnElement=\"claim-reported\">\n        <dc:Bounds x=\"152\" y=\"182\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"134\" y=\"225\" width=\"73\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"set-deadline-shape\" bpmnElement=\"set-deadline\">\n        <dc:Bounds x=\"240\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"load-policy-shape\" bpmnElement=\"load-policy\">\n        <dc:Bounds x=\"400\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"check-coverage-shape\" bpmnElement=\"check-coverage\">\n        <dc:Bounds x=\"560\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"covered-gateway-shape\" bpmnElement=\"covered-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"715\" y=\"175\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"715\" y=\"145\" width=\"50\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"claim-declined-shape\" bpmnElement=\"claim-declined\">\n        <dc:Bounds x=\"722\" y=\"312\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"703\" y=\"355\" width=\"74\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"review-estimate-shape\" bpmnElement=\"review-estimate\">\n        <dc:Bounds x=\"820\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"determine-route-shape\" bpmnElement=\"determine-route\">\n        <dc:Bounds x=\"980\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"route-gateway-shape\" bpmnElement=\"route-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1135\" y=\"175\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1145\" y=\"145\" width=\"30\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"calculate-settlement-shape\" bpmnElement=\"calculate-settlement\">\n        <dc:Bounds x=\"1820\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"request-payment-shape\" bpmnElement=\"request-payment\">\n        <dc:Bounds x=\"1980\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"wait-for-payment-shape\" bpmnElement=\"wait-for-payment\">\n        <dc:Bounds x=\"2140\" y=\"160\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"payment-cancelled-shape\" bpmnElement=\"payment-cancelled\">\n        <dc:Bounds x=\"2172\" y=\"222\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"2214\" y=\"252\" width=\"90\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"claim-paid-shape\" bpmnElement=\"claim-paid\">\n        <dc:Bounds x=\"2302\" y=\"182\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"2292\" y=\"225\" width=\"56\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"claim-payment-cancelled-shape\" bpmnElement=\"claim-payment-cancelled\">\n        <dc:Bounds x=\"2172\" y=\"322\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"2146\" y=\"365\" width=\"88\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <bpmndi:BPMNShape id=\"expert-appraisal-shape\" bpmnElement=\"expert-appraisal\">\n        <dc:Bounds x=\"1220\" y=\"20\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n\n      <!-- fraud check line, y = -80 -->\n      <bpmndi:BPMNShape id=\"request-fraud-check-shape\" bpmnElement=\"request-fraud-check\">\n        <dc:Bounds x=\"1220\" y=\"-120\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"wait-for-fraud-result-shape\" bpmnElement=\"wait-for-fraud-result\">\n        <dc:Bounds x=\"1380\" y=\"-120\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"fraud-gateway-shape\" bpmnElement=\"fraud-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1535\" y=\"-105\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1515\" y=\"-130\" width=\"90\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"claim-refused-fraud-shape\" bpmnElement=\"claim-refused-fraud\">\n        <dc:Bounds x=\"1642\" y=\"-98\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1624\" y=\"-55\" width=\"72\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <!-- adjuster line, y = 360 -->\n      <bpmndi:BPMNShape id=\"assess-claim-shape\" bpmnElement=\"assess-claim\">\n        <dc:Bounds x=\"1220\" y=\"320\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"decision-gateway-shape\" bpmnElement=\"decision-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1375\" y=\"335\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1432\" y=\"390\" width=\"44\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"claim-rejected-shape\" bpmnElement=\"claim-rejected\">\n        <dc:Bounds x=\"1382\" y=\"252\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1424\" y=\"256\" width=\"88\" height=\"27\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"four-eyes-gateway-shape\" bpmnElement=\"four-eyes-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1475\" y=\"335\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1456\" y=\"305\" width=\"88\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"confirm-assessment-shape\" bpmnElement=\"confirm-assessment\">\n        <dc:Bounds x=\"1550\" y=\"400\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"confirmed-gateway-shape\" bpmnElement=\"confirmed-gateway\" isMarkerVisible=\"true\">\n        <dc:Bounds x=\"1695\" y=\"415\" width=\"50\" height=\"50\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1686\" y=\"472\" width=\"70\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <!-- missing documents, y = 720 -->\n      <bpmndi:BPMNShape id=\"request-documents-shape\" bpmnElement=\"request-documents\">\n        <dc:Bounds x=\"1350\" y=\"680\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"wait-for-documents-shape\" bpmnElement=\"wait-for-documents\">\n        <dc:Bounds x=\"1180\" y=\"680\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"documents-reminder-shape\" bpmnElement=\"documents-reminder\">\n        <dc:Bounds x=\"1192\" y=\"742\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1140\" y=\"785\" width=\"62\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"send-reminder-shape\" bpmnElement=\"send-reminder\">\n        <dc:Bounds x=\"1060\" y=\"800\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"reminder-sent-shape\" bpmnElement=\"reminder-sent\">\n        <dc:Bounds x=\"982\" y=\"822\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"964\" y=\"865\" width=\"72\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"documents-overdue-shape\" bpmnElement=\"documents-overdue\">\n        <dc:Bounds x=\"1252\" y=\"742\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1294\" y=\"772\" width=\"40\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"claim-abandoned-shape\" bpmnElement=\"claim-abandoned\">\n        <dc:Bounds x=\"1252\" y=\"842\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1294\" y=\"853\" width=\"106\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <!-- event subprocesses -->\n      <bpmndi:BPMNShape id=\"deadline-escalation-shape\" bpmnElement=\"deadline-escalation\" isExpanded=\"true\">\n        <dc:Bounds x=\"152\" y=\"940\" width=\"440\" height=\"160\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"day-21-shape\" bpmnElement=\"day-21\">\n        <dc:Bounds x=\"192\" y=\"1002\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"168\" y=\"1045\" width=\"84\" height=\"27\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"review-overdue-claim-shape\" bpmnElement=\"review-overdue-claim\">\n        <dc:Bounds x=\"300\" y=\"980\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"escalation-handled-shape\" bpmnElement=\"escalation-handled\">\n        <dc:Bounds x=\"482\" y=\"1002\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"456\" y=\"1045\" width=\"88\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"deadline-breach-shape\" bpmnElement=\"deadline-breach\" isExpanded=\"true\">\n        <dc:Bounds x=\"640\" y=\"940\" width=\"440\" height=\"160\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"day-30-shape\" bpmnElement=\"day-30\">\n        <dc:Bounds x=\"680\" y=\"1002\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"656\" y=\"1045\" width=\"84\" height=\"27\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"record-deadline-breach-shape\" bpmnElement=\"record-deadline-breach\">\n        <dc:Bounds x=\"788\" y=\"980\" width=\"100\" height=\"80\" />\n      </bpmndi:BPMNShape>\n      <bpmndi:BPMNShape id=\"breach-recorded-shape\" bpmnElement=\"breach-recorded\">\n        <dc:Bounds x=\"970\" y=\"1002\" width=\"36\" height=\"36\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"948\" y=\"1045\" width=\"80\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNShape>\n\n      <!-- edges -->\n      <bpmndi:BPMNEdge id=\"flow-to-set-deadline-edge\" bpmnElement=\"flow-to-set-deadline\">\n        <di:waypoint x=\"188\" y=\"200\" /><di:waypoint x=\"240\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-load-policy-edge\" bpmnElement=\"flow-to-load-policy\">\n        <di:waypoint x=\"340\" y=\"200\" /><di:waypoint x=\"400\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-check-coverage-edge\" bpmnElement=\"flow-to-check-coverage\">\n        <di:waypoint x=\"500\" y=\"200\" /><di:waypoint x=\"560\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-covered-gateway-edge\" bpmnElement=\"flow-to-covered-gateway\">\n        <di:waypoint x=\"660\" y=\"200\" /><di:waypoint x=\"715\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-covered-edge\" bpmnElement=\"flow-covered\">\n        <di:waypoint x=\"765\" y=\"200\" /><di:waypoint x=\"820\" y=\"200\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"780\" y=\"182\" width=\"20\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-not-covered-edge\" bpmnElement=\"flow-not-covered\">\n        <di:waypoint x=\"740\" y=\"225\" /><di:waypoint x=\"740\" y=\"312\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"748\" y=\"260\" width=\"16\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-determine-route-edge\" bpmnElement=\"flow-to-determine-route\">\n        <di:waypoint x=\"920\" y=\"200\" /><di:waypoint x=\"980\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-route-gateway-edge\" bpmnElement=\"flow-to-route-gateway\">\n        <di:waypoint x=\"1080\" y=\"200\" /><di:waypoint x=\"1135\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-fast-track-edge\" bpmnElement=\"flow-fast-track\">\n        <di:waypoint x=\"1185\" y=\"200\" /><di:waypoint x=\"1820\" y=\"200\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1200\" y=\"182\" width=\"50\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-adjuster-edge\" bpmnElement=\"flow-adjuster\">\n        <di:waypoint x=\"1160\" y=\"225\" /><di:waypoint x=\"1160\" y=\"360\" /><di:waypoint x=\"1220\" y=\"360\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1168\" y=\"280\" width=\"44\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-expert-appraisal-edge\" bpmnElement=\"flow-expert-appraisal\">\n        <di:waypoint x=\"1160\" y=\"175\" /><di:waypoint x=\"1160\" y=\"60\" /><di:waypoint x=\"1220\" y=\"60\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1086\" y=\"100\" width=\"66\" height=\"27\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-appraisal-done-edge\" bpmnElement=\"flow-appraisal-done\">\n        <di:waypoint x=\"1300\" y=\"100\" /><di:waypoint x=\"1300\" y=\"320\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-fraud-check-edge\" bpmnElement=\"flow-fraud-check\">\n        <di:waypoint x=\"1160\" y=\"175\" /><di:waypoint x=\"1160\" y=\"-80\" /><di:waypoint x=\"1220\" y=\"-80\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1094\" y=\"-60\" width=\"60\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-wait-for-fraud-result-edge\" bpmnElement=\"flow-to-wait-for-fraud-result\">\n        <di:waypoint x=\"1320\" y=\"-80\" /><di:waypoint x=\"1380\" y=\"-80\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-fraud-gateway-edge\" bpmnElement=\"flow-to-fraud-gateway\">\n        <di:waypoint x=\"1480\" y=\"-80\" /><di:waypoint x=\"1535\" y=\"-80\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-fraud-confirmed-edge\" bpmnElement=\"flow-fraud-confirmed\">\n        <di:waypoint x=\"1585\" y=\"-80\" /><di:waypoint x=\"1642\" y=\"-80\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1598\" y=\"-98\" width=\"20\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-fraud-cleared-edge\" bpmnElement=\"flow-fraud-cleared\">\n        <di:waypoint x=\"1560\" y=\"-55\" /><di:waypoint x=\"1560\" y=\"140\" /><di:waypoint x=\"1310\" y=\"140\" /><di:waypoint x=\"1310\" y=\"320\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1566\" y=\"40\" width=\"16\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-decision-gateway-edge\" bpmnElement=\"flow-to-decision-gateway\">\n        <di:waypoint x=\"1320\" y=\"360\" /><di:waypoint x=\"1375\" y=\"360\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-approved-edge\" bpmnElement=\"flow-approved\">\n        <di:waypoint x=\"1425\" y=\"360\" /><di:waypoint x=\"1475\" y=\"360\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1424\" y=\"342\" width=\"50\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-rejected-edge\" bpmnElement=\"flow-rejected\">\n        <di:waypoint x=\"1400\" y=\"335\" /><di:waypoint x=\"1400\" y=\"288\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1350\" y=\"305\" width=\"38\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-documents-needed-edge\" bpmnElement=\"flow-documents-needed\">\n        <di:waypoint x=\"1400\" y=\"385\" /><di:waypoint x=\"1400\" y=\"680\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1408\" y=\"600\" width=\"60\" height=\"27\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-wait-for-documents-edge\" bpmnElement=\"flow-to-wait-for-documents\">\n        <di:waypoint x=\"1350\" y=\"720\" /><di:waypoint x=\"1280\" y=\"720\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-documents-received-edge\" bpmnElement=\"flow-documents-received\">\n        <di:waypoint x=\"1230\" y=\"680\" /><di:waypoint x=\"1230\" y=\"400\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1150\" y=\"600\" width=\"72\" height=\"27\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-send-reminder-edge\" bpmnElement=\"flow-to-send-reminder\">\n        <di:waypoint x=\"1210\" y=\"778\" /><di:waypoint x=\"1210\" y=\"840\" /><di:waypoint x=\"1160\" y=\"840\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-reminder-sent-edge\" bpmnElement=\"flow-to-reminder-sent\">\n        <di:waypoint x=\"1060\" y=\"840\" /><di:waypoint x=\"1018\" y=\"840\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-abandoned-edge\" bpmnElement=\"flow-to-abandoned\">\n        <di:waypoint x=\"1270\" y=\"778\" /><di:waypoint x=\"1270\" y=\"842\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-below-threshold-edge\" bpmnElement=\"flow-below-threshold\">\n        <di:waypoint x=\"1525\" y=\"360\" /><di:waypoint x=\"1850\" y=\"360\" /><di:waypoint x=\"1850\" y=\"240\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1600\" y=\"342\" width=\"16\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-above-threshold-edge\" bpmnElement=\"flow-above-threshold\">\n        <di:waypoint x=\"1500\" y=\"385\" /><di:waypoint x=\"1500\" y=\"440\" /><di:waypoint x=\"1550\" y=\"440\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1506\" y=\"420\" width=\"20\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-confirmed-gateway-edge\" bpmnElement=\"flow-to-confirmed-gateway\">\n        <di:waypoint x=\"1650\" y=\"440\" /><di:waypoint x=\"1695\" y=\"440\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-confirmed-edge\" bpmnElement=\"flow-confirmed\">\n        <di:waypoint x=\"1745\" y=\"440\" /><di:waypoint x=\"1880\" y=\"440\" /><di:waypoint x=\"1880\" y=\"240\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1760\" y=\"422\" width=\"40\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-returned-edge\" bpmnElement=\"flow-returned\">\n        <di:waypoint x=\"1720\" y=\"465\" /><di:waypoint x=\"1720\" y=\"560\" /><di:waypoint x=\"1270\" y=\"560\" /><di:waypoint x=\"1270\" y=\"400\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"1480\" y=\"542\" width=\"34\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-request-payment-edge\" bpmnElement=\"flow-to-request-payment\">\n        <di:waypoint x=\"1920\" y=\"200\" /><di:waypoint x=\"1980\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-wait-for-payment-edge\" bpmnElement=\"flow-to-wait-for-payment\">\n        <di:waypoint x=\"2080\" y=\"200\" /><di:waypoint x=\"2140\" y=\"200\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-paid-edge\" bpmnElement=\"flow-to-paid\">\n        <di:waypoint x=\"2240\" y=\"200\" /><di:waypoint x=\"2302\" y=\"200\" />\n        <bpmndi:BPMNLabel><dc:Bounds x=\"2257\" y=\"182\" width=\"28\" height=\"14\" /></bpmndi:BPMNLabel>\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-payment-cancelled-edge\" bpmnElement=\"flow-to-payment-cancelled\">\n        <di:waypoint x=\"2190\" y=\"258\" /><di:waypoint x=\"2190\" y=\"322\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-review-overdue-edge\" bpmnElement=\"flow-to-review-overdue\">\n        <di:waypoint x=\"228\" y=\"1020\" /><di:waypoint x=\"300\" y=\"1020\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-escalation-handled-edge\" bpmnElement=\"flow-to-escalation-handled\">\n        <di:waypoint x=\"400\" y=\"1020\" /><di:waypoint x=\"482\" y=\"1020\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-record-breach-edge\" bpmnElement=\"flow-to-record-breach\">\n        <di:waypoint x=\"716\" y=\"1020\" /><di:waypoint x=\"788\" y=\"1020\" />\n      </bpmndi:BPMNEdge>\n      <bpmndi:BPMNEdge id=\"flow-to-breach-recorded-edge\" bpmnElement=\"flow-to-breach-recorded\">\n        <di:waypoint x=\"888\" y=\"1020\" /><di:waypoint x=\"970\" y=\"1020\" />\n      </bpmndi:BPMNEdge>\n    </bpmndi:BPMNPlane>\n  </bpmndi:BPMNDiagram>\n</bpmn:definitions>\n"
+ }
+}
