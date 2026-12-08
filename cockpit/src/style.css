@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+/* IBM Plex is self-hosted (@fontsource, imported in main.ts): no request to a font CDN */
 
 :root {
   --accent: #b4471c;
@@ -52,7 +52,9 @@ button, select, input { font: inherit; color: inherit; }
   padding: 20px clamp(16px, 3vw, 32px) 12px; max-width: 1480px; margin: 0 auto; }
 .top h1 { font-size: 26px; letter-spacing: -0.01em; }
 .top p { margin: 4px 0 0; color: var(--muted); }
-.top__links { display: flex; gap: 16px; font-size: 14px; }
+.top__links { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+.top__home { color: var(--muted); text-decoration: none; }
+.top__home:hover { color: var(--accent); }
 
 /* ---- player ---------------------------------------------------------------------------------------------- */
 .player { max-width: 1480px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px) 96px; display: grid; gap: 14px; }

@@ -1,3 +1,9 @@
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import 'bpmn-js/dist/assets/diagram-js.css';
 import 'bpmn-js/dist/assets/bpmn-js.css';
 import './style.css';
@@ -56,7 +62,8 @@ class Player {
     });
     window.addEventListener('resize', () => { this.c7.fit(); this.c8.fit(); });
     this.seek(0, true);
-    if (!reducedMotion) this.toggle();
+    // on a phone the diagrams are below the fold: wait for the play button instead of running out of sight
+    if (!reducedMotion && !window.matchMedia('(max-width: 720px)').matches) this.toggle();
   }
 
   private toggle(): void {
