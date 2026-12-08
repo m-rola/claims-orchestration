@@ -3,7 +3,7 @@ import 'bpmn-js/dist/assets/bpmn-js.css';
 import './style.css';
 import { Diagram } from './diagram';
 import {
-  type Clock, type Recording, countersAt, formatPln, makeClock, migrations, moments, payoutHistory, phaseAt, tokensAt,
+  type Clock, type Recording, countersAt, faultsAt, formatPln, makeClock, migrations, moments, payoutHistory, phaseAt, tokensAt,
 } from './model';
 import { CAPTIONS, PHASE_TITLES } from './story';
 
@@ -112,6 +112,7 @@ class Player {
     $('double').textContent = String(c.doublePayouts);
     $('guard').classList.toggle('guard--bad', c.doublePayouts > 0);
     this.counters(c);
+    this.faults(t);
     this.feed(t);
     this.ledger(t);
     this.caption(t);
@@ -141,8 +142,17 @@ class Player {
       ['Moved by the migrator', c.migrated], ['Paid by Camunda 7', c.paidC7], ['Paid by Camunda 8', c.paidC8],
       ['Bookings · reversals', c.bookings, `${c.bookings} · ${c.reversals}`],
     ];
-    if (this.rec.bank?.length) rows.push(['Bank requests · transfers', c.bankRequests, `${c.bankRequests} · ${c.transfers}`]);
+    if (this.rec.bank?.length) rows.push(['Bank requests · transfers (C8)', c.bankRequests, `${c.bankRequests} · ${c.transfers}`]);
+    if (this.rec.faults?.length) rows.push(['Duplicate events ignored', c.duplicatesIgnored]);
     $('counters').innerHTML = rows.map(([k, v, text]) => `<div><dt>${k}</dt><dd>${text ?? v}</dd></div>`).join('');
+  }
+
+  private faults(t: number): void {
+    const list = faultsAt(this.rec, t);
+    const el = $('faults');
+    el.hidden = list.length === 0;
+    el.innerHTML = list.map((f) => `<li class="${f.ok ? 'is-ok' : 'is-bad'}"><span>${esc(f.label)}</span>`
+      + `<span class="feed__meta">${f.ok ? '✓' : '✗'} ${esc(f.evidence)}</span></li>`).join('');
   }
 
   private feed(t: number): void {

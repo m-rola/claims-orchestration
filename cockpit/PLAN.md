@@ -70,6 +70,6 @@ Push the branch, open the PR. Merging and hosting (e.g. `migration.michalrola.co
 
 - [x] M1 Recorder
 - [x] M2 Player
-- [ ] M3 Faults
-- [ ] M4 Finish
+- [x] M3 Faults
+- [x] M4 Finish (README EN+PL, cockpit/README.md; guided mode = autoplay with a pause per phase)
 - [ ] M5 Pull request

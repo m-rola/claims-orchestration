@@ -1,8 +1,8 @@
 {
  "meta": {
-  "recordedAt": "2026-12-08T00:28:53+00:00",
-  "start": 1796689657979,
-  "end": 1796689733762,
+  "recordedAt": "2026-12-08T00:37:43+00:00",
+  "start": 1796690156154,
+  "end": 1796690263911,
   "camunda7": "7.24",
   "camunda8": "8.10",
   "dataMigrator": "8.10.3"
@@ -10,103 +10,173 @@
  "phases": [
   {
    "id": "before",
-   "start": 1796689657979,
-   "end": 1796689676805
+   "start": 1796690156154,
+   "end": 1796690175206
   },
   {
    "id": "cutover",
-   "start": 1796689676805,
-   "end": 1796689727346
+   "start": 1796690175206,
+   "end": 1796690226697
   },
   {
    "id": "after",
-   "start": 1796689727346,
-   "end": 1796689733762
+   "start": 1796690226697,
+   "end": 1796690233258
+  },
+  {
+   "id": "faults",
+   "start": 1796690233258,
+   "end": 1796690263911
   }
  ],
  "claims": {
-  "fast": "CLM-2026-47096685",
-  "rjct": "CLM-2026-24918150",
-  "glass1": "CLM-2026-10075007",
-  "glass2": "CLM-2026-10506810",
-  "glass3": "CLM-2026-42259505",
-  "glass4": "CLM-2026-55981793",
-  "four": "CLM-2026-99304959",
-  "appr": "CLM-2026-34078157",
-  "theft": "CLM-2026-14397122",
-  "frau": "CLM-2026-04844946",
-  "post": "CLM-2026-71357928"
+  "fast": "CLM-2026-32530602",
+  "rjct": "CLM-2026-63202850",
+  "glass1": "CLM-2026-33532786",
+  "glass2": "CLM-2026-53553997",
+  "glass3": "CLM-2026-21018308",
+  "glass4": "CLM-2026-90213641",
+  "four": "CLM-2026-30719156",
+  "appr": "CLM-2026-24921199",
+  "theft": "CLM-2026-15041454",
+  "frau": "CLM-2026-04787366",
+  "post": "CLM-2026-00231663",
+  "crash": "CLM-2026-43370710"
  },
+ "faults": [
+  {
+   "id": "duplicate-event",
+   "at": 1796690241136,
+   "claim": "CLM-2026-00231663",
+   "label": "ClaimSettled of CLM-2026-00231663 delivered again, same event id"
+  },
+  {
+   "id": "worker-crash",
+   "at": 1796690249644,
+   "claim": "CLM-2026-43370710",
+   "label": "Transfer worker crashed after the bank accepted TRF-PAY-2026-43370710-1"
+  }
+ ],
+ "bank": [
+  {
+   "at": 1796690226867,
+   "reference": "PAY-2026-24921199-1",
+   "account": "PL** **** 5387",
+   "amountMinor": 3900000,
+   "outcome": "TRANSFERRED",
+   "transferId": "TRF-PAY-2026-24921199-1"
+  },
+  {
+   "at": 1796690226996,
+   "reference": "PAY-2026-63202850-2",
+   "account": "PL** **** 5432",
+   "amountMinor": 95000,
+   "outcome": "TRANSFERRED",
+   "transferId": "TRF-PAY-2026-63202850-2"
+  },
+  {
+   "at": 1796690227134,
+   "reference": "PAY-2026-53553997-2",
+   "account": "PL** **** 0000",
+   "amountMinor": 95000,
+   "outcome": "TRANSFERRED",
+   "transferId": "TRF-PAY-2026-53553997-2"
+  },
+  {
+   "at": 1796690227598,
+   "reference": "PAY-2026-00231663-1",
+   "account": "PL** **** 6789",
+   "amountMinor": 90000,
+   "outcome": "TRANSFERRED",
+   "transferId": "TRF-PAY-2026-00231663-1"
+  },
+  {
+   "at": 1796690249644,
+   "reference": "PAY-2026-43370710-1",
+   "account": "PL** **** 6789",
+   "amountMinor": 95000,
+   "outcome": "TRANSFERRED",
+   "transferId": "TRF-PAY-2026-43370710-1"
+  },
+  {
+   "at": 1796690260438,
+   "reference": "PAY-2026-43370710-1",
+   "account": "PL** **** 6789",
+   "amountMinor": 95000,
+   "outcome": "ALREADY_TRANSFERRED",
+   "transferId": "TRF-PAY-2026-43370710-1"
+  }
+ ],
  "instances": [
   {
-   "id": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-24918150",
-   "start": 1796689659505,
-   "end": null,
-   "state": "ACTIVE"
-  },
-  {
-   "id": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
-   "engine": "c7",
-   "process": "payment",
-   "claim": "CLM-2026-47096685",
-   "start": 1796689659349,
-   "end": 1796689659478,
+   "claim": "CLM-2026-32530602",
+   "start": 1796690157494,
+   "end": 1796690157677,
    "state": "COMPLETED"
   },
   {
-   "id": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-10506810",
-   "start": 1796689660911,
+   "claim": "CLM-2026-63202850",
+   "start": 1796690158012,
    "end": null,
    "state": "ACTIVE"
   },
   {
-   "id": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:5686e9e0-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-42259505",
-   "start": 1796689662446,
+   "claim": "CLM-2026-53553997",
+   "start": 1796690159060,
    "end": null,
    "state": "ACTIVE"
   },
   {
-   "id": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:57703889-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-55981793",
-   "start": 1796689663982,
+   "claim": "CLM-2026-21018308",
+   "start": 1796690160589,
    "end": null,
    "state": "ACTIVE"
   },
   {
-   "id": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:5859d552-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-99304959",
-   "start": 1796689667594,
+   "claim": "CLM-2026-90213641",
+   "start": 1796690162120,
    "end": null,
    "state": "ACTIVE"
   },
   {
-   "id": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:5acc0deb-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-10075007",
-   "start": 1796689659460,
-   "end": 1796689672609,
+   "claim": "CLM-2026-30719156",
+   "start": 1796690166224,
+   "end": null,
+   "state": "ACTIVE"
+  },
+  {
+   "id": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
+   "engine": "c7",
+   "process": "payment",
+   "claim": "CLM-2026-33532786",
+   "start": 1796690158044,
+   "end": 1796690171017,
    "state": "COMPLETED"
   },
   {
-   "id": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "id": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "engine": "c7",
    "process": "payment",
-   "claim": "CLM-2026-34078157",
-   "start": 1796689672653,
+   "claim": "CLM-2026-24921199",
+   "start": 1796690171277,
    "end": null,
    "state": "ACTIVE"
   },
@@ -114,9 +184,9 @@
    "id": "c8:2251799813685365",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-47096685",
-   "start": 1796689658188,
-   "end": 1796689660116,
+   "claim": "CLM-2026-32530602",
+   "start": 1796690156440,
+   "end": 1796690158235,
    "state": "COMPLETED",
    "legacyId": null
   },
@@ -124,1873 +194,2033 @@
    "id": "c8:2251799813685420",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-24918150",
-   "start": 1796689658610,
-   "end": 1796689727931,
+   "claim": "CLM-2026-63202850",
+   "start": 1796690157018,
+   "end": 1796690227707,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685439",
+   "id": "c8:2251799813685444",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-10075007",
-   "start": 1796689658658,
-   "end": 1796689673123,
+   "claim": "CLM-2026-33532786",
+   "start": 1796690157062,
+   "end": 1796690171233,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685573",
+   "id": "c8:2251799813685574",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-10506810",
-   "start": 1796689660205,
-   "end": 1796689728386,
+   "claim": "CLM-2026-53553997",
+   "start": 1796690158599,
+   "end": 1796690227819,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685643",
+   "id": "c8:2251799813685646",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-42259505",
-   "start": 1796689661741,
+   "claim": "CLM-2026-21018308",
+   "start": 1796690160122,
    "end": null,
    "state": "ACTIVE",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685713",
+   "id": "c8:2251799813685719",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-55981793",
-   "start": 1796689663269,
+   "claim": "CLM-2026-90213641",
+   "start": 1796690161651,
    "end": null,
    "state": "ACTIVE",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685783",
+   "id": "c8:2251799813685789",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-99304959",
-   "start": 1796689664799,
+   "claim": "CLM-2026-30719156",
+   "start": 1796690163178,
    "end": null,
    "state": "ACTIVE",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685802",
+   "id": "c8:2251799813685808",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-34078157",
-   "start": 1796689664822,
-   "end": 1796689727931,
+   "claim": "CLM-2026-24921199",
+   "start": 1796690163206,
+   "end": 1796690227297,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685825",
+   "id": "c8:2251799813685831",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-14397122",
-   "start": 1796689664858,
-   "end": 1796689665098,
+   "claim": "CLM-2026-15041454",
+   "start": 1796690163240,
+   "end": 1796690163461,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685855",
+   "id": "c8:2251799813685861",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-04844946",
-   "start": 1796689664885,
-   "end": 1796689667707,
+   "claim": "CLM-2026-04787366",
+   "start": 1796690163271,
+   "end": 1796690166038,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813686432",
+   "id": "c8:2251799813686439",
    "engine": "c8",
    "process": "claim-handling",
-   "claim": "CLM-2026-71357928",
-   "start": 1796689727524,
-   "end": 1796689728877,
+   "claim": "CLM-2026-00231663",
+   "start": 1796690226914,
+   "end": 1796690227832,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813686259",
+   "id": "c8:2251799813686667",
+   "engine": "c8",
+   "process": "claim-handling",
+   "claim": "CLM-2026-43370710",
+   "start": 1796690248819,
+   "end": 1796690260774,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813686265",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-24918150",
-   "start": 1796689708258,
-   "end": 1796689727665,
+   "claim": "CLM-2026-63202850",
+   "start": 1796690207812,
+   "end": 1796690227071,
    "state": "COMPLETED",
-   "legacyId": "2cc4deed-f29e-11f1-bcfc-3ea84fc6e726"
+   "legacyId": "55e7001f-f29f-11f1-9319-761fa2c44eea"
   },
   {
-   "id": "c8:2251799813686274",
+   "id": "c8:2251799813686279",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-10506810",
-   "start": 1796689708362,
-   "end": 1796689727820,
+   "claim": "CLM-2026-53553997",
+   "start": 1796690207915,
+   "end": 1796690227222,
    "state": "COMPLETED",
-   "legacyId": "2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726"
+   "legacyId": "5686e9e0-f29f-11f1-9319-761fa2c44eea"
   },
   {
-   "id": "c8:2251799813686287",
+   "id": "c8:2251799813686292",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-42259505",
-   "start": 1796689708458,
+   "claim": "CLM-2026-21018308",
+   "start": 1796690208010,
    "end": null,
    "state": "ACTIVE",
-   "legacyId": "2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726"
+   "legacyId": "57703889-f29f-11f1-9319-761fa2c44eea"
   },
   {
-   "id": "c8:2251799813686300",
+   "id": "c8:2251799813686305",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-55981793",
-   "start": 1796689708559,
+   "claim": "CLM-2026-90213641",
+   "start": 1796690208111,
    "end": null,
    "state": "ACTIVE",
-   "legacyId": "2f700117-f29e-11f1-bcfc-3ea84fc6e726"
+   "legacyId": "5859d552-f29f-11f1-9319-761fa2c44eea"
   },
   {
-   "id": "c8:2251799813686313",
+   "id": "c8:2251799813686318",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-99304959",
-   "start": 1796689708636,
+   "claim": "CLM-2026-30719156",
+   "start": 1796690208190,
    "end": null,
    "state": "ACTIVE",
-   "legacyId": "319726f0-f29e-11f1-bcfc-3ea84fc6e726"
+   "legacyId": "5acc0deb-f29f-11f1-9319-761fa2c44eea"
   },
   {
-   "id": "c8:2251799813686326",
+   "id": "c8:2251799813686331",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-34078157",
-   "start": 1796689708739,
-   "end": 1796689727542,
+   "claim": "CLM-2026-24921199",
+   "start": 1796690208270,
+   "end": 1796690226955,
    "state": "COMPLETED",
-   "legacyId": "349b184c-f29e-11f1-bcfc-3ea84fc6e726"
+   "legacyId": "5dcf13e7-f29f-11f1-9319-761fa2c44eea"
   },
   {
    "id": "c8:2251799813686564",
    "engine": "c8",
    "process": "payment",
-   "claim": "CLM-2026-71357928",
-   "start": 1796689728327,
-   "end": 1796689728527,
+   "claim": "CLM-2026-00231663",
+   "start": 1796690227471,
+   "end": 1796690227648,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813685972",
+   "id": "c8:2251799813686737",
+   "engine": "c8",
+   "process": "payment",
+   "claim": "CLM-2026-43370710",
+   "start": 1796690249536,
+   "end": 1796690260467,
+   "state": "COMPLETED",
+   "legacyId": null
+  },
+  {
+   "id": "c8:2251799813685977",
    "engine": "c8",
    "process": "expert-appraisal",
-   "claim": "CLM-2026-34078157",
-   "start": 1796689665228,
-   "end": 1796689669608,
+   "claim": "CLM-2026-24921199",
+   "start": 1796690163587,
+   "end": 1796690167973,
    "state": "COMPLETED",
    "legacyId": null
   },
   {
-   "id": "c8:2251799813686011",
+   "id": "c8:2251799813686016",
    "engine": "c8",
    "process": "fraud-check",
-   "claim": "CLM-2026-04844946",
-   "start": 1796689665603,
-   "end": 1796689667577,
+   "claim": "CLM-2026-04787366",
+   "start": 1796690164262,
+   "end": 1796690165907,
    "state": "COMPLETED",
    "legacyId": null
   }
  ],
  "steps": [
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689659401,
-   "end": 1796689659402
+   "start": 1796690157577,
+   "end": 1796690157578
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "approval-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689659402,
-   "end": 1796689659402
+   "start": 1796690157578,
+   "end": 1796690157579
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "book-payout",
    "type": "serviceTask",
-   "start": 1796689659402,
-   "end": 1796689659407
+   "start": 1796690157579,
+   "end": 1796690157586
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689659373,
-   "end": 1796689659398
+   "start": 1796690157523,
+   "end": 1796690157573
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689659399,
-   "end": 1796689659401
+   "start": 1796690157574,
+   "end": 1796690157577
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "execute-transfer",
    "type": "serviceTask",
-   "start": 1796689659462,
-   "end": 1796689659468
+   "start": 1796690157660,
+   "end": 1796690157667
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-done",
    "type": "noneEndEvent",
-   "start": 1796689659478,
-   "end": 1796689659478
+   "start": 1796690157676,
+   "end": 1796690157677
   },
   {
-   "instance": "c7:2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5597a77e-f29f-11f1-9319-761fa2c44eea",
    "element": "publish-payment-completed",
    "type": "serviceTask",
-   "start": 1796689659469,
-   "end": 1796689659477
+   "start": 1796690157668,
+   "end": 1796690157676
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689659509,
-   "end": 1796689659509
+   "start": 1796690158015,
+   "end": 1796690158015
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
-   "element": "account-gateway",
-   "type": "exclusiveGateway",
-   "start": 1796689659462,
-   "end": 1796689659462
-  },
-  {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
-   "element": "payout-requested",
-   "type": "startEvent",
-   "start": 1796689659461,
-   "end": 1796689659461
-  },
-  {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
-   "element": "validate-account",
-   "type": "serviceTask",
-   "start": 1796689659461,
-   "end": 1796689659462
-  },
-  {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
-   "element": "collect-bank-details",
-   "type": "userTask",
-   "start": 1796689659463,
-   "end": 1796689672561
-  },
-  {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "approval-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689659510,
-   "end": 1796689659510
+   "start": 1796690158016,
+   "end": 1796690158016
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "book-payout",
    "type": "serviceTask",
-   "start": 1796689659510,
-   "end": 1796689659511
+   "start": 1796690158016,
+   "end": 1796690158018
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689659507,
-   "end": 1796689659508
+   "start": 1796690158014,
+   "end": 1796690158014
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689659508,
-   "end": 1796689659509
+   "start": 1796690158014,
+   "end": 1796690158015
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "collect-bank-details",
    "type": "userTask",
-   "start": 1796689659557,
+   "start": 1796690158056,
    "end": null
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "compensate-booking",
    "type": "intermediateCompensationThrowEvent",
-   "start": 1796689659551,
-   "end": 1796689659556
+   "start": 1796690158051,
+   "end": 1796690158056
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "execute-transfer",
    "type": "serviceTask",
-   "start": 1796689659543,
-   "end": 1796689659550
+   "start": 1796690158045,
+   "end": 1796690158050
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "reverse-booking",
    "type": "serviceTask",
-   "start": 1796689659555,
-   "end": 1796689659556
+   "start": 1796690158054,
+   "end": 1796690158055
   },
   {
-   "instance": "c7:2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55e7001f-f29f-11f1-9319-761fa2c44eea",
    "element": "transfer-rejected",
    "type": "boundaryError",
-   "start": 1796689659550,
-   "end": 1796689659551
+   "start": 1796690158050,
+   "end": 1796690158051
   },
   {
-   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5686e9e0-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689660913,
-   "end": 1796689660913
+   "start": 1796690159062,
+   "end": 1796690159062
   },
   {
-   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5686e9e0-f29f-11f1-9319-761fa2c44eea",
    "element": "collect-bank-details",
    "type": "userTask",
-   "start": 1796689660914,
+   "start": 1796690159063,
    "end": null
   },
   {
-   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5686e9e0-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689660912,
-   "end": 1796689660913
+   "start": 1796690159061,
+   "end": 1796690159061
   },
   {
-   "instance": "c7:2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5686e9e0-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689660913,
-   "end": 1796689660913
+   "start": 1796690159062,
+   "end": 1796690159062
   },
   {
-   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:57703889-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689662449,
-   "end": 1796689662450
+   "start": 1796690160591,
+   "end": 1796690160591
   },
   {
-   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:57703889-f29f-11f1-9319-761fa2c44eea",
    "element": "collect-bank-details",
    "type": "userTask",
-   "start": 1796689662450,
+   "start": 1796690160591,
    "end": null
   },
   {
-   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:57703889-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689662448,
-   "end": 1796689662448
+   "start": 1796690160590,
+   "end": 1796690160590
   },
   {
-   "instance": "c7:2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:57703889-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689662448,
-   "end": 1796689662449
+   "start": 1796690160591,
+   "end": 1796690160591
   },
   {
-   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5859d552-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689663985,
-   "end": 1796689663985
+   "start": 1796690162122,
+   "end": 1796690162122
   },
   {
-   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5859d552-f29f-11f1-9319-761fa2c44eea",
    "element": "collect-bank-details",
    "type": "userTask",
-   "start": 1796689663985,
+   "start": 1796690162123,
    "end": null
   },
   {
-   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5859d552-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689663983,
-   "end": 1796689663984
+   "start": 1796690162121,
+   "end": 1796690162121
   },
   {
-   "instance": "c7:2f700117-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5859d552-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689663984,
-   "end": 1796689663985
+   "start": 1796690162122,
+   "end": 1796690162122
   },
   {
-   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5acc0deb-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689667597,
-   "end": 1796689667598
+   "start": 1796690166226,
+   "end": 1796690166227
   },
   {
-   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5acc0deb-f29f-11f1-9319-761fa2c44eea",
    "element": "collect-bank-details",
    "type": "userTask",
-   "start": 1796689667598,
+   "start": 1796690166227,
    "end": null
   },
   {
-   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5acc0deb-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689667596,
-   "end": 1796689667596
+   "start": 1796690166225,
+   "end": 1796690166226
   },
   {
-   "instance": "c7:319726f0-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5acc0deb-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689667597,
-   "end": 1796689667597
+   "start": 1796690166226,
+   "end": 1796690166226
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689672564,
-   "end": 1796689672564
+   "start": 1796690158047,
+   "end": 1796690158047
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
+   "element": "payout-requested",
+   "type": "startEvent",
+   "start": 1796690158046,
+   "end": 1796690158046
+  },
+  {
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
+   "element": "validate-account",
+   "type": "serviceTask",
+   "start": 1796690158046,
+   "end": 1796690158047
+  },
+  {
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
+   "element": "account-gateway",
+   "type": "exclusiveGateway",
+   "start": 1796690170981,
+   "end": 1796690170981
+  },
+  {
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "approval-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689672564,
-   "end": 1796689672564
+   "start": 1796690170981,
+   "end": 1796690170981
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "book-payout",
    "type": "serviceTask",
-   "start": 1796689672564,
-   "end": 1796689672566
+   "start": 1796690170981,
+   "end": 1796690170982
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689672562,
-   "end": 1796689672564
+   "start": 1796690170979,
+   "end": 1796690170981
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796690158048,
+   "end": 1796690170979
+  },
+  {
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "execute-transfer",
    "type": "serviceTask",
-   "start": 1796689672601,
-   "end": 1796689672606
+   "start": 1796690171009,
+   "end": 1796690171014
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-done",
    "type": "noneEndEvent",
-   "start": 1796689672609,
-   "end": 1796689672609
+   "start": 1796690171016,
+   "end": 1796690171017
   },
   {
-   "instance": "c7:2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:55ebe23a-f29f-11f1-9319-761fa2c44eea",
    "element": "publish-payment-completed",
    "type": "serviceTask",
-   "start": 1796689672606,
-   "end": 1796689672608
+   "start": 1796690171014,
+   "end": 1796690171016
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689672655,
-   "end": 1796689672655
+   "start": 1796690171278,
+   "end": 1796690171279
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
+   "element": "collect-bank-details",
+   "type": "userTask",
+   "start": 1796690171279,
+   "end": 1796690172028
+  },
+  {
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "payout-requested",
    "type": "startEvent",
-   "start": 1796689672654,
-   "end": 1796689672654
+   "start": 1796690171277,
+   "end": 1796690171278
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
-   "element": "collect-bank-details",
-   "type": "userTask",
-   "start": 1796689672655,
-   "end": 1796689673762
-  },
-  {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689672654,
-   "end": 1796689672655
+   "start": 1796690171278,
+   "end": 1796690171278
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "account-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689673764,
-   "end": 1796689673764
+   "start": 1796690172030,
+   "end": 1796690172030
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "approval-gateway",
    "type": "exclusiveGateway",
-   "start": 1796689673765,
-   "end": 1796689673765
+   "start": 1796690172030,
+   "end": 1796690172164
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "approve-payout",
    "type": "userTask",
-   "start": 1796689673771,
+   "start": 1796690172170,
    "end": null
   },
   {
-   "instance": "c7:349b184c-f29e-11f1-bcfc-3ea84fc6e726",
+   "instance": "c7:5dcf13e7-f29f-11f1-9319-761fa2c44eea",
    "element": "validate-account",
    "type": "serviceTask",
-   "start": 1796689673763,
-   "end": 1796689673764
+   "start": 1796690172028,
+   "end": 1796690172030
   },
   {
    "instance": "c8:2251799813685365",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689658188,
-   "end": 1796689658188
+   "start": 1796690156440,
+   "end": 1796690156440
   },
   {
    "instance": "c8:2251799813685365",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689658188,
-   "end": 1796689658304
+   "start": 1796690156440,
+   "end": 1796690156609
   },
   {
    "instance": "c8:2251799813685365",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689658304,
-   "end": 1796689658343
+   "start": 1796690156609,
+   "end": 1796690156826
   },
   {
    "instance": "c8:2251799813685365",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689658343,
-   "end": 1796689658343
+   "start": 1796690156826,
+   "end": 1796690156826
   },
   {
    "instance": "c8:2251799813685365",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689658343,
-   "end": 1796689658343
+   "start": 1796690156826,
+   "end": 1796690156826
   },
   {
    "instance": "c8:2251799813685365",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689658343,
-   "end": 1796689658526
+   "start": 1796690156826,
+   "end": 1796690156943
   },
   {
    "instance": "c8:2251799813685365",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689658526,
-   "end": 1796689658597
+   "start": 1796690156943,
+   "end": 1796690157007
   },
   {
    "instance": "c8:2251799813685365",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689658597,
-   "end": 1796689658597
+   "start": 1796690157007,
+   "end": 1796690157007
   },
   {
    "instance": "c8:2251799813685365",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689658597,
-   "end": 1796689658667
+   "start": 1796690157007,
+   "end": 1796690157056
   },
   {
    "instance": "c8:2251799813685365",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689658667,
-   "end": 1796689658740
+   "start": 1796690157056,
+   "end": 1796690157133
   },
   {
    "instance": "c8:2251799813685365",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689658740,
-   "end": 1796689660082
+   "start": 1796690157133,
+   "end": 1796690158188
   },
   {
    "instance": "c8:2251799813685365",
    "element": "claim-paid",
    "type": "END_EVENT",
-   "start": 1796689660082,
-   "end": 1796689660116
+   "start": 1796690158188,
+   "end": 1796690158235
   },
   {
    "instance": "c8:2251799813685420",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689658610,
-   "end": 1796689658610
+   "start": 1796690157018,
+   "end": 1796690157018
   },
   {
    "instance": "c8:2251799813685420",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689658610,
-   "end": 1796689658710
+   "start": 1796690157018,
+   "end": 1796690157121
   },
   {
    "instance": "c8:2251799813685420",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689658710,
-   "end": 1796689658784
+   "start": 1796690157121,
+   "end": 1796690157410
   },
   {
    "instance": "c8:2251799813685420",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689658784,
-   "end": 1796689658784
+   "start": 1796690157410,
+   "end": 1796690157410
   },
   {
    "instance": "c8:2251799813685420",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689658784,
-   "end": 1796689658784
+   "start": 1796690157410,
+   "end": 1796690157410
   },
   {
    "instance": "c8:2251799813685420",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689658784,
-   "end": 1796689659058
+   "start": 1796690157410,
+   "end": 1796690157463
   },
   {
    "instance": "c8:2251799813685420",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689659058,
-   "end": 1796689659109
+   "start": 1796690157463,
+   "end": 1796690157521
   },
   {
    "instance": "c8:2251799813685420",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689659109,
-   "end": 1796689659109
+   "start": 1796690157521,
+   "end": 1796690157521
   },
   {
    "instance": "c8:2251799813685420",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689659109,
-   "end": 1796689659156
+   "start": 1796690157521,
+   "end": 1796690157564
   },
   {
    "instance": "c8:2251799813685420",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689659156,
-   "end": 1796689659228
+   "start": 1796690157564,
+   "end": 1796690157630
   },
   {
    "instance": "c8:2251799813685420",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689659228,
-   "end": 1796689727865
+   "start": 1796690157630,
+   "end": 1796690227657
   },
   {
    "instance": "c8:2251799813685420",
    "element": "claim-paid",
    "type": "END_EVENT",
-   "start": 1796689727865,
-   "end": 1796689727931
+   "start": 1796690227657,
+   "end": 1796690227707
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689658658,
-   "end": 1796689658658
+   "start": 1796690157062,
+   "end": 1796690157062
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689658658,
-   "end": 1796689658723
+   "start": 1796690157062,
+   "end": 1796690157147
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689658723,
-   "end": 1796689658797
+   "start": 1796690157147,
+   "end": 1796690157421
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689658797,
-   "end": 1796689658797
+   "start": 1796690157421,
+   "end": 1796690157421
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689658797,
-   "end": 1796689658797
+   "start": 1796690157421,
+   "end": 1796690157421
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689658797,
-   "end": 1796689659072
+   "start": 1796690157421,
+   "end": 1796690157474
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689659072,
-   "end": 1796689659125
+   "start": 1796690157474,
+   "end": 1796690157528
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689659125,
-   "end": 1796689659125
+   "start": 1796690157528,
+   "end": 1796690157528
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689659125,
-   "end": 1796689659160
+   "start": 1796690157528,
+   "end": 1796690157571
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689659160,
-   "end": 1796689659243
+   "start": 1796690157571,
+   "end": 1796690157645
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689659243,
-   "end": 1796689673091
+   "start": 1796690157645,
+   "end": 1796690171205
   },
   {
-   "instance": "c8:2251799813685439",
+   "instance": "c8:2251799813685444",
    "element": "claim-paid",
    "type": "END_EVENT",
-   "start": 1796689673091,
-   "end": 1796689673123
+   "start": 1796690171205,
+   "end": 1796690171233
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689660205,
-   "end": 1796689660205
+   "start": 1796690158599,
+   "end": 1796690158599
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689660205,
-   "end": 1796689660237
+   "start": 1796690158599,
+   "end": 1796690158629
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689660237,
-   "end": 1796689660275
+   "start": 1796690158629,
+   "end": 1796690158664
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689660275,
-   "end": 1796689660275
+   "start": 1796690158664,
+   "end": 1796690158664
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689660275,
-   "end": 1796689660275
+   "start": 1796690158664,
+   "end": 1796690158664
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689660275,
-   "end": 1796689660300
+   "start": 1796690158664,
+   "end": 1796690158690
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689660300,
-   "end": 1796689660355
+   "start": 1796690158690,
+   "end": 1796690158743
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689660355,
-   "end": 1796689660355
+   "start": 1796690158743,
+   "end": 1796690158743
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689660355,
-   "end": 1796689660396
+   "start": 1796690158743,
+   "end": 1796690158785
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689660396,
-   "end": 1796689660474
+   "start": 1796690158785,
+   "end": 1796690158864
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689660474,
-   "end": 1796689728339
+   "start": 1796690158864,
+   "end": 1796690227691
   },
   {
-   "instance": "c8:2251799813685573",
+   "instance": "c8:2251799813685574",
    "element": "claim-paid",
    "type": "END_EVENT",
-   "start": 1796689728339,
-   "end": 1796689728386
+   "start": 1796690227691,
+   "end": 1796690227819
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689661741,
-   "end": 1796689661741
+   "start": 1796690160122,
+   "end": 1796690160122
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689661741,
-   "end": 1796689661776
+   "start": 1796690160122,
+   "end": 1796690160154
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689661776,
-   "end": 1796689661811
+   "start": 1796690160154,
+   "end": 1796690160186
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689661811,
-   "end": 1796689661811
+   "start": 1796690160186,
+   "end": 1796690160186
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689661811,
-   "end": 1796689661811
+   "start": 1796690160186,
+   "end": 1796690160186
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689661811,
-   "end": 1796689661840
+   "start": 1796690160186,
+   "end": 1796690160220
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689661840,
-   "end": 1796689661896
+   "start": 1796690160220,
+   "end": 1796690160270
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689661896,
-   "end": 1796689661896
+   "start": 1796690160270,
+   "end": 1796690160270
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689661896,
-   "end": 1796689661935
+   "start": 1796690160270,
+   "end": 1796690160309
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689661935,
-   "end": 1796689662009
+   "start": 1796690160309,
+   "end": 1796690160391
   },
   {
-   "instance": "c8:2251799813685643",
+   "instance": "c8:2251799813685646",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689662009,
+   "start": 1796690160391,
    "end": null
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689663269,
-   "end": 1796689663269
+   "start": 1796690161651,
+   "end": 1796690161651
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689663269,
-   "end": 1796689663300
+   "start": 1796690161651,
+   "end": 1796690161688
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689663300,
-   "end": 1796689663329
+   "start": 1796690161688,
+   "end": 1796690161724
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689663329,
-   "end": 1796689663329
+   "start": 1796690161724,
+   "end": 1796690161724
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689663329,
-   "end": 1796689663329
+   "start": 1796690161724,
+   "end": 1796690161724
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689663329,
-   "end": 1796689663361
+   "start": 1796690161724,
+   "end": 1796690161748
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689663361,
-   "end": 1796689663417
+   "start": 1796690161748,
+   "end": 1796690161807
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689663417,
-   "end": 1796689663417
+   "start": 1796690161807,
+   "end": 1796690161807
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689663417,
-   "end": 1796689663449
+   "start": 1796690161807,
+   "end": 1796690161845
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689663449,
-   "end": 1796689663532
+   "start": 1796690161845,
+   "end": 1796690161920
   },
   {
-   "instance": "c8:2251799813685713",
+   "instance": "c8:2251799813685719",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689663532,
+   "start": 1796690161920,
    "end": null
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689664799,
-   "end": 1796689664799
+   "start": 1796690163178,
+   "end": 1796690163178
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689664799,
-   "end": 1796689664836
+   "start": 1796690163178,
+   "end": 1796690163218
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689664836,
-   "end": 1796689664878
+   "start": 1796690163218,
+   "end": 1796690163253
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689664878,
-   "end": 1796689664878
+   "start": 1796690163253,
+   "end": 1796690163253
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689664878,
-   "end": 1796689664878
+   "start": 1796690163253,
+   "end": 1796690163253
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689664878,
-   "end": 1796689664914
+   "start": 1796690163253,
+   "end": 1796690163302
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689664914,
-   "end": 1796689664978
+   "start": 1796690163302,
+   "end": 1796690163376
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689664978,
-   "end": 1796689664978
+   "start": 1796690163376,
+   "end": 1796690163376
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "assess-claim",
    "type": "USER_TASK",
-   "start": 1796689664978,
-   "end": 1796689666225
+   "start": 1796690163376,
+   "end": 1796690164583
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "decision-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689666225,
-   "end": 1796689666225
+   "start": 1796690164583,
+   "end": 1796690164583
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "four-eyes-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689666225,
-   "end": 1796689666225
+   "start": 1796690164583,
+   "end": 1796690164583
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "confirm-assessment",
    "type": "USER_TASK",
-   "start": 1796689666225,
-   "end": 1796689667355
+   "start": 1796690164583,
+   "end": 1796690165674
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "confirmed-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689667355,
-   "end": 1796689667355
+   "start": 1796690165674,
+   "end": 1796690165674
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689667355,
-   "end": 1796689667387
+   "start": 1796690165674,
+   "end": 1796690165710
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689667387,
-   "end": 1796689667433
+   "start": 1796690165710,
+   "end": 1796690165763
   },
   {
-   "instance": "c8:2251799813685783",
+   "instance": "c8:2251799813685789",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689667433,
+   "start": 1796690165763,
    "end": null
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689664822,
-   "end": 1796689664822
+   "start": 1796690163206,
+   "end": 1796690163206
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689664822,
-   "end": 1796689664953
+   "start": 1796690163206,
+   "end": 1796690163329
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689664953,
-   "end": 1796689665024
+   "start": 1796690163329,
+   "end": 1796690163405
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689665024,
-   "end": 1796689665024
+   "start": 1796690163405,
+   "end": 1796690163405
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689665024,
-   "end": 1796689665024
+   "start": 1796690163405,
+   "end": 1796690163405
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689665024,
-   "end": 1796689665086
+   "start": 1796690163405,
+   "end": 1796690163450
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689665086,
-   "end": 1796689665228
+   "start": 1796690163450,
+   "end": 1796690163587
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689665228,
-   "end": 1796689665228
+   "start": 1796690163587,
+   "end": 1796690163587
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "expert-appraisal",
    "type": "CALL_ACTIVITY",
-   "start": 1796689665228,
-   "end": 1796689669608
+   "start": 1796690163587,
+   "end": 1796690167973
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "assess-claim",
    "type": "USER_TASK",
-   "start": 1796689669608,
-   "end": 1796689670699
+   "start": 1796690167973,
+   "end": 1796690169064
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "decision-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689670699,
-   "end": 1796689670699
+   "start": 1796690169064,
+   "end": 1796690169064
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "four-eyes-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689670699,
-   "end": 1796689670699
+   "start": 1796690169064,
+   "end": 1796690169064
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "confirm-assessment",
    "type": "USER_TASK",
-   "start": 1796689670699,
-   "end": 1796689672433
+   "start": 1796690169064,
+   "end": 1796690170863
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "confirmed-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689672433,
-   "end": 1796689672433
+   "start": 1796690170863,
+   "end": 1796690170863
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689672433,
-   "end": 1796689672460
+   "start": 1796690170863,
+   "end": 1796690170888
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689672460,
-   "end": 1796689672497
+   "start": 1796690170888,
+   "end": 1796690170915
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689672497,
-   "end": 1796689727807
+   "start": 1796690170915,
+   "end": 1796690227148
   },
   {
-   "instance": "c8:2251799813685802",
+   "instance": "c8:2251799813685808",
    "element": "claim-paid",
    "type": "END_EVENT",
-   "start": 1796689727807,
-   "end": 1796689727931
+   "start": 1796690227148,
+   "end": 1796690227297
   },
   {
-   "instance": "c8:2251799813685825",
+   "instance": "c8:2251799813685831",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689664858,
-   "end": 1796689664858
+   "start": 1796690163240,
+   "end": 1796690163240
   },
   {
-   "instance": "c8:2251799813685825",
+   "instance": "c8:2251799813685831",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689664858,
-   "end": 1796689664971
+   "start": 1796690163240,
+   "end": 1796690163345
   },
   {
-   "instance": "c8:2251799813685825",
+   "instance": "c8:2251799813685831",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689664971,
-   "end": 1796689665036
+   "start": 1796690163345,
+   "end": 1796690163395
   },
   {
-   "instance": "c8:2251799813685825",
+   "instance": "c8:2251799813685831",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689665036,
-   "end": 1796689665036
+   "start": 1796690163395,
+   "end": 1796690163395
   },
   {
-   "instance": "c8:2251799813685825",
+   "instance": "c8:2251799813685831",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689665036,
-   "end": 1796689665036
+   "start": 1796690163395,
+   "end": 1796690163395
   },
   {
-   "instance": "c8:2251799813685825",
+   "instance": "c8:2251799813685831",
    "element": "claim-declined",
    "type": "END_EVENT",
-   "start": 1796689665036,
-   "end": 1796689665098
+   "start": 1796690163395,
+   "end": 1796690163461
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689664885,
-   "end": 1796689664885
+   "start": 1796690163271,
+   "end": 1796690163271
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689664885,
-   "end": 1796689664974
+   "start": 1796690163271,
+   "end": 1796690163348
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689664974,
-   "end": 1796689665054
+   "start": 1796690163348,
+   "end": 1796690163413
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689665054,
-   "end": 1796689665054
+   "start": 1796690163413,
+   "end": 1796690163413
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689665054,
-   "end": 1796689665054
+   "start": 1796690163413,
+   "end": 1796690163413
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689665054,
-   "end": 1796689665106
+   "start": 1796690163413,
+   "end": 1796690163571
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689665106,
-   "end": 1796689665229
+   "start": 1796690163571,
+   "end": 1796690163710
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689665229,
-   "end": 1796689665229
+   "start": 1796690163710,
+   "end": 1796690163710
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "request-fraud-check",
    "type": "SERVICE_TASK",
-   "start": 1796689665229,
-   "end": 1796689665330
+   "start": 1796690163710,
+   "end": 1796690163819
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "wait-for-fraud-result",
    "type": "RECEIVE_TASK",
-   "start": 1796689665330,
-   "end": 1796689667600
+   "start": 1796690163819,
+   "end": 1796690165925
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "fraud-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689667600,
-   "end": 1796689667600
+   "start": 1796690165925,
+   "end": 1796690165925
   },
   {
-   "instance": "c8:2251799813685855",
+   "instance": "c8:2251799813685861",
    "element": "claim-refused-fraud",
    "type": "END_EVENT",
-   "start": 1796689667600,
-   "end": 1796689667707
+   "start": 1796690165925,
+   "end": 1796690166038
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "claim-reported",
    "type": "START_EVENT",
-   "start": 1796689727524,
-   "end": 1796689727524
+   "start": 1796690226914,
+   "end": 1796690226914
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "set-deadline",
    "type": "SCRIPT_TASK",
-   "start": 1796689727524,
-   "end": 1796689727563
+   "start": 1796690226914,
+   "end": 1796690226989
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "load-policy",
    "type": "SERVICE_TASK",
-   "start": 1796689727563,
-   "end": 1796689727613
+   "start": 1796690226989,
+   "end": 1796690227038
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "check-coverage",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689727613,
-   "end": 1796689727613
+   "start": 1796690227038,
+   "end": 1796690227038
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "covered-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727613,
-   "end": 1796689727613
+   "start": 1796690227038,
+   "end": 1796690227038
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "review-estimate",
    "type": "SERVICE_TASK",
-   "start": 1796689727613,
-   "end": 1796689727650
+   "start": 1796690227038,
+   "end": 1796690227095
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "determine-route",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689727650,
-   "end": 1796689727700
+   "start": 1796690227095,
+   "end": 1796690227179
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "route-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727700,
-   "end": 1796689727700
+   "start": 1796690227179,
+   "end": 1796690227179
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "calculate-settlement",
    "type": "SERVICE_TASK",
-   "start": 1796689727700,
-   "end": 1796689727749
+   "start": 1796690227179,
+   "end": 1796690227230
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "request-payment",
    "type": "SERVICE_TASK",
-   "start": 1796689727749,
-   "end": 1796689727829
+   "start": 1796690227230,
+   "end": 1796690227304
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "wait-for-payment",
    "type": "RECEIVE_TASK",
-   "start": 1796689727829,
-   "end": 1796689728846
+   "start": 1796690227304,
+   "end": 1796690227725
   },
   {
-   "instance": "c8:2251799813686432",
+   "instance": "c8:2251799813686439",
    "element": "claim-paid",
    "type": "END_EVENT",
-   "start": 1796689728846,
-   "end": 1796689728877
+   "start": 1796690227725,
+   "end": 1796690227832
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686667",
+   "element": "claim-reported",
+   "type": "START_EVENT",
+   "start": 1796690248819,
+   "end": 1796690248819
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "set-deadline",
+   "type": "SCRIPT_TASK",
+   "start": 1796690248819,
+   "end": 1796690248852
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "load-policy",
+   "type": "SERVICE_TASK",
+   "start": 1796690248852,
+   "end": 1796690248896
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "check-coverage",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796690248896,
+   "end": 1796690248896
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "covered-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796690248896,
+   "end": 1796690248896
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "review-estimate",
+   "type": "SERVICE_TASK",
+   "start": 1796690248896,
+   "end": 1796690248919
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "determine-route",
+   "type": "BUSINESS_RULE_TASK",
+   "start": 1796690248919,
+   "end": 1796690248965
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "route-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796690248965,
+   "end": 1796690248965
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "calculate-settlement",
+   "type": "SERVICE_TASK",
+   "start": 1796690248965,
+   "end": 1796690248998
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "request-payment",
+   "type": "SERVICE_TASK",
+   "start": 1796690248998,
+   "end": 1796690249082
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "wait-for-payment",
+   "type": "RECEIVE_TASK",
+   "start": 1796690249082,
+   "end": 1796690260751
+  },
+  {
+   "instance": "c8:2251799813686667",
+   "element": "claim-paid",
+   "type": "END_EVENT",
+   "start": 1796690260751,
+   "end": 1796690260774
+  },
+  {
+   "instance": "c8:2251799813686265",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689708258,
-   "end": 1796689708903
+   "start": 1796690207812,
+   "end": 1796690208399
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "collect-bank-details",
    "type": "USER_TASK",
-   "start": 1796689708903,
-   "end": 1796689727435
+   "start": 1796690208399,
+   "end": 1796690226797
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "validate-account",
    "type": "SERVICE_TASK",
-   "start": 1796689727435,
-   "end": 1796689727477
+   "start": 1796690226797,
+   "end": 1796690226834
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "account-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727477,
-   "end": 1796689727477
+   "start": 1796690226834,
+   "end": 1796690226834
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "approval-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727477,
-   "end": 1796689727477
+   "start": 1796690226834,
+   "end": 1796690226834
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "book-payout",
    "type": "SERVICE_TASK",
-   "start": 1796689727477,
-   "end": 1796689727547
+   "start": 1796690226834,
+   "end": 1796690226919
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "execute-transfer",
    "type": "SERVICE_TASK",
-   "start": 1796689727547,
-   "end": 1796689727615
+   "start": 1796690226919,
+   "end": 1796690227007
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "publish-payment-completed",
    "type": "SERVICE_TASK",
-   "start": 1796689727615,
-   "end": 1796689727665
+   "start": 1796690227007,
+   "end": 1796690227071
   },
   {
-   "instance": "c8:2251799813686259",
+   "instance": "c8:2251799813686265",
    "element": "payout-done",
    "type": "END_EVENT",
-   "start": 1796689727665,
-   "end": 1796689727665
+   "start": 1796690227071,
+   "end": 1796690227071
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689708362,
-   "end": 1796689708927
+   "start": 1796690207915,
+   "end": 1796690208419
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "collect-bank-details",
    "type": "USER_TASK",
-   "start": 1796689708927,
-   "end": 1796689727490
+   "start": 1796690208419,
+   "end": 1796690226873
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "validate-account",
    "type": "SERVICE_TASK",
-   "start": 1796689727490,
-   "end": 1796689727598
+   "start": 1796690226873,
+   "end": 1796690226974
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "account-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727598,
-   "end": 1796689727598
+   "start": 1796690226974,
+   "end": 1796690226974
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "approval-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727598,
-   "end": 1796689727598
+   "start": 1796690226974,
+   "end": 1796690226974
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "book-payout",
    "type": "SERVICE_TASK",
-   "start": 1796689727598,
-   "end": 1796689727673
+   "start": 1796690226974,
+   "end": 1796690227061
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "execute-transfer",
    "type": "SERVICE_TASK",
-   "start": 1796689727673,
-   "end": 1796689727740
+   "start": 1796690227061,
+   "end": 1796690227148
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "publish-payment-completed",
    "type": "SERVICE_TASK",
-   "start": 1796689727740,
-   "end": 1796689727820
+   "start": 1796690227148,
+   "end": 1796690227222
   },
   {
-   "instance": "c8:2251799813686274",
+   "instance": "c8:2251799813686279",
    "element": "payout-done",
    "type": "END_EVENT",
-   "start": 1796689727820,
-   "end": 1796689727820
+   "start": 1796690227222,
+   "end": 1796690227222
   },
   {
-   "instance": "c8:2251799813686287",
+   "instance": "c8:2251799813686292",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689708458,
-   "end": 1796689708948
+   "start": 1796690208010,
+   "end": 1796690208443
   },
   {
-   "instance": "c8:2251799813686287",
+   "instance": "c8:2251799813686292",
    "element": "collect-bank-details",
    "type": "USER_TASK",
-   "start": 1796689708948,
+   "start": 1796690208443,
    "end": null
   },
   {
-   "instance": "c8:2251799813686300",
+   "instance": "c8:2251799813686305",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689708559,
-   "end": 1796689708971
+   "start": 1796690208111,
+   "end": 1796690208465
   },
   {
-   "instance": "c8:2251799813686300",
+   "instance": "c8:2251799813686305",
    "element": "collect-bank-details",
    "type": "USER_TASK",
-   "start": 1796689708971,
+   "start": 1796690208465,
    "end": null
   },
   {
-   "instance": "c8:2251799813686313",
+   "instance": "c8:2251799813686318",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689708636,
-   "end": 1796689708994
+   "start": 1796690208190,
+   "end": 1796690208487
   },
   {
-   "instance": "c8:2251799813686313",
+   "instance": "c8:2251799813686318",
    "element": "collect-bank-details",
    "type": "USER_TASK",
-   "start": 1796689708994,
+   "start": 1796690208487,
    "end": null
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689708739,
-   "end": 1796689709013
+   "start": 1796690208270,
+   "end": 1796690208505
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "approve-payout",
    "type": "USER_TASK",
-   "start": 1796689709013,
-   "end": 1796689727386
+   "start": 1796690208505,
+   "end": 1796690226740
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "approved-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689727386,
-   "end": 1796689727386
+   "start": 1796690226740,
+   "end": 1796690226740
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "book-payout",
    "type": "SERVICE_TASK",
-   "start": 1796689727386,
-   "end": 1796689727446
+   "start": 1796690226740,
+   "end": 1796690226822
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "execute-transfer",
    "type": "SERVICE_TASK",
-   "start": 1796689727446,
-   "end": 1796689727487
+   "start": 1796690226822,
+   "end": 1796690226876
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "publish-payment-completed",
    "type": "SERVICE_TASK",
-   "start": 1796689727487,
-   "end": 1796689727542
+   "start": 1796690226876,
+   "end": 1796690226955
   },
   {
-   "instance": "c8:2251799813686326",
+   "instance": "c8:2251799813686331",
    "element": "payout-done",
    "type": "END_EVENT",
-   "start": 1796689727542,
-   "end": 1796689727542
+   "start": 1796690226955,
+   "end": 1796690226955
   },
   {
    "instance": "c8:2251799813686564",
    "element": "payout-requested",
    "type": "START_EVENT",
-   "start": 1796689728327,
-   "end": 1796689728375
+   "start": 1796690227471,
+   "end": 1796690227508
   },
   {
    "instance": "c8:2251799813686564",
    "element": "validate-account",
    "type": "SERVICE_TASK",
-   "start": 1796689728375,
-   "end": 1796689728412
+   "start": 1796690227508,
+   "end": 1796690227543
   },
   {
    "instance": "c8:2251799813686564",
    "element": "account-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689728412,
-   "end": 1796689728412
+   "start": 1796690227543,
+   "end": 1796690227543
   },
   {
    "instance": "c8:2251799813686564",
    "element": "approval-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689728412,
-   "end": 1796689728412
+   "start": 1796690227543,
+   "end": 1796690227543
   },
   {
    "instance": "c8:2251799813686564",
    "element": "book-payout",
    "type": "SERVICE_TASK",
-   "start": 1796689728412,
-   "end": 1796689728442
+   "start": 1796690227543,
+   "end": 1796690227573
   },
   {
    "instance": "c8:2251799813686564",
    "element": "execute-transfer",
    "type": "SERVICE_TASK",
-   "start": 1796689728442,
-   "end": 1796689728468
+   "start": 1796690227573,
+   "end": 1796690227602
   },
   {
    "instance": "c8:2251799813686564",
    "element": "publish-payment-completed",
    "type": "SERVICE_TASK",
-   "start": 1796689728468,
-   "end": 1796689728527
+   "start": 1796690227602,
+   "end": 1796690227648
   },
   {
    "instance": "c8:2251799813686564",
    "element": "payout-done",
    "type": "END_EVENT",
-   "start": 1796689728527,
-   "end": 1796689728527
+   "start": 1796690227648,
+   "end": 1796690227648
   },
   {
-   "instance": "c8:2251799813685972",
+   "instance": "c8:2251799813686737",
+   "element": "payout-requested",
+   "type": "START_EVENT",
+   "start": 1796690249536,
+   "end": 1796690249563
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "validate-account",
+   "type": "SERVICE_TASK",
+   "start": 1796690249563,
+   "end": 1796690249590
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "account-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796690249590,
+   "end": 1796690249590
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "approval-gateway",
+   "type": "EXCLUSIVE_GATEWAY",
+   "start": 1796690249590,
+   "end": 1796690249590
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "book-payout",
+   "type": "SERVICE_TASK",
+   "start": 1796690249590,
+   "end": 1796690249621
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "execute-transfer",
+   "type": "SERVICE_TASK",
+   "start": 1796690249621,
+   "end": 1796690260440
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "publish-payment-completed",
+   "type": "SERVICE_TASK",
+   "start": 1796690260440,
+   "end": 1796690260467
+  },
+  {
+   "instance": "c8:2251799813686737",
+   "element": "payout-done",
+   "type": "END_EVENT",
+   "start": 1796690260467,
+   "end": 1796690260467
+  },
+  {
+   "instance": "c8:2251799813685977",
    "element": "appraisal-requested",
    "type": "START_EVENT",
-   "start": 1796689665228,
-   "end": 1796689665228
+   "start": 1796690163587,
+   "end": 1796690163587
   },
   {
-   "instance": "c8:2251799813685972",
+   "instance": "c8:2251799813685977",
    "element": "assign-appraiser",
    "type": "SERVICE_TASK",
-   "start": 1796689665228,
-   "end": 1796689665340
+   "start": 1796690163587,
+   "end": 1796690163713
   },
   {
-   "instance": "c8:2251799813685972",
+   "instance": "c8:2251799813685977",
    "element": "wait-for-report",
    "type": "RECEIVE_TASK",
-   "start": 1796689665340,
-   "end": 1796689669608
+   "start": 1796690163713,
+   "end": 1796690167973
   },
   {
-   "instance": "c8:2251799813685972",
+   "instance": "c8:2251799813685977",
    "element": "evaluate-appraisal",
    "type": "SCRIPT_TASK",
-   "start": 1796689669608,
-   "end": 1796689669608
+   "start": 1796690167973,
+   "end": 1796690167973
   },
   {
-   "instance": "c8:2251799813685972",
+   "instance": "c8:2251799813685977",
    "element": "appraisal-completed",
    "type": "END_EVENT",
-   "start": 1796689669608,
-   "end": 1796689669608
+   "start": 1796690167973,
+   "end": 1796690167973
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "fraud-check-requested",
    "type": "START_EVENT",
-   "start": 1796689665603,
-   "end": 1796689665603
+   "start": 1796690164262,
+   "end": 1796690164262
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "score-claim",
    "type": "BUSINESS_RULE_TASK",
-   "start": 1796689665603,
-   "end": 1796689665603
+   "start": 1796690164262,
+   "end": 1796690164262
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "sum-score",
    "type": "SCRIPT_TASK",
-   "start": 1796689665603,
-   "end": 1796689665603
+   "start": 1796690164262,
+   "end": 1796690164262
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "investigate-gateway",
    "type": "EXCLUSIVE_GATEWAY",
-   "start": 1796689665603,
-   "end": 1796689665603
+   "start": 1796690164262,
+   "end": 1796690164262
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "investigate-claim",
    "type": "USER_TASK",
-   "start": 1796689665603,
-   "end": 1796689667510
+   "start": 1796690164262,
+   "end": 1796690165847
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "report-result",
    "type": "SERVICE_TASK",
-   "start": 1796689667510,
-   "end": 1796689667577
+   "start": 1796690165847,
+   "end": 1796690165907
   },
   {
-   "instance": "c8:2251799813686011",
+   "instance": "c8:2251799813686016",
    "element": "result-reported",
    "type": "END_EVENT",
-   "start": 1796689667577,
-   "end": 1796689667577
+   "start": 1796690165907,
+   "end": 1796690165907
   }
  ],
  "kafka": [
   {
    "topic": "claims.events",
-   "at": 1796689658744,
-   "key": "CLM-2026-47096685",
+   "at": 1796690156883,
+   "key": "CLM-2026-32530602",
    "type": "ClaimReported",
    "eventId": "12b62ce2-ac35-3993-b178-94de610f7102",
    "payload": {
     "eventId": "12b62ce2-ac35-3993-b178-94de610f7102",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-47096685",
-    "occurredAt": "2026-12-08T00:27:38.252347860Z",
+    "claimNumber": "CLM-2026-32530602",
+    "occurredAt": "2026-12-08T00:35:56.542620114Z",
     "processInstanceKey": 2251799813685365,
     "data": {
      "policyNumber": "POL-100-200",
@@ -2004,15 +2234,15 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659294,
-   "key": "CLM-2026-47096685",
+   "at": 1796690157442,
+   "key": "CLM-2026-32530602",
    "type": "ClaimRouted",
    "eventId": "2b10c437-c580-3b1a-9285-15c0325386ba",
    "payload": {
     "eventId": "2b10c437-c580-3b1a-9285-15c0325386ba",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-47096685",
-    "occurredAt": "2026-12-08T00:27:38.579040706Z",
+    "claimNumber": "CLM-2026-32530602",
+    "occurredAt": "2026-12-08T00:35:56.989032497Z",
     "processInstanceKey": 2251799813685365,
     "data": {
      "route": "FAST_TRACK",
@@ -2022,15 +2252,15 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659305,
-   "key": "CLM-2026-24918150",
+   "at": 1796690157452,
+   "key": "CLM-2026-63202850",
    "type": "ClaimReported",
    "eventId": "9bbee2c8-2ed2-3dbb-99fa-fd0091dbf591",
    "payload": {
     "eventId": "9bbee2c8-2ed2-3dbb-99fa-fd0091dbf591",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-24918150",
-    "occurredAt": "2026-12-08T00:27:38.700039302Z",
+    "claimNumber": "CLM-2026-63202850",
+    "occurredAt": "2026-12-08T00:35:57.110548071Z",
     "processInstanceKey": 2251799813685420,
     "data": {
      "policyNumber": "POL-100-200",
@@ -2044,37 +2274,15 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659313,
-   "key": "CLM-2026-10075007",
-   "type": "ClaimReported",
-   "eventId": "d742f57f-0947-3909-9a9c-921168f2ab15",
-   "payload": {
-    "eventId": "d742f57f-0947-3909-9a9c-921168f2ab15",
-    "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-10075007",
-    "occurredAt": "2026-12-08T00:27:38.705584199Z",
-    "processInstanceKey": 2251799813685439,
-    "data": {
-     "policyNumber": "POL-100-200",
-     "incidentDate": "2026-11-20",
-     "damageType": "GLASS",
-     "estimatedAmountMinor": 145000,
-     "estimateAttached": true,
-     "statutoryDeadline": "2027-01-07"
-    }
-   }
-  },
-  {
-   "topic": "claims.events",
-   "at": 1796689659323,
-   "key": "CLM-2026-47096685",
+   "at": 1796690157460,
+   "key": "CLM-2026-32530602",
    "type": "ClaimSettled",
-   "eventId": "5c1e26fe-9eab-3e33-b8bc-32669ddda9bb",
+   "eventId": "14609608-04ab-3b9c-8e1a-3b174acf6e42",
    "payload": {
-    "eventId": "5c1e26fe-9eab-3e33-b8bc-32669ddda9bb",
+    "eventId": "14609608-04ab-3b9c-8e1a-3b174acf6e42",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-47096685",
-    "occurredAt": "2026-12-08T00:27:38.709785735Z",
+    "claimNumber": "CLM-2026-32530602",
+    "occurredAt": "2026-12-08T00:35:57.115928347Z",
     "processInstanceKey": 2251799813685365,
     "data": {
      "policyNumber": "POL-100-200",
@@ -2089,15 +2297,37 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659331,
-   "key": "CLM-2026-24918150",
-   "type": "ClaimRouted",
-   "eventId": "60bb9b44-0d16-3cc0-ab8b-37703e50c04d",
+   "at": 1796690157470,
+   "key": "CLM-2026-33532786",
+   "type": "ClaimReported",
+   "eventId": "5c1e26fe-9eab-3e33-b8bc-32669ddda9bb",
    "payload": {
-    "eventId": "60bb9b44-0d16-3cc0-ab8b-37703e50c04d",
+    "eventId": "5c1e26fe-9eab-3e33-b8bc-32669ddda9bb",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-33532786",
+    "occurredAt": "2026-12-08T00:35:57.119827596Z",
+    "processInstanceKey": 2251799813685444,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690157984,
+   "key": "CLM-2026-63202850",
+   "type": "ClaimRouted",
+   "eventId": "4b4df98c-cad5-3b95-90f7-8fea9441ff52",
+   "payload": {
+    "eventId": "4b4df98c-cad5-3b95-90f7-8fea9441ff52",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-24918150",
-    "occurredAt": "2026-12-08T00:27:39.100284719Z",
+    "claimNumber": "CLM-2026-63202850",
+    "occurredAt": "2026-12-08T00:35:57.500856632Z",
     "processInstanceKey": 2251799813685420,
     "data": {
      "route": "FAST_TRACK",
@@ -2107,16 +2337,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659339,
-   "key": "CLM-2026-10075007",
+   "at": 1796690157992,
+   "key": "CLM-2026-33532786",
    "type": "ClaimRouted",
-   "eventId": "3af0ff9e-b54b-3146-9d78-2a56a6266950",
+   "eventId": "65030322-a852-38d5-9343-37b7c4dc6081",
    "payload": {
-    "eventId": "3af0ff9e-b54b-3146-9d78-2a56a6266950",
+    "eventId": "65030322-a852-38d5-9343-37b7c4dc6081",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-10075007",
-    "occurredAt": "2026-12-08T00:27:39.105771595Z",
-    "processInstanceKey": 2251799813685439,
+    "claimNumber": "CLM-2026-33532786",
+    "occurredAt": "2026-12-08T00:35:57.505181140Z",
+    "processInstanceKey": 2251799813685444,
     "data": {
      "route": "FAST_TRACK",
      "signals": []
@@ -2125,15 +2355,15 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659347,
-   "key": "CLM-2026-24918150",
+   "at": 1796690158001,
+   "key": "CLM-2026-63202850",
    "type": "ClaimSettled",
-   "eventId": "cca3208a-0f5a-3b0c-9f65-0f8319b8703b",
+   "eventId": "35e19932-949b-3970-9da4-c223f524bc45",
    "payload": {
-    "eventId": "cca3208a-0f5a-3b0c-9f65-0f8319b8703b",
+    "eventId": "35e19932-949b-3970-9da4-c223f524bc45",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-24918150",
-    "occurredAt": "2026-12-08T00:27:39.219628921Z",
+    "claimNumber": "CLM-2026-63202850",
+    "occurredAt": "2026-12-08T00:35:57.622002932Z",
     "processInstanceKey": 2251799813685420,
     "data": {
      "policyNumber": "POL-100-200",
@@ -2148,16 +2378,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689659356,
-   "key": "CLM-2026-10075007",
+   "at": 1796690158009,
+   "key": "CLM-2026-33532786",
    "type": "ClaimSettled",
-   "eventId": "0dbcb254-b3a6-3364-94f1-6cc3c79d3599",
+   "eventId": "3806ffd3-747d-3d5b-8761-e202c198c5ef",
    "payload": {
-    "eventId": "0dbcb254-b3a6-3364-94f1-6cc3c79d3599",
+    "eventId": "3806ffd3-747d-3d5b-8761-e202c198c5ef",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-10075007",
-    "occurredAt": "2026-12-08T00:27:39.224241425Z",
-    "processInstanceKey": 2251799813685439,
+    "claimNumber": "CLM-2026-33532786",
+    "occurredAt": "2026-12-08T00:35:57.626254958Z",
+    "processInstanceKey": 2251799813685444,
     "data": {
      "policyNumber": "POL-100-200",
      "bankAccount": null,
@@ -2171,56 +2401,56 @@
   },
   {
    "topic": "payments.events",
-   "at": 1796689660038,
-   "key": "CLM-2026-47096685",
+   "at": 1796690158150,
+   "key": "CLM-2026-32530602",
    "type": "PaymentCompleted",
-   "eventId": "1423cd37-a725-48fa-8987-1336bb0279d0",
+   "eventId": "883a3cc5-881f-43a1-9cdb-5c0f4616a229",
    "payload": {
-    "eventId": "1423cd37-a725-48fa-8987-1336bb0279d0",
+    "eventId": "883a3cc5-881f-43a1-9cdb-5c0f4616a229",
     "eventType": "PaymentCompleted",
-    "claimNumber": "CLM-2026-47096685",
-    "occurredAt": "2026-12-08T00:27:39.470965022Z",
-    "processInstanceId": "2cace9e3-f29e-11f1-bcfc-3ea84fc6e726",
+    "claimNumber": "CLM-2026-32530602",
+    "occurredAt": "2026-12-08T00:35:57.669319809Z",
+    "processInstanceId": "5597a77e-f29f-11f1-9319-761fa2c44eea",
     "data": {
-     "paymentId": "PAY-2026-47096685",
+     "paymentId": "PAY-2026-32530602",
      "amountMinor": 95000,
-     "transferId": "TRF-PAY-2026-47096685",
+     "transferId": "TRF-PAY-2026-32530602",
      "bankAccount": "PL** **** 6789",
-     "paidAt": "2026-12-08T00:27:39.470820499Z"
+     "paidAt": "2026-12-08T00:35:57.669163584Z"
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689660368,
-   "key": "CLM-2026-47096685",
+   "at": 1796690158521,
+   "key": "CLM-2026-32530602",
    "type": "ClaimPaid",
    "eventId": "68d6a4b0-9552-3f50-9eb6-8e83e3f3e656",
    "payload": {
     "eventId": "68d6a4b0-9552-3f50-9eb6-8e83e3f3e656",
     "eventType": "ClaimPaid",
-    "claimNumber": "CLM-2026-47096685",
-    "occurredAt": "2026-12-08T00:27:40.102901212Z",
+    "claimNumber": "CLM-2026-32530602",
+    "occurredAt": "2026-12-08T00:35:58.222142630Z",
     "processInstanceKey": 2251799813685365,
     "data": {
-     "paymentId": "PAY-2026-47096685",
+     "paymentId": "PAY-2026-32530602",
      "amountMinor": 95000,
-     "paidAt": "2026-12-08T00:27:39.470820499Z"
+     "paidAt": "2026-12-08T00:35:57.669163584Z"
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689660376,
-   "key": "CLM-2026-10506810",
+   "at": 1796690159033,
+   "key": "CLM-2026-53553997",
    "type": "ClaimReported",
-   "eventId": "e297ced1-eabc-3256-92e0-1d26a53a087b",
+   "eventId": "da4e0e50-f1e1-34a4-9151-e952076fdd4d",
    "payload": {
-    "eventId": "e297ced1-eabc-3256-92e0-1d26a53a087b",
+    "eventId": "da4e0e50-f1e1-34a4-9151-e952076fdd4d",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-10506810",
-    "occurredAt": "2026-12-08T00:27:40.227526294Z",
-    "processInstanceKey": 2251799813685573,
+    "claimNumber": "CLM-2026-53553997",
+    "occurredAt": "2026-12-08T00:35:58.620235538Z",
+    "processInstanceKey": 2251799813685574,
     "data": {
      "policyNumber": "POL-100-200",
      "incidentDate": "2026-11-20",
@@ -2233,16 +2463,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689660384,
-   "key": "CLM-2026-10506810",
+   "at": 1796690159041,
+   "key": "CLM-2026-53553997",
    "type": "ClaimRouted",
-   "eventId": "0faaa164-dd3d-3d7b-a861-5c490fb17047",
+   "eventId": "688eccca-4bb9-3b1c-8c8a-5b8666070260",
    "payload": {
-    "eventId": "0faaa164-dd3d-3d7b-a861-5c490fb17047",
+    "eventId": "688eccca-4bb9-3b1c-8c8a-5b8666070260",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-10506810",
-    "occurredAt": "2026-12-08T00:27:40.345079751Z",
-    "processInstanceKey": 2251799813685573,
+    "claimNumber": "CLM-2026-53553997",
+    "occurredAt": "2026-12-08T00:35:58.736513427Z",
+    "processInstanceKey": 2251799813685574,
     "data": {
      "route": "FAST_TRACK",
      "signals": []
@@ -2251,16 +2481,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689660899,
-   "key": "CLM-2026-10506810",
+   "at": 1796690159048,
+   "key": "CLM-2026-53553997",
    "type": "ClaimSettled",
-   "eventId": "5ffde928-37cf-3d9b-a652-b79b544322dd",
+   "eventId": "e9b6f643-fc59-3c5b-bdd2-5d80b0723c17",
    "payload": {
-    "eventId": "5ffde928-37cf-3d9b-a652-b79b544322dd",
+    "eventId": "e9b6f643-fc59-3c5b-bdd2-5d80b0723c17",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-10506810",
-    "occurredAt": "2026-12-08T00:27:40.466278537Z",
-    "processInstanceKey": 2251799813685573,
+    "claimNumber": "CLM-2026-53553997",
+    "occurredAt": "2026-12-08T00:35:58.852946495Z",
+    "processInstanceKey": 2251799813685574,
     "data": {
      "policyNumber": "POL-100-200",
      "bankAccount": null,
@@ -2274,16 +2504,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689661914,
-   "key": "CLM-2026-42259505",
+   "at": 1796690160563,
+   "key": "CLM-2026-21018308",
    "type": "ClaimReported",
-   "eventId": "fa91f85b-e077-30eb-bb2d-b1c9d89ae790",
+   "eventId": "28550f25-b219-3b7f-b7a6-19c701ecd4c8",
    "payload": {
-    "eventId": "fa91f85b-e077-30eb-bb2d-b1c9d89ae790",
+    "eventId": "28550f25-b219-3b7f-b7a6-19c701ecd4c8",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-42259505",
-    "occurredAt": "2026-12-08T00:27:41.768501505Z",
-    "processInstanceKey": 2251799813685643,
+    "claimNumber": "CLM-2026-21018308",
+    "occurredAt": "2026-12-08T00:36:00.147936255Z",
+    "processInstanceKey": 2251799813685646,
     "data": {
      "policyNumber": "POL-100-200",
      "incidentDate": "2026-11-20",
@@ -2296,16 +2526,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689661923,
-   "key": "CLM-2026-42259505",
+   "at": 1796690160572,
+   "key": "CLM-2026-21018308",
    "type": "ClaimRouted",
-   "eventId": "ab1abd08-add5-33e7-9c53-51fc4107f26c",
+   "eventId": "2636c6aa-3cc4-3404-b3be-463c40e04503",
    "payload": {
-    "eventId": "ab1abd08-add5-33e7-9c53-51fc4107f26c",
+    "eventId": "2636c6aa-3cc4-3404-b3be-463c40e04503",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-42259505",
-    "occurredAt": "2026-12-08T00:27:41.886067195Z",
-    "processInstanceKey": 2251799813685643,
+    "claimNumber": "CLM-2026-21018308",
+    "occurredAt": "2026-12-08T00:36:00.262173388Z",
+    "processInstanceKey": 2251799813685646,
     "data": {
      "route": "FAST_TRACK",
      "signals": []
@@ -2314,16 +2544,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689662435,
-   "key": "CLM-2026-42259505",
+   "at": 1796690160580,
+   "key": "CLM-2026-21018308",
    "type": "ClaimSettled",
-   "eventId": "0d5c4fac-a90e-3309-b3ee-045082acf8f1",
+   "eventId": "54048355-7558-33b0-857a-41aeda9b00e4",
    "payload": {
-    "eventId": "0d5c4fac-a90e-3309-b3ee-045082acf8f1",
+    "eventId": "54048355-7558-33b0-857a-41aeda9b00e4",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-42259505",
-    "occurredAt": "2026-12-08T00:27:42.001385595Z",
-    "processInstanceKey": 2251799813685643,
+    "claimNumber": "CLM-2026-21018308",
+    "occurredAt": "2026-12-08T00:36:00.378858093Z",
+    "processInstanceKey": 2251799813685646,
     "data": {
      "policyNumber": "POL-100-200",
      "bankAccount": null,
@@ -2337,16 +2567,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689663449,
-   "key": "CLM-2026-55981793",
+   "at": 1796690162094,
+   "key": "CLM-2026-90213641",
    "type": "ClaimReported",
-   "eventId": "e577f866-2f58-397b-bb5a-83bb56bf8ea4",
+   "eventId": "0ec87601-4ea3-38ad-b134-8e2556ca825f",
    "payload": {
-    "eventId": "e577f866-2f58-397b-bb5a-83bb56bf8ea4",
+    "eventId": "0ec87601-4ea3-38ad-b134-8e2556ca825f",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-55981793",
-    "occurredAt": "2026-12-08T00:27:43.293586284Z",
-    "processInstanceKey": 2251799813685713,
+    "claimNumber": "CLM-2026-90213641",
+    "occurredAt": "2026-12-08T00:36:01.680745897Z",
+    "processInstanceKey": 2251799813685719,
     "data": {
      "policyNumber": "POL-100-200",
      "incidentDate": "2026-11-20",
@@ -2359,16 +2589,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689663457,
-   "key": "CLM-2026-55981793",
+   "at": 1796690162102,
+   "key": "CLM-2026-90213641",
    "type": "ClaimRouted",
-   "eventId": "f82590a3-06e9-36d8-98e1-8d2d9a7f45b3",
+   "eventId": "d6660d71-4a7d-33dd-9b43-c30e3bac8a45",
    "payload": {
-    "eventId": "f82590a3-06e9-36d8-98e1-8d2d9a7f45b3",
+    "eventId": "d6660d71-4a7d-33dd-9b43-c30e3bac8a45",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-55981793",
-    "occurredAt": "2026-12-08T00:27:43.409377121Z",
-    "processInstanceKey": 2251799813685713,
+    "claimNumber": "CLM-2026-90213641",
+    "occurredAt": "2026-12-08T00:36:01.796047409Z",
+    "processInstanceKey": 2251799813685719,
     "data": {
      "route": "FAST_TRACK",
      "signals": []
@@ -2377,16 +2607,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689663972,
-   "key": "CLM-2026-55981793",
+   "at": 1796690162110,
+   "key": "CLM-2026-90213641",
    "type": "ClaimSettled",
-   "eventId": "72eb6d35-472b-3c20-8e87-ab5d17f657a4",
+   "eventId": "a553b454-0849-39de-87a4-8a5b87e64fbf",
    "payload": {
-    "eventId": "72eb6d35-472b-3c20-8e87-ab5d17f657a4",
+    "eventId": "a553b454-0849-39de-87a4-8a5b87e64fbf",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-55981793",
-    "occurredAt": "2026-12-08T00:27:43.525103034Z",
-    "processInstanceKey": 2251799813685713,
+    "claimNumber": "CLM-2026-90213641",
+    "occurredAt": "2026-12-08T00:36:01.914536710Z",
+    "processInstanceKey": 2251799813685719,
     "data": {
      "policyNumber": "POL-100-200",
      "bankAccount": null,
@@ -2400,16 +2630,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689664985,
-   "key": "CLM-2026-99304959",
+   "at": 1796690163624,
+   "key": "CLM-2026-30719156",
    "type": "ClaimReported",
-   "eventId": "49b862a1-308f-3a7c-9cc4-150985de9bcf",
+   "eventId": "878dc939-5f02-3677-b743-c3759edd8248",
    "payload": {
-    "eventId": "49b862a1-308f-3a7c-9cc4-150985de9bcf",
+    "eventId": "878dc939-5f02-3677-b743-c3759edd8248",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-99304959",
-    "occurredAt": "2026-12-08T00:27:44.822203036Z",
-    "processInstanceKey": 2251799813685783,
+    "claimNumber": "CLM-2026-30719156",
+    "occurredAt": "2026-12-08T00:36:03.203881932Z",
+    "processInstanceKey": 2251799813685789,
     "data": {
      "policyNumber": "POL-300-400",
      "incidentDate": "2026-11-20",
@@ -2422,16 +2652,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689664993,
-   "key": "CLM-2026-34078157",
+   "at": 1796690163632,
+   "key": "CLM-2026-24921199",
    "type": "ClaimReported",
-   "eventId": "c7a28643-ccc9-3eff-9d4e-942e73261e27",
+   "eventId": "bb511197-0822-3531-b5cc-4a3fc4a5b403",
    "payload": {
-    "eventId": "c7a28643-ccc9-3eff-9d4e-942e73261e27",
+    "eventId": "bb511197-0822-3531-b5cc-4a3fc4a5b403",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:27:44.945532456Z",
-    "processInstanceKey": 2251799813685802,
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:36:03.321908031Z",
+    "processInstanceKey": 2251799813685808,
     "data": {
      "policyNumber": "POL-300-400",
      "incidentDate": "2026-11-20",
@@ -2444,16 +2674,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665002,
-   "key": "CLM-2026-14397122",
+   "at": 1796690163640,
+   "key": "CLM-2026-15041454",
    "type": "ClaimReported",
-   "eventId": "17a5a38a-1905-3fea-bd53-f2ef79640f24",
+   "eventId": "076512d1-05c7-3e0a-a8fe-d6c7604116a0",
    "payload": {
-    "eventId": "17a5a38a-1905-3fea-bd53-f2ef79640f24",
+    "eventId": "076512d1-05c7-3e0a-a8fe-d6c7604116a0",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-14397122",
-    "occurredAt": "2026-12-08T00:27:44.950081973Z",
-    "processInstanceKey": 2251799813685825,
+    "claimNumber": "CLM-2026-15041454",
+    "occurredAt": "2026-12-08T00:36:03.326561682Z",
+    "processInstanceKey": 2251799813685831,
     "data": {
      "policyNumber": "POL-100-200",
      "incidentDate": "2026-11-20",
@@ -2466,16 +2696,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665011,
-   "key": "CLM-2026-04844946",
+   "at": 1796690163648,
+   "key": "CLM-2026-04787366",
    "type": "ClaimReported",
-   "eventId": "6bd1d1e9-917b-31b1-99ce-8b3e8f49e837",
+   "eventId": "24a1147a-f2d6-3d8a-bfb1-98c023dafcb9",
    "payload": {
-    "eventId": "6bd1d1e9-917b-31b1-99ce-8b3e8f49e837",
+    "eventId": "24a1147a-f2d6-3d8a-bfb1-98c023dafcb9",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-04844946",
-    "occurredAt": "2026-12-08T00:27:44.953858650Z",
-    "processInstanceKey": 2251799813685855,
+    "claimNumber": "CLM-2026-04787366",
+    "occurredAt": "2026-12-08T00:36:03.331750490Z",
+    "processInstanceKey": 2251799813685861,
     "data": {
      "policyNumber": "POL-300-400",
      "incidentDate": "2026-11-20",
@@ -2488,16 +2718,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665020,
-   "key": "CLM-2026-99304959",
+   "at": 1796690163655,
+   "key": "CLM-2026-30719156",
    "type": "ClaimRouted",
-   "eventId": "fb5f2e79-88fc-3d1a-b582-fe259487bbfa",
+   "eventId": "5651206b-452e-3bf1-b6f1-be9a18169687",
    "payload": {
-    "eventId": "fb5f2e79-88fc-3d1a-b582-fe259487bbfa",
+    "eventId": "5651206b-452e-3bf1-b6f1-be9a18169687",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-99304959",
-    "occurredAt": "2026-12-08T00:27:44.959687605Z",
-    "processInstanceKey": 2251799813685783,
+    "claimNumber": "CLM-2026-30719156",
+    "occurredAt": "2026-12-08T00:36:03.338026906Z",
+    "processInstanceKey": 2251799813685789,
     "data": {
      "route": "ADJUSTER",
      "signals": []
@@ -2506,16 +2736,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665535,
-   "key": "CLM-2026-14397122",
+   "at": 1796690163665,
+   "key": "CLM-2026-15041454",
    "type": "ClaimDeclined",
-   "eventId": "52c9b20d-e839-38be-8b51-6f020ce59f34",
+   "eventId": "c63b1d0b-9f0d-3b97-9900-270ae72244b0",
    "payload": {
-    "eventId": "52c9b20d-e839-38be-8b51-6f020ce59f34",
+    "eventId": "c63b1d0b-9f0d-3b97-9900-270ae72244b0",
     "eventType": "ClaimDeclined",
-    "claimNumber": "CLM-2026-14397122",
-    "occurredAt": "2026-12-08T00:27:45.083099117Z",
-    "processInstanceKey": 2251799813685825,
+    "claimNumber": "CLM-2026-15041454",
+    "occurredAt": "2026-12-08T00:36:03.452697088Z",
+    "processInstanceKey": 2251799813685831,
     "data": {
      "reason": "DAMAGE_NOT_COVERED"
     }
@@ -2523,16 +2753,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665543,
-   "key": "CLM-2026-34078157",
+   "at": 1796690163674,
+   "key": "CLM-2026-24921199",
    "type": "ClaimRouted",
-   "eventId": "89bc7c8b-c4fd-37b9-9022-4f3fcff2f8ee",
+   "eventId": "7896f395-d0f8-34d8-b7f3-c2ec71ac3b46",
    "payload": {
-    "eventId": "89bc7c8b-c4fd-37b9-9022-4f3fcff2f8ee",
+    "eventId": "7896f395-d0f8-34d8-b7f3-c2ec71ac3b46",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:27:45.206111005Z",
-    "processInstanceKey": 2251799813685802,
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:36:03.579323044Z",
+    "processInstanceKey": 2251799813685808,
     "data": {
      "route": "EXPERT_APPRAISAL",
      "signals": [
@@ -2543,16 +2773,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665551,
-   "key": "CLM-2026-04844946",
+   "at": 1796690164185,
+   "key": "CLM-2026-04787366",
    "type": "ClaimRouted",
-   "eventId": "e9e635b2-13b1-3eaf-994b-b9744bf0865a",
+   "eventId": "41912765-ed92-3ba7-8bbe-78c81181168e",
    "payload": {
-    "eventId": "e9e635b2-13b1-3eaf-994b-b9744bf0865a",
+    "eventId": "41912765-ed92-3ba7-8bbe-78c81181168e",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-04844946",
-    "occurredAt": "2026-12-08T00:27:45.210740986Z",
-    "processInstanceKey": 2251799813685855,
+    "claimNumber": "CLM-2026-04787366",
+    "occurredAt": "2026-12-08T00:36:03.698099355Z",
+    "processInstanceKey": 2251799813685861,
     "data": {
      "route": "FRAUD_CHECK",
      "signals": [
@@ -2563,16 +2793,37 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665559,
-   "key": "CLM-2026-04844946",
-   "type": "FraudCheckRequested",
-   "eventId": "08de3cc0-7701-3bfb-b7a8-00fd739a0fe9",
+   "at": 1796690164192,
+   "key": "CLM-2026-24921199",
+   "type": "AppraisalOrdered",
+   "eventId": "57721cfe-1821-3208-86fa-6eb9e4d13c07",
    "payload": {
-    "eventId": "08de3cc0-7701-3bfb-b7a8-00fd739a0fe9",
+    "eventId": "57721cfe-1821-3208-86fa-6eb9e4d13c07",
+    "eventType": "AppraisalOrdered",
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:36:03.702796889Z",
+    "processInstanceKey": 2251799813685977,
+    "data": {
+     "appraiserId": "APR-03",
+     "appraiserName": "Biuro Wycen Południe (fictional)",
+     "attempt": 1,
+     "damageType": "COLLISION",
+     "estimatedAmountMinor": 4200000
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690164199,
+   "key": "CLM-2026-04787366",
+   "type": "FraudCheckRequested",
+   "eventId": "1d745907-3511-39ea-a6f1-510c7bcbd64b",
+   "payload": {
+    "eventId": "1d745907-3511-39ea-a6f1-510c7bcbd64b",
     "eventType": "FraudCheckRequested",
-    "claimNumber": "CLM-2026-04844946",
-    "occurredAt": "2026-12-08T00:27:45.324022873Z",
-    "processInstanceKey": 2251799813685855,
+    "claimNumber": "CLM-2026-04787366",
+    "occurredAt": "2026-12-08T00:36:03.813196956Z",
+    "processInstanceKey": 2251799813685861,
     "data": {
      "policyNumber": "POL-300-400",
      "policyValidFrom": "2026-06-01",
@@ -2589,37 +2840,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689665567,
-   "key": "CLM-2026-34078157",
-   "type": "AppraisalOrdered",
-   "eventId": "ed22a365-2d03-3150-beee-053ec3d3b064",
-   "payload": {
-    "eventId": "ed22a365-2d03-3150-beee-053ec3d3b064",
-    "eventType": "AppraisalOrdered",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:27:45.327559818Z",
-    "processInstanceKey": 2251799813685972,
-    "data": {
-     "appraiserId": "APR-01",
-     "appraiserName": "Biuro Wycen Północ (fictional)",
-     "attempt": 1,
-     "damageType": "COLLISION",
-     "estimatedAmountMinor": 4200000
-    }
-   }
-  },
-  {
-   "topic": "claims.events",
-   "at": 1796689667583,
-   "key": "CLM-2026-99304959",
+   "at": 1796690166215,
+   "key": "CLM-2026-30719156",
    "type": "ClaimSettled",
-   "eventId": "cfd4f6da-f318-31b2-b960-6a2ab8b1d457",
+   "eventId": "de834ae9-b7ac-39ab-89b0-c59a41afa20d",
    "payload": {
-    "eventId": "cfd4f6da-f318-31b2-b960-6a2ab8b1d457",
+    "eventId": "de834ae9-b7ac-39ab-89b0-c59a41afa20d",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-99304959",
-    "occurredAt": "2026-12-08T00:27:47.419365824Z",
-    "processInstanceKey": 2251799813685783,
+    "claimNumber": "CLM-2026-30719156",
+    "occurredAt": "2026-12-08T00:36:05.745742653Z",
+    "processInstanceKey": 2251799813685789,
     "data": {
      "policyNumber": "POL-300-400",
      "bankAccount": null,
@@ -2633,16 +2863,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689668102,
-   "key": "CLM-2026-04844946",
+   "at": 1796690166222,
+   "key": "CLM-2026-04787366",
    "type": "FraudCheckCompleted",
-   "eventId": "909ebb1d-85a3-3596-9394-3cd272f88023",
+   "eventId": "a2eac68a-aca8-3eb7-bd12-816e632b2e2e",
    "payload": {
-    "eventId": "909ebb1d-85a3-3596-9394-3cd272f88023",
+    "eventId": "a2eac68a-aca8-3eb7-bd12-816e632b2e2e",
     "eventType": "FraudCheckCompleted",
-    "claimNumber": "CLM-2026-04844946",
-    "occurredAt": "2026-12-08T00:27:47.581104351Z",
-    "processInstanceKey": 2251799813685855,
+    "claimNumber": "CLM-2026-04787366",
+    "occurredAt": "2026-12-08T00:36:05.914985622Z",
+    "processInstanceKey": 2251799813685861,
     "data": {
      "result": "CONFIRMED",
      "score": 50,
@@ -2655,16 +2885,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689668109,
-   "key": "CLM-2026-04844946",
+   "at": 1796690166230,
+   "key": "CLM-2026-04787366",
    "type": "ClaimRefusedForFraud",
-   "eventId": "a10f7f1d-c7e5-3ee4-a589-202f7b3f60d1",
+   "eventId": "a47c0246-78f7-382b-89ac-ffcdadab9c56",
    "payload": {
-    "eventId": "a10f7f1d-c7e5-3ee4-a589-202f7b3f60d1",
+    "eventId": "a47c0246-78f7-382b-89ac-ffcdadab9c56",
     "eventType": "ClaimRefusedForFraud",
-    "claimNumber": "CLM-2026-04844946",
-    "occurredAt": "2026-12-08T00:27:47.698652434Z",
-    "processInstanceKey": 2251799813685855,
+    "claimNumber": "CLM-2026-04787366",
+    "occurredAt": "2026-12-08T00:36:06.031090112Z",
+    "processInstanceKey": 2251799813685861,
     "data": {
      "reasons": [
       "THEFT",
@@ -2676,35 +2906,56 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689669626,
-   "key": "CLM-2026-34078157",
+   "at": 1796690168246,
+   "key": "CLM-2026-24921199",
    "type": "AppraisalReportReceived",
-   "eventId": "4b4149ed-4607-3bd0-9dbb-a0b001164226",
+   "eventId": "aadd6779-d5f0-3d6c-8feb-f101d4b8b888",
    "payload": {
-    "eventId": "4b4149ed-4607-3bd0-9dbb-a0b001164226",
+    "eventId": "aadd6779-d5f0-3d6c-8feb-f101d4b8b888",
     "eventType": "AppraisalReportReceived",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:27:49.588827833Z",
-    "processInstanceKey": 2251799813685972,
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:36:07.942560076Z",
+    "processInstanceKey": 2251799813685977,
     "data": {
-     "appraiserId": "APR-01",
+     "appraiserId": "APR-03",
      "assessedCostMinor": 3900000,
      "totalLoss": false
     }
    }
   },
   {
-   "topic": "claims.events",
-   "at": 1796689672643,
-   "key": "CLM-2026-34078157",
-   "type": "ClaimSettled",
-   "eventId": "d5e183f2-6fde-30a9-ac0d-b0b8df34a0da",
+   "topic": "payments.events",
+   "at": 1796690171200,
+   "key": "CLM-2026-33532786",
+   "type": "PaymentCompleted",
+   "eventId": "0787ddc1-0202-4c6f-a2ad-d9101bf9bd64",
    "payload": {
-    "eventId": "d5e183f2-6fde-30a9-ac0d-b0b8df34a0da",
+    "eventId": "0787ddc1-0202-4c6f-a2ad-d9101bf9bd64",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-33532786",
+    "occurredAt": "2026-12-08T00:36:11.015112556Z",
+    "processInstanceId": "55ebe23a-f29f-11f1-9319-761fa2c44eea",
+    "data": {
+     "paymentId": "PAY-2026-33532786",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-33532786",
+     "bankAccount": "PL** **** 2874",
+     "paidAt": "2026-12-08T00:36:11.015054904Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690171265,
+   "key": "CLM-2026-24921199",
+   "type": "ClaimSettled",
+   "eventId": "024b0352-6f01-3939-9bb9-07457625889b",
+   "payload": {
+    "eventId": "024b0352-6f01-3939-9bb9-07457625889b",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:27:52.490192332Z",
-    "processInstanceKey": 2251799813685802,
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:36:10.907294885Z",
+    "processInstanceKey": 2251799813685808,
     "data": {
      "policyNumber": "POL-300-400",
      "bankAccount": null,
@@ -2717,78 +2968,57 @@
    }
   },
   {
-   "topic": "payments.events",
-   "at": 1796689673087,
-   "key": "CLM-2026-10075007",
-   "type": "PaymentCompleted",
-   "eventId": "318866f4-e079-4351-aebc-e404c732b221",
-   "payload": {
-    "eventId": "318866f4-e079-4351-aebc-e404c732b221",
-    "eventType": "PaymentCompleted",
-    "claimNumber": "CLM-2026-10075007",
-    "occurredAt": "2026-12-08T00:27:52.607026687Z",
-    "processInstanceId": "2cbe00fd-f29e-11f1-bcfc-3ea84fc6e726",
-    "data": {
-     "paymentId": "PAY-2026-10075007",
-     "amountMinor": 95000,
-     "transferId": "TRF-PAY-2026-10075007",
-     "bankAccount": "PL** **** 2874",
-     "paidAt": "2026-12-08T00:27:52.606980048Z"
-    }
-   }
-  },
-  {
    "topic": "claims.events",
-   "at": 1796689673154,
-   "key": "CLM-2026-10075007",
+   "at": 1796690171275,
+   "key": "CLM-2026-33532786",
    "type": "ClaimPaid",
-   "eventId": "2b729914-f97d-385b-85f9-47ad9d72e34d",
+   "eventId": "8b2a7c0b-c928-3d06-a4a3-b1d195de28f5",
    "payload": {
-    "eventId": "2b729914-f97d-385b-85f9-47ad9d72e34d",
+    "eventId": "8b2a7c0b-c928-3d06-a4a3-b1d195de28f5",
     "eventType": "ClaimPaid",
-    "claimNumber": "CLM-2026-10075007",
-    "occurredAt": "2026-12-08T00:27:53.116833780Z",
-    "processInstanceKey": 2251799813685439,
+    "claimNumber": "CLM-2026-33532786",
+    "occurredAt": "2026-12-08T00:36:11.226616674Z",
+    "processInstanceKey": 2251799813685444,
     "data": {
-     "paymentId": "PAY-2026-10075007",
+     "paymentId": "PAY-2026-33532786",
      "amountMinor": 95000,
-     "paidAt": "2026-12-08T00:27:52.606980048Z"
+     "paidAt": "2026-12-08T00:36:11.015054904Z"
     }
    }
   },
   {
    "topic": "payments.events",
-   "at": 1796689727775,
-   "key": "CLM-2026-34078157",
+   "at": 1796690227091,
+   "key": "CLM-2026-24921199",
    "type": "PaymentCompleted",
-   "eventId": "42642fe7-8d27-304a-b7d3-d80a726af819",
+   "eventId": "4a83a190-0941-33ae-ac4f-ac4a870ffce5",
    "payload": {
-    "eventId": "42642fe7-8d27-304a-b7d3-d80a726af819",
+    "eventId": "4a83a190-0941-33ae-ac4f-ac4a870ffce5",
     "eventType": "PaymentCompleted",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:28:47.523364277Z",
-    "processInstanceKey": 2251799813686326,
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:37:06.926696197Z",
+    "processInstanceKey": 2251799813686331,
     "data": {
-     "paymentId": "PAY-2026-34078157",
+     "paymentId": "PAY-2026-24921199",
      "amountMinor": 3900000,
-     "transferId": "TRF-PAY-2026-34078157-1",
+     "transferId": "TRF-PAY-2026-24921199-1",
      "bankAccount": "PL** **** 5387",
-     "paidAt": "2026-12-08T00:28:47.522740434Z"
+     "paidAt": "2026-12-08T00:37:06.925799570Z"
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689727779,
-   "key": "CLM-2026-71357928",
+   "at": 1796690227408,
+   "key": "CLM-2026-00231663",
    "type": "ClaimReported",
-   "eventId": "04946e38-9ffd-3bc3-923c-c3989998796d",
+   "eventId": "e2b6b0ad-91f8-3865-a375-4c40649e0f77",
    "payload": {
-    "eventId": "04946e38-9ffd-3bc3-923c-c3989998796d",
+    "eventId": "e2b6b0ad-91f8-3865-a375-4c40649e0f77",
     "eventType": "ClaimReported",
-    "claimNumber": "CLM-2026-71357928",
-    "occurredAt": "2026-12-08T00:28:47.553314903Z",
-    "processInstanceKey": 2251799813686432,
+    "claimNumber": "CLM-2026-00231663",
+    "occurredAt": "2026-12-08T00:37:06.968576489Z",
+    "processInstanceKey": 2251799813686439,
     "data": {
      "policyNumber": "POL-100-200",
      "incidentDate": "2026-11-20",
@@ -2801,16 +3031,16 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689727787,
-   "key": "CLM-2026-71357928",
+   "at": 1796690227416,
+   "key": "CLM-2026-00231663",
    "type": "ClaimRouted",
-   "eventId": "d5bb9dc3-038b-3e5c-a45b-a2501ba34083",
+   "eventId": "18284195-b066-3612-a93e-f583ccf25c3d",
    "payload": {
-    "eventId": "d5bb9dc3-038b-3e5c-a45b-a2501ba34083",
+    "eventId": "18284195-b066-3612-a93e-f583ccf25c3d",
     "eventType": "ClaimRouted",
-    "claimNumber": "CLM-2026-71357928",
-    "occurredAt": "2026-12-08T00:28:47.688569170Z",
-    "processInstanceKey": 2251799813686432,
+    "claimNumber": "CLM-2026-00231663",
+    "occurredAt": "2026-12-08T00:37:07.156691947Z",
+    "processInstanceKey": 2251799813686439,
     "data": {
      "route": "FAST_TRACK",
      "signals": []
@@ -2818,38 +3048,179 @@
    }
   },
   {
-   "topic": "payments.events",
-   "at": 1796689727811,
-   "key": "CLM-2026-24918150",
-   "type": "PaymentCompleted",
-   "eventId": "7a4669d6-efe3-370b-a7b3-bfe7ae54658a",
+   "topic": "claims.events",
+   "at": 1796690227424,
+   "key": "CLM-2026-24921199",
+   "type": "ClaimPaid",
+   "eventId": "b59c22df-8dca-3724-90d3-64542f7bf715",
    "payload": {
-    "eventId": "7a4669d6-efe3-370b-a7b3-bfe7ae54658a",
-    "eventType": "PaymentCompleted",
-    "claimNumber": "CLM-2026-24918150",
-    "occurredAt": "2026-12-08T00:28:47.648263845Z",
-    "processInstanceKey": 2251799813686259,
+    "eventId": "b59c22df-8dca-3724-90d3-64542f7bf715",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-24921199",
+    "occurredAt": "2026-12-08T00:37:07.271621187Z",
+    "processInstanceKey": 2251799813685808,
     "data": {
-     "paymentId": "PAY-2026-24918150",
-     "amountMinor": 95000,
-     "transferId": "TRF-PAY-2026-24918150-2",
-     "bankAccount": "PL** **** 5432",
-     "paidAt": "2026-12-08T00:28:47.648118968Z"
+     "paymentId": "PAY-2026-24921199",
+     "amountMinor": 3900000,
+     "paidAt": "2026-12-08T00:37:06.925799570Z"
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689728300,
-   "key": "CLM-2026-71357928",
+   "at": 1796690227432,
+   "key": "CLM-2026-00231663",
    "type": "ClaimSettled",
-   "eventId": "73fbb4a9-31a8-31eb-be6a-69775714b6fc",
+   "eventId": "d0726a12-4c7c-3fa5-925e-8d893efa1b54",
    "payload": {
-    "eventId": "73fbb4a9-31a8-31eb-be6a-69775714b6fc",
+    "eventId": "d0726a12-4c7c-3fa5-925e-8d893efa1b54",
     "eventType": "ClaimSettled",
-    "claimNumber": "CLM-2026-71357928",
-    "occurredAt": "2026-12-08T00:28:47.809196676Z",
-    "processInstanceKey": 2251799813686432,
+    "claimNumber": "CLM-2026-00231663",
+    "occurredAt": "2026-12-08T00:37:07.276140446Z",
+    "processInstanceKey": 2251799813686439,
+    "data": {
+     "policyNumber": "POL-100-200",
+     "bankAccount": "PL48109010140000000123456789",
+     "route": "FAST_TRACK",
+     "amountMinor": 90000,
+     "costMinor": 140000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796690227644,
+   "key": "CLM-2026-63202850",
+   "type": "PaymentCompleted",
+   "eventId": "fb22bfb8-26e6-369c-9962-9bb320cab54b",
+   "payload": {
+    "eventId": "fb22bfb8-26e6-369c-9962-9bb320cab54b",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-63202850",
+    "occurredAt": "2026-12-08T00:37:07.053472336Z",
+    "processInstanceKey": 2251799813686265,
+    "data": {
+     "paymentId": "PAY-2026-63202850",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-63202850-2",
+     "bankAccount": "PL** **** 5432",
+     "paidAt": "2026-12-08T00:37:07.053319194Z"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796690227652,
+   "key": "CLM-2026-53553997",
+   "type": "PaymentCompleted",
+   "eventId": "023610a5-f6ab-332a-8d29-e84a6796bb57",
+   "payload": {
+    "eventId": "023610a5-f6ab-332a-8d29-e84a6796bb57",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-53553997",
+    "occurredAt": "2026-12-08T00:37:07.209493470Z",
+    "processInstanceKey": 2251799813686279,
+    "data": {
+     "paymentId": "PAY-2026-53553997",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-53553997-2",
+     "bankAccount": "PL** **** 0000",
+     "paidAt": "2026-12-08T00:37:07.209264759Z"
+    }
+   }
+  },
+  {
+   "topic": "payments.events",
+   "at": 1796690227661,
+   "key": "CLM-2026-00231663",
+   "type": "PaymentCompleted",
+   "eventId": "0d5d36c3-e017-32cb-bfe4-18a7dfa47995",
+   "payload": {
+    "eventId": "0d5d36c3-e017-32cb-bfe4-18a7dfa47995",
+    "eventType": "PaymentCompleted",
+    "claimNumber": "CLM-2026-00231663",
+    "occurredAt": "2026-12-08T00:37:07.635026191Z",
+    "processInstanceKey": 2251799813686564,
+    "data": {
+     "paymentId": "PAY-2026-00231663",
+     "amountMinor": 90000,
+     "transferId": "TRF-PAY-2026-00231663-1",
+     "bankAccount": "PL** **** 6789",
+     "paidAt": "2026-12-08T00:37:07.634858686Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690227943,
+   "key": "CLM-2026-63202850",
+   "type": "ClaimPaid",
+   "eventId": "58b5c0fe-b545-3bb5-99be-d04db91aa8ec",
+   "payload": {
+    "eventId": "58b5c0fe-b545-3bb5-99be-d04db91aa8ec",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-63202850",
+    "occurredAt": "2026-12-08T00:37:07.697082844Z",
+    "processInstanceKey": 2251799813685420,
+    "data": {
+     "paymentId": "PAY-2026-63202850",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:37:07.053319194Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690227950,
+   "key": "CLM-2026-53553997",
+   "type": "ClaimPaid",
+   "eventId": "c3ce3340-ac81-3bfd-b299-88cdeb2892a1",
+   "payload": {
+    "eventId": "c3ce3340-ac81-3bfd-b299-88cdeb2892a1",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-53553997",
+    "occurredAt": "2026-12-08T00:37:07.811677455Z",
+    "processInstanceKey": 2251799813685574,
+    "data": {
+     "paymentId": "PAY-2026-53553997",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:37:07.209264759Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690227958,
+   "key": "CLM-2026-00231663",
+   "type": "ClaimPaid",
+   "eventId": "23032558-211b-362b-b4f3-538be338e55f",
+   "payload": {
+    "eventId": "23032558-211b-362b-b4f3-538be338e55f",
+    "eventType": "ClaimPaid",
+    "claimNumber": "CLM-2026-00231663",
+    "occurredAt": "2026-12-08T00:37:07.816639395Z",
+    "processInstanceKey": 2251799813686439,
+    "data": {
+     "paymentId": "PAY-2026-00231663",
+     "amountMinor": 90000,
+     "paidAt": "2026-12-08T00:37:07.634858686Z"
+    }
+   }
+  },
+  {
+   "topic": "claims.events",
+   "at": 1796690242428,
+   "key": "CLM-2026-00231663",
+   "type": "ClaimSettled",
+   "eventId": "d0726a12-4c7c-3fa5-925e-8d893efa1b54",
+   "payload": {
+    "eventId": "d0726a12-4c7c-3fa5-925e-8d893efa1b54",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-00231663",
+    "occurredAt": "2026-12-08T00:37:07.276140446Z",
+    "processInstanceKey": 2251799813686439,
     "data": {
      "policyNumber": "POL-100-200",
      "bankAccount": "PL48109010140000000123456789",
@@ -2863,243 +3234,237 @@
   },
   {
    "topic": "claims.events",
-   "at": 1796689728307,
-   "key": "CLM-2026-34078157",
-   "type": "ClaimPaid",
-   "eventId": "b0462c02-c1b7-3a44-add6-bed36a8d9706",
+   "at": 1796690249007,
+   "key": "CLM-2026-43370710",
+   "type": "ClaimReported",
+   "eventId": "3ebca15d-2bfc-3f88-84fc-623b63e608ef",
    "payload": {
-    "eventId": "b0462c02-c1b7-3a44-add6-bed36a8d9706",
-    "eventType": "ClaimPaid",
-    "claimNumber": "CLM-2026-34078157",
-    "occurredAt": "2026-12-08T00:28:47.924393269Z",
-    "processInstanceKey": 2251799813685802,
+    "eventId": "3ebca15d-2bfc-3f88-84fc-623b63e608ef",
+    "eventType": "ClaimReported",
+    "claimNumber": "CLM-2026-43370710",
+    "occurredAt": "2026-12-08T00:37:28.844461518Z",
+    "processInstanceKey": 2251799813686667,
     "data": {
-     "paymentId": "PAY-2026-34078157",
-     "amountMinor": 3900000,
-     "paidAt": "2026-12-08T00:28:47.522740434Z"
+     "policyNumber": "POL-100-200",
+     "incidentDate": "2026-11-20",
+     "damageType": "GLASS",
+     "estimatedAmountMinor": 145000,
+     "estimateAttached": true,
+     "statutoryDeadline": "2027-01-07"
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689728316,
-   "key": "CLM-2026-24918150",
-   "type": "ClaimPaid",
-   "eventId": "28a96c66-dcf5-3966-b47a-9d83b35c27f9",
+   "at": 1796690249014,
+   "key": "CLM-2026-43370710",
+   "type": "ClaimRouted",
+   "eventId": "867585b7-d0c9-3f30-adbd-200c9a7b1900",
    "payload": {
-    "eventId": "28a96c66-dcf5-3966-b47a-9d83b35c27f9",
-    "eventType": "ClaimPaid",
-    "claimNumber": "CLM-2026-24918150",
-    "occurredAt": "2026-12-08T00:28:47.929486475Z",
-    "processInstanceKey": 2251799813685420,
+    "eventId": "867585b7-d0c9-3f30-adbd-200c9a7b1900",
+    "eventType": "ClaimRouted",
+    "claimNumber": "CLM-2026-43370710",
+    "occurredAt": "2026-12-08T00:37:28.959526142Z",
+    "processInstanceKey": 2251799813686667,
     "data": {
-     "paymentId": "PAY-2026-24918150",
-     "amountMinor": 95000,
-     "paidAt": "2026-12-08T00:28:47.648118968Z"
-    }
-   }
-  },
-  {
-   "topic": "payments.events",
-   "at": 1796689728324,
-   "key": "CLM-2026-10506810",
-   "type": "PaymentCompleted",
-   "eventId": "b21c0f05-cab7-3b62-a275-3388e18f8c20",
-   "payload": {
-    "eventId": "b21c0f05-cab7-3b62-a275-3388e18f8c20",
-    "eventType": "PaymentCompleted",
-    "claimNumber": "CLM-2026-10506810",
-    "occurredAt": "2026-12-08T00:28:47.796716808Z",
-    "processInstanceKey": 2251799813686274,
-    "data": {
-     "paymentId": "PAY-2026-10506810",
-     "amountMinor": 95000,
-     "transferId": "TRF-PAY-2026-10506810-2",
-     "bankAccount": "PL** **** 0000",
-     "paidAt": "2026-12-08T00:28:47.796560138Z"
+     "route": "FAST_TRACK",
+     "signals": []
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689728829,
-   "key": "CLM-2026-10506810",
-   "type": "ClaimPaid",
-   "eventId": "284f7d1c-9a06-32f5-a398-9c92f7ac0afe",
+   "at": 1796690249525,
+   "key": "CLM-2026-43370710",
+   "type": "ClaimSettled",
+   "eventId": "172b2a8b-a3df-3692-b9f2-bd336c745b2c",
    "payload": {
-    "eventId": "284f7d1c-9a06-32f5-a398-9c92f7ac0afe",
-    "eventType": "ClaimPaid",
-    "claimNumber": "CLM-2026-10506810",
-    "occurredAt": "2026-12-08T00:28:48.373722389Z",
-    "processInstanceKey": 2251799813685573,
+    "eventId": "172b2a8b-a3df-3692-b9f2-bd336c745b2c",
+    "eventType": "ClaimSettled",
+    "claimNumber": "CLM-2026-43370710",
+    "occurredAt": "2026-12-08T00:37:29.075072205Z",
+    "processInstanceKey": 2251799813686667,
     "data": {
-     "paymentId": "PAY-2026-10506810",
+     "policyNumber": "POL-100-200",
+     "bankAccount": "PL48109010140000000123456789",
+     "route": "FAST_TRACK",
      "amountMinor": 95000,
-     "paidAt": "2026-12-08T00:28:47.796560138Z"
+     "costMinor": 145000,
+     "deductibleMinor": 50000,
+     "currency": "PLN"
     }
    }
   },
   {
    "topic": "payments.events",
-   "at": 1796689728837,
-   "key": "CLM-2026-71357928",
+   "at": 1796690260738,
+   "key": "CLM-2026-43370710",
    "type": "PaymentCompleted",
-   "eventId": "eb68553c-8fbe-3f0f-9804-ec5d6d43f664",
+   "eventId": "ae9bb75c-4fcc-3747-8580-172a336a4bed",
    "payload": {
-    "eventId": "eb68553c-8fbe-3f0f-9804-ec5d6d43f664",
+    "eventId": "ae9bb75c-4fcc-3747-8580-172a336a4bed",
     "eventType": "PaymentCompleted",
-    "claimNumber": "CLM-2026-71357928",
-    "occurredAt": "2026-12-08T00:28:48.509510882Z",
-    "processInstanceKey": 2251799813686564,
+    "claimNumber": "CLM-2026-43370710",
+    "occurredAt": "2026-12-08T00:37:40.460806903Z",
+    "processInstanceKey": 2251799813686737,
     "data": {
-     "paymentId": "PAY-2026-71357928",
-     "amountMinor": 90000,
-     "transferId": "TRF-PAY-2026-71357928-1",
+     "paymentId": "PAY-2026-43370710",
+     "amountMinor": 95000,
+     "transferId": "TRF-PAY-2026-43370710-1",
      "bankAccount": "PL** **** 6789",
-     "paidAt": "2026-12-08T00:28:48.509368577Z"
+     "paidAt": "2026-12-08T00:37:40.460726045Z"
     }
    }
   },
   {
    "topic": "claims.events",
-   "at": 1796689729340,
-   "key": "CLM-2026-71357928",
+   "at": 1796690261057,
+   "key": "CLM-2026-43370710",
    "type": "ClaimPaid",
-   "eventId": "5056e468-04c6-37ac-bc7c-0995c5079061",
+   "eventId": "e09ed622-a30e-3e05-bd72-869b317ede15",
    "payload": {
-    "eventId": "5056e468-04c6-37ac-bc7c-0995c5079061",
+    "eventId": "e09ed622-a30e-3e05-bd72-869b317ede15",
     "eventType": "ClaimPaid",
-    "claimNumber": "CLM-2026-71357928",
-    "occurredAt": "2026-12-08T00:28:48.870757715Z",
-    "processInstanceKey": 2251799813686432,
+    "claimNumber": "CLM-2026-43370710",
+    "occurredAt": "2026-12-08T00:37:40.767693343Z",
+    "processInstanceKey": 2251799813686667,
     "data": {
-     "paymentId": "PAY-2026-71357928",
-     "amountMinor": 90000,
-     "paidAt": "2026-12-08T00:28:48.509368577Z"
+     "paymentId": "PAY-2026-43370710",
+     "amountMinor": 95000,
+     "paidAt": "2026-12-08T00:37:40.460726045Z"
     }
    }
   }
  ],
  "ledger": [
   {
-   "claim": "CLM-2026-47096685",
-   "paymentId": "PAY-2026-47096685",
+   "claim": "CLM-2026-32530602",
+   "paymentId": "PAY-2026-32530602",
    "attempt": null,
    "kind": "BOOKING",
    "amountMinor": 95000,
    "jobKey": null,
-   "at": 1796689659340
+   "at": 1796690157483
   },
   {
-   "claim": "CLM-2026-24918150",
-   "paymentId": "PAY-2026-24918150",
+   "claim": "CLM-2026-63202850",
+   "paymentId": "PAY-2026-63202850",
    "attempt": null,
    "kind": "BOOKING",
    "amountMinor": 95000,
    "jobKey": null,
-   "at": 1796689659504
+   "at": 1796690158010
   },
   {
-   "claim": "CLM-2026-24918150",
-   "paymentId": "PAY-2026-24918150",
+   "claim": "CLM-2026-63202850",
+   "paymentId": "PAY-2026-63202850",
    "attempt": null,
    "kind": "REVERSAL",
    "amountMinor": -95000,
    "jobKey": null,
-   "at": 1796689659533
+   "at": 1796690158041
   },
   {
-   "claim": "CLM-2026-10075007",
-   "paymentId": "PAY-2026-10075007",
+   "claim": "CLM-2026-33532786",
+   "paymentId": "PAY-2026-33532786",
    "attempt": null,
    "kind": "BOOKING",
    "amountMinor": 95000,
    "jobKey": null,
-   "at": 1796689672549
+   "at": 1796690170971
   },
   {
-   "claim": "CLM-2026-34078157",
-   "paymentId": "PAY-2026-34078157",
+   "claim": "CLM-2026-24921199",
+   "paymentId": "PAY-2026-24921199",
    "attempt": 1,
    "kind": "BOOKING",
    "amountMinor": 3900000,
-   "jobKey": 2251799813686392,
-   "at": 1796689727419
+   "jobKey": 2251799813686397,
+   "at": 1796690226794
   },
   {
-   "claim": "CLM-2026-24918150",
-   "paymentId": "PAY-2026-24918150",
+   "claim": "CLM-2026-63202850",
+   "paymentId": "PAY-2026-63202850",
    "attempt": 2,
    "kind": "BOOKING",
    "amountMinor": 95000,
-   "jobKey": 2251799813686417,
-   "at": 1796689727532
+   "jobKey": 2251799813686420,
+   "at": 1796690226908
   },
   {
-   "claim": "CLM-2026-10506810",
-   "paymentId": "PAY-2026-10506810",
+   "claim": "CLM-2026-53553997",
+   "paymentId": "PAY-2026-53553997",
    "attempt": 2,
    "kind": "BOOKING",
    "amountMinor": 95000,
-   "jobKey": 2251799813686473,
-   "at": 1796689727657
+   "jobKey": 2251799813686474,
+   "at": 1796690227044
   },
   {
-   "claim": "CLM-2026-71357928",
-   "paymentId": "PAY-2026-71357928",
+   "claim": "CLM-2026-00231663",
+   "paymentId": "PAY-2026-00231663",
    "attempt": 1,
    "kind": "BOOKING",
    "amountMinor": 90000,
-   "jobKey": 2251799813686597,
-   "at": 1796689728435
+   "jobKey": 2251799813686589,
+   "at": 1796690227564
+  },
+  {
+   "claim": "CLM-2026-43370710",
+   "paymentId": "PAY-2026-43370710",
+   "attempt": 1,
+   "kind": "BOOKING",
+   "amountMinor": 95000,
+   "jobKey": 2251799813686762,
+   "at": 1796690249615
   }
  ],
  "migrationMapping": [
   {
-   "c7_id": "2cc4deed-f29e-11f1-bcfc-3ea84fc6e726",
-   "c8_key": "2251799813686259",
+   "c7_id": "55e7001f-f29f-11f1-9319-761fa2c44eea",
+   "c8_key": "2251799813686265",
    "type": "RUNTIME_PROCESS_INSTANCE",
-   "create_time": "2026-12-08T00:27:39.505+00:00",
+   "create_time": "2026-12-08T00:35:58.012+00:00",
    "skip_reason": null,
    "partition_id": null
   },
   {
-   "c7_id": "2d9b67f5-f29e-11f1-bcfc-3ea84fc6e726",
-   "c8_key": "2251799813686274",
+   "c7_id": "5686e9e0-f29f-11f1-9319-761fa2c44eea",
+   "c8_key": "2251799813686279",
    "type": "RUNTIME_PROCESS_INSTANCE",
-   "create_time": "2026-12-08T00:27:40.911+00:00",
+   "create_time": "2026-12-08T00:35:59.06+00:00",
    "skip_reason": null,
    "partition_id": null
   },
   {
-   "c7_id": "2e85a0fe-f29e-11f1-bcfc-3ea84fc6e726",
-   "c8_key": "2251799813686287",
+   "c7_id": "57703889-f29f-11f1-9319-761fa2c44eea",
+   "c8_key": "2251799813686292",
    "type": "RUNTIME_PROCESS_INSTANCE",
-   "create_time": "2026-12-08T00:27:42.446+00:00",
+   "create_time": "2026-12-08T00:36:00.589+00:00",
    "skip_reason": null,
    "partition_id": null
   },
   {
-   "c7_id": "2f700117-f29e-11f1-bcfc-3ea84fc6e726",
-   "c8_key": "2251799813686300",
+   "c7_id": "5859d552-f29f-11f1-9319-761fa2c44eea",
+   "c8_key": "2251799813686305",
    "type": "RUNTIME_PROCESS_INSTANCE",
-   "create_time": "2026-12-08T00:27:43.982+00:00",
+   "create_time": "2026-12-08T00:36:02.12+00:00",
    "skip_reason": null,
    "partition_id": null
   },
   {
-   "c7_id": "319726f0-f29e-11f1-bcfc-3ea84fc6e726",
-   "c8_key": "2251799813686313",
+   "c7_id": "5acc0deb-f29f-11f1-9319-761fa2c44eea",
+   "c8_key": "2251799813686318",
    "type": "RUNTIME_PROCESS_INSTANCE",
-   "create_time": "2026-12-08T00:27:47.594+00:00",
+   "create_time": "2026-12-08T00:36:06.224+00:00",
    "skip_reason": null,
    "partition_id": null
   },
   {
-   "c7_id": "349b184c-f29e-11f1-bcfc-3ea84fc6e726",
-   "c8_key": "2251799813686326",
+   "c7_id": "5dcf13e7-f29f-11f1-9319-761fa2c44eea",
+   "c8_key": "2251799813686331",
    "type": "RUNTIME_PROCESS_INSTANCE",
-   "create_time": "2026-12-08T00:27:52.653+00:00",
+   "create_time": "2026-12-08T00:36:11.277+00:00",
    "skip_reason": null,
    "partition_id": null
   }

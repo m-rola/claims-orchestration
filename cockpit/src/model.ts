@@ -206,3 +206,20 @@ export function formatPln(minor: number): string {
   const sign = minor < 0 ? '−' : '';
   return `${sign}${(Math.abs(minor) / 100).toLocaleString('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 2 })} PLN`;
 }
+
+/** A fault injected on purpose, and what shows it did no harm. */
+export interface FaultEvidence { id: string; label: string; evidence: string; ok: boolean }
+
+export function faultsAt(rec: Recording, t: number): FaultEvidence[] {
+  return (rec.faults ?? []).filter((f) => f.at <= t).map((f) => {
+    if (f.id === 'worker-crash') {
+      const payment = rec.ledger.find((l) => l.claim === f.claim)?.paymentId ?? f.claim.replace(/^CLM-/, 'PAY-');
+      const requests = (rec.bank ?? []).filter((b) => b.at <= t && b.reference.startsWith(`${payment}-`));
+      const transfers = new Set(requests.filter((b) => b.transferId && b.outcome !== 'REJECTED').map((b) => b.transferId)).size;
+      return { id: f.id, label: f.label, ok: transfers <= 1,
+        evidence: `bank: ${requests.length} request${requests.length === 1 ? '' : 's'}, ${transfers} transfer${transfers === 1 ? '' : 's'}` };
+    }
+    const payouts = rec.instances.filter((i) => i.claim === f.claim && i.process === 'payment' && i.engine === 'c8' && i.start != null && i.start <= t).length;
+    return { id: f.id, label: f.label, ok: payouts <= 1, evidence: `inbox ignored it: ${payouts} payout${payouts === 1 ? '' : 's'} for the claim` };
+  });
+}

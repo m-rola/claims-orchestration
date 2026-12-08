@@ -6,6 +6,7 @@ import io.camunda.client.api.response.ActivatedJob;
 import io.camunda.client.exception.CamundaError;
 import it.rolaconsulting.payment.bank.FakeBank;
 import it.rolaconsulting.payment.bank.Iban;
+import it.rolaconsulting.payment.demo.FaultSwitch;
 import java.util.HashMap;
 import java.util.Map;
 import org.slf4j.Logger;
@@ -26,10 +27,12 @@ public class PaymentWorkers {
 
     private final JdbcClient jdbc;
     private final FakeBank bank;
+    private final FaultSwitch faults;
 
-    PaymentWorkers(JdbcClient jdbc, FakeBank bank) {
+    PaymentWorkers(JdbcClient jdbc, FakeBank bank, FaultSwitch faults) {
         this.jdbc = jdbc;
         this.bank = bank;
+        this.faults = faults;
     }
 
     /** Was {@code ${validateBankAccount}} (JavaDelegate). */
@@ -91,6 +94,10 @@ public class PaymentWorkers {
         try {
             // one reference per attempt to pay: any job of the same attempt reuses it, new bank details do not
             String transferId = bank.transfer(bankAccount, amountMinor, paymentId + "-" + attempt(paymentAttempt));
+            if (faults.crashAfterTransfer()) {
+                // demo only: the worker dies after the bank said yes, before the job completes; Zeebe delivers it again
+                throw new FaultSwitch.InjectedFault("Injected fault: worker crashed after transfer " + transferId);
+            }
             return Map.of("transferId", transferId);
         } catch (FakeBank.TransferRejectedException e) {
             throw CamundaError.bpmnError("TRANSFER_REJECTED", e.getMessage(), Map.of("transferRejection", e.getMessage()));

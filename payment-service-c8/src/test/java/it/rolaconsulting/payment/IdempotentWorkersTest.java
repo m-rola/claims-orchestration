@@ -1,11 +1,13 @@
 package it.rolaconsulting.payment;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
 import io.camunda.client.api.response.ActivatedJob;
 import it.rolaconsulting.payment.bank.FakeBank;
+import it.rolaconsulting.payment.demo.FaultSwitch;
 import it.rolaconsulting.payment.process.PaymentWorkers;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,11 +22,14 @@ class IdempotentWorkersTest extends PaymentTestSupport {
     private static final String PAYMENT = "PAY-2026-00000101";
     private static final String PAYMENT_RUN_AGAIN = "PAY-2026-00000102";
     private static final String PAYMENT_NEW_ATTEMPT = "PAY-2026-00000103";
+    private static final String PAYMENT_CRASHED = "PAY-2026-00000104";
 
     @Autowired
     PaymentWorkers workers;
     @Autowired
     FakeBank bank;
+    @Autowired
+    FaultSwitch faults;
 
     @Test
     void aRetriedJobBooksAndTransfersOnce() {
@@ -66,6 +71,24 @@ class IdempotentWorkersTest extends PaymentTestSupport {
 
         assertThat(ledger()).containsExactly("BOOKING 450000", "REVERSAL -450000", "BOOKING 450000");
         assertThat(transfer).containsEntry("transferId", "TRF-" + PAYMENT_NEW_ATTEMPT + "-2");
+    }
+
+    /** The worker dies after the bank said yes: the job comes again, the bank sees the same reference, one transfer. */
+    @Test
+    void aWorkerThatCrashedAfterTheBankCallTransfersOnce() {
+        workers.bookPayout(job(7001L), CLAIM, PAYMENT_CRASHED, 1, 450_000L);
+        int transfersBefore = bank.transfersMade();
+        faults.armCrashAfterTransfer();
+
+        assertThatThrownBy(() -> workers.executeTransfer(PAYMENT_CRASHED, 1, VALID_IBAN, 450_000L))
+                .isInstanceOf(FaultSwitch.InjectedFault.class);
+        var redelivered = workers.executeTransfer(PAYMENT_CRASHED, 1, VALID_IBAN, 450_000L);
+
+        assertThat(redelivered).containsEntry("transferId", "TRF-" + PAYMENT_CRASHED + "-1");
+        assertThat(bank.transfersMade()).isEqualTo(transfersBefore + 1);
+        assertThat(bank.requests()).filteredOn(r -> r.reference().equals(PAYMENT_CRASHED + "-1"))
+                .extracting(FakeBank.Request::outcome).containsExactly("TRANSFERRED", "ALREADY_TRANSFERRED");
+        assertThat(ledger()).containsExactly("BOOKING 450000");
     }
 
     private static ActivatedJob job(long key) {

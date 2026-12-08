@@ -144,6 +144,7 @@ services:
       KAFKA_BOOTSTRAP_SERVERS: kafka:9092
       CAMUNDA_GRPC_ADDRESS: http://camunda:26500
       CAMUNDA_REST_ADDRESS: http://camunda:8080
+      DEMO_FAULTS_ENABLED: ${DEMO_FAULTS_ENABLED:-false}
     mem_limit: 512m
     depends_on:
       postgres:

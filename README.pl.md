@@ -32,7 +32,7 @@ Dokumentacja techniczna (ADR, architektura, kontrakt zdarzeń, przewodnik demo) 
 | AI, które czyta dokumenty, ale tylko rekomenduje; deterministyczne odtwarzanie w testach i demo | [ADR 0002](docs/adr/0002-ai-recommends-replay-by-default.md) |
 | Camunda Process Test: każdy element i przepływ każdego procesu na Camundzie 8 pokryty testami na prawdziwym silniku; camunda-bpm-assert dla Camundy 7 | `mvn verify` |
 
-Architektura: [docs/architecture.md](docs/architecture.md) · demo: [docs/demo.md](docs/demo.md)
+Architektura: [docs/architecture.md](docs/architecture.md) · demo: [docs/demo.md](docs/demo.md) · [Migration Cockpit](cockpit/README.md)
 
 ## Co dzieje się ze szkodą
 
@@ -93,6 +93,17 @@ zdarzenia. Potem `scripts/migrate-payments.sh` przenosi wypłaty, także te w to
 Dalej według [przewodnika demo](docs/demo.md): Operate, likwidator i zasada czterech oczu
 w Tasklist, brakujące dokumenty, wycena rzeczoznawcy, kontrola fraudu, wypłata w Cockpicie i Tasklist
 Camundy 7, Kafka i ścieżki zależne od czasu.
+
+## Migration Cockpit
+
+Przełączenie odtworzone w przeglądarce z prawdziwego przebiegu: wypłaty czekające w Camundzie 7 przechodzą na to
+samo zadanie w Camundzie 8, skarbowość kończy je już tam, celowo wstrzyknięte są zduplikowane zdarzenie i awaria
+workera po wywołaniu banku, a licznik podwójnych wypłat zostaje na zerze. Rejestrator raz przeprowadza prawdziwy
+system; strona to statyczny odtwarzacz tego zapisu (po angielsku). [cockpit/README.md](cockpit/README.md)
+
+```bash
+cd cockpit && npm install && npm run dev
+```
 
 ## Uruchomienie do developmentu
 
@@ -276,6 +287,9 @@ Camunda Process Test uruchamia Camundę w kontenerze, a Testcontainers PostgreSQ
   raz.
 - `payment-service-c8`: te same przypadki na zmigrowanym modelu, każdy element i przepływ pokryty; wypłata
   postawiona tam, gdzie czekała przeniesiona instancja, idzie dalej bez drugiej akceptacji; instancja z
-  `legacyId` czeka na migrator; ponowiony job księguje i przelewa raz; kontrakt Kafki bez zmian.
+  `legacyId` czeka na migrator; ponowiony job księguje i przelewa raz, także gdy worker padł po wywołaniu banku;
+  kontrakt Kafki bez zmian.
+- `cockpit` (`npm test`): stan odtworzenia w dowolnej chwili, podwójne wypłaty według księgi i banku, dowody
+  wstrzykniętych awarii.
 
 Raporty pokrycia: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`, `payment-service-c8/target/coverage-report/`.

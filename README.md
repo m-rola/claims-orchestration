@@ -30,7 +30,7 @@ command each. Article: [Camunda 7 → 8 in practice](docs/article/camunda-7-to-8
 | AI that reads documents but only recommends; deterministic replay for tests and demos | [ADR 0002](docs/adr/0002-ai-recommends-replay-by-default.md) |
 | Camunda Process Test: every element and flow of every Camunda 8 process covered, against a real engine; camunda-bpm-assert for Camunda 7 | `mvn verify` |
 
-Architecture: [docs/architecture.md](docs/architecture.md) · demo: [docs/demo.md](docs/demo.md)
+Architecture: [docs/architecture.md](docs/architecture.md) · demo: [docs/demo.md](docs/demo.md) · [Migration Cockpit](cockpit/README.md)
 
 ## What happens to a claim
 
@@ -88,6 +88,17 @@ Starts Camunda 8, PostgreSQL, Kafka and the three services, reports nine sample 
 Then `scripts/migrate-payments.sh` moves the payouts, running ones included, to Camunda 8.
 Follow the [demo guide](docs/demo.md): Operate, adjuster and four-eyes in Tasklist, missing documents,
 expert appraisal, fraud check, the payout in Camunda 7 Cockpit and Tasklist, Kafka, and the time-dependent paths.
+
+## Migration Cockpit
+
+The cutover replayed from a real run, in the browser: payouts waiting in Camunda 7 move to the same task in
+Camunda 8, treasury carries on there, a duplicate event and a worker crash after the bank call are injected on
+purpose, and the double-payouts counter stays at zero. A recorder drives the real system once; the page is a static
+player for what it recorded. [cockpit/README.md](cockpit/README.md)
+
+```bash
+cd cockpit && npm install && npm run dev
+```
 
 ## Run for development
 
@@ -268,6 +279,9 @@ Camunda Process Test starts Camunda in a container, Testcontainers PostgreSQL an
   `payments.events`. `claims-service` covers its side: a payment outcome delivered twice closes the claim once.
 - `payment-service-c8`: the same cases on the migrated model, every element and flow covered; a payout placed
   where a migrated one waits continues without a second approval; an instance with `legacyId` waits for the
-  migrator; a retried job books and transfers once; the Kafka contract unchanged.
+  migrator; a retried job books and transfers once, also when the worker crashed after the bank call; the Kafka
+  contract unchanged.
+- `cockpit` (`npm test`): the replay's state at any moment, double payouts from the ledger and the bank, the
+  evidence of the injected faults.
 
 Coverage reports: `claims-service/target/coverage-report/`, `fraud-service/target/coverage-report/`, `payment-service-c8/target/coverage-report/`.

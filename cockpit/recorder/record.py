@@ -30,7 +30,9 @@ PROJECT = "claims-cockpit"
 CLAIMS_API = "http://localhost:8090"
 C8 = "http://localhost:8088"
 C7 = "http://localhost:8092/engine-rest"
-ENV = {**os.environ, "COMPOSE_PROJECT_NAME": PROJECT}
+PAYMENTS_C8 = "http://localhost:8093"
+# the fault switch and the fake bank's request log of payment-service-c8: demo only, off by default
+ENV = {**os.environ, "COMPOSE_PROJECT_NAME": PROJECT, "DEMO_FAULTS_ENABLED": "true"}
 
 GOOD_ACCOUNT = "PL48109010140000000123456789"
 CLOSED_ACCOUNT = "PL02124010000000000000000000"
@@ -48,8 +50,8 @@ def now_ms() -> int:
     return int(time.time() * 1000)
 
 
-def sh(*args: str, check: bool = True, quiet: bool = False) -> str:
-    result = subprocess.run(args, cwd=ROOT, env=ENV, text=True, capture_output=True)
+def sh(*args: str, check: bool = True, quiet: bool = False, stdin: str | None = None) -> str:
+    result = subprocess.run(args, cwd=ROOT, env=ENV, text=True, capture_output=True, input=stdin)
     if check and result.returncode != 0:
         sys.exit(f"command failed: {' '.join(args)}\n{result.stdout}\n{result.stderr}")
     if not quiet and result.stdout.strip():
@@ -169,9 +171,63 @@ def appraisal(claim: str, cost: int) -> None:
     log(f"  appraisal office: report for {claim}, {cost} PLN")
 
 
-def scenario() -> tuple[list[dict], dict[str, str]]:
+def payments_c8(claim: str) -> list[dict]:
+    return c8_search("/v2/process-instances/search", {"filter": {
+        "processDefinitionId": "payment", "variables": [{"name": "claimNumber", "value": json.dumps(claim)}]}})
+
+
+def kafka_raw(topic: str) -> list[tuple[str, str, str]]:
+    """(headers, key, value) of every record, as the console consumer prints them."""
+    out = compose("exec", "-T", "kafka", "/opt/kafka/bin/kafka-console-consumer.sh", "--bootstrap-server",
+                  "localhost:9092", "--topic", topic, "--from-beginning", "--timeout-ms", "6000",
+                  "--property", "print.key=true", "--property", "print.headers=true", check=False, quiet=True)
+    return [tuple(line.split("\t", 2)) for line in out.splitlines() if line.count("\t") >= 2]
+
+
+def republish(topic: str, headers: str, key: str, value: str) -> None:
+    """The same record once more: a redelivery, as after a consumer rebalance or a producer retry."""
+    with_headers = headers != "NO_HEADERS"
+    compose("exec", "-T", "kafka", "/opt/kafka/bin/kafka-console-producer.sh", "--bootstrap-server", "localhost:9092",
+            "--topic", topic, "--property", "parse.key=true", "--property", f"parse.headers={str(with_headers).lower()}",
+            stdin=(f"{headers}\t" if with_headers else "") + f"{key}\t{value}\n", quiet=True)
+
+
+def faults_phase(claims: dict[str, str], faults: list[dict]) -> None:
+    # the same ClaimSettled again, same event id: the inbox (processed_claim_event) ignores it
+    post = claims["post"]
+    def settled(headers: str, key: str, value: str) -> bool:
+        return key == post and ("eventType:ClaimSettled" in headers or '"eventType":"ClaimSettled"' in value)
+    headers, key, value = next(r for r in kafka_raw("claims.events") if settled(*r))
+    before = len(payments_c8(post))
+    faults.append({"id": "duplicate-event", "at": now_ms(), "claim": post,
+                   "label": f"ClaimSettled of {post} delivered again, same event id"})
+    republish("claims.events", headers, key, value)
+    log(f"  duplicate ClaimSettled of {post} published again")
+    time.sleep(6)
+    after = len(payments_c8(post))
+    if after != before:
+        sys.exit(f"the duplicate event started a second payout: {before} -> {after}")
+    log(f"  payouts of {post}: still {after}")
+
+    # the transfer worker dies once after the bank said yes; Zeebe delivers the job again after its backoff
+    http("POST", f"{PAYMENTS_C8}/demo/faults/crash-after-transfer")
+    claims["crash"] = report("POL-100-200", "GLASS", 1450, "Windscreen cracked on the motorway", "estimate-glass.pdf",
+                             GOOD_ACCOUNT)
+    log(f"  worker crash armed; claim {claims['crash']} reported")
+    wait_for("the payout after the worker crash", lambda: any(
+        i.get("state") == "COMPLETED" for i in payments_c8(claims["crash"])), timeout=120)
+    payment = "PAY-" + claims["crash"].removeprefix("CLM-")
+    requests = [r for r in http("GET", f"{PAYMENTS_C8}/demo/bank/requests") if r["reference"].startswith(payment)]
+    log(f"  bank requests for {payment}: {[r['outcome'] for r in requests]}")
+    if requests:
+        faults.append({"id": "worker-crash", "at": requests[0]["at"], "claim": claims["crash"],
+                       "label": f"Transfer worker crashed after the bank accepted {requests[0]['transferId']}"})
+
+
+def scenario() -> tuple[list[dict], dict[str, str], list[dict]]:
     phases: list[dict] = []
     claims: dict[str, str] = {}
+    faults: list[dict] = []
 
     def phase(pid: str) -> dict:
         p = {"id": pid, "start": now_ms()}
@@ -229,7 +285,14 @@ def scenario() -> tuple[list[dict], dict[str, str]]:
         e["claimNumber"] == claims["post"] for e in psql("payments", "SELECT claim_number AS \"claimNumber\" FROM ledger_entry")), timeout=90)
     time.sleep(5)
     p["end"] = now_ms()
-    return phases, claims
+
+    # 4 — faults, on purpose
+    p = phase("faults")
+    log("Phase 4: faults, on purpose")
+    faults_phase(claims, faults)
+    time.sleep(3)
+    p["end"] = now_ms()
+    return phases, claims, faults
 
 
 # ---- collecting -----------------------------------------------------------------------------------------------
@@ -332,11 +395,12 @@ def main() -> None:
     compose("--profile", "app", "up", "-d", "--build", "--wait", quiet=True)
     wait_for("claims API", lambda: http("GET", f"{CLAIMS_API}/actuator/health"), timeout=120)
     started = now_ms()
-    phases, claims = scenario()
+    phases, claims, faults = scenario()
     log("Collecting")
     recording = {"meta": {"recordedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"), "start": started,
                           "end": now_ms(), "camunda7": "7.24", "camunda8": "8.10", "dataMigrator": "8.10.3"},
-                 "phases": phases, "claims": claims, **collect()}
+                 "phases": phases, "claims": claims, "faults": faults,
+                 "bank": http("GET", f"{PAYMENTS_C8}/demo/bank/requests") or [], **collect()}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(recording, ensure_ascii=False, indent=1))
     log(f"Wrote {OUT.relative_to(ROOT)}: {len(recording['instances'])} instances, {len(recording['steps'])} steps, "

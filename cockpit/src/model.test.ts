@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Recording, countersAt, doublePayouts, formatPln, makeClock, migrations, payoutHistory, phaseAt, tokensAt } from './model';
+import { type Recording, countersAt, doublePayouts, faultsAt, formatPln, makeClock, migrations, payoutHistory, phaseAt, tokensAt } from './model';
 
 function recording(over: Partial<Recording> = {}): Recording {
   return {
@@ -113,4 +113,24 @@ describe('migration', () => {
 it('formats money', () => {
   expect(formatPln(145000)).toBe('1,450 PLN');
   expect(formatPln(-5050)).toBe('−50.5 PLN');
+});
+
+describe('faults', () => {
+  it('shows a worker crash as two bank requests and one transfer', () => {
+    const rec = recording({
+      bank: [
+        { at: 70, reference: 'P1-2', account: 'x', amountMinor: 50000, outcome: 'TRANSFERRED', transferId: 'TRF-P1-2' },
+        { at: 80, reference: 'P1-2', account: 'x', amountMinor: 50000, outcome: 'ALREADY_TRANSFERRED', transferId: 'TRF-P1-2' },
+      ],
+      faults: [{ id: 'worker-crash', at: 70, claim: 'CLM-1', label: 'crash' }],
+    });
+    expect(faultsAt(rec, 69)).toEqual([]);
+    expect(faultsAt(rec, 75)[0]).toMatchObject({ ok: true, evidence: 'bank: 1 request, 1 transfer' });
+    expect(faultsAt(rec, 90)[0]).toMatchObject({ ok: true, evidence: 'bank: 2 requests, 1 transfer' });
+  });
+
+  it('shows a duplicate event as one payout', () => {
+    const rec = recording({ faults: [{ id: 'duplicate-event', at: 90, claim: 'CLM-1', label: 'dup' }] });
+    expect(faultsAt(rec, 95)[0]).toMatchObject({ ok: true, evidence: 'inbox ignored it: 1 payout for the claim' });
+  });
 });
