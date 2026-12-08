@@ -72,4 +72,4 @@ Push the branch, open the PR. Merging and hosting (e.g. `migration.michalrola.co
 - [x] M2 Player
 - [x] M3 Faults
 - [x] M4 Finish (README EN+PL, cockpit/README.md; guided mode = autoplay with a pause per phase)
-- [ ] M5 Pull request
+- [x] M5 Pull request — #4 (czeka na merge)
