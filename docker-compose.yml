@@ -10,7 +10,7 @@
 
 services:
   postgres:
-    image: postgres:18.6-alpine
+    image: postgres:18.7-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
@@ -27,7 +27,7 @@ services:
   # Orchestration cluster: Zeebe + Operate + Tasklist in one image.
   # Secondary storage (what Operate and Tasklist read) is PostgreSQL instead of Elasticsearch.
   camunda:
-    image: camunda/camunda:8.10.13
+    image: camunda/camunda:8.10.15
     ports:
       - "127.0.0.1:26500:26500"   # gRPC (job workers)
       - "127.0.0.1:8088:8080"     # REST API and web apps
@@ -46,7 +46,7 @@ services:
       start_period: 30s
 
   kafka:
-    image: apache/kafka:4.1.0
+    image: apache/kafka:4.4.0
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
