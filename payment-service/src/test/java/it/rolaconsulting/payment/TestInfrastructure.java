@@ -14,7 +14,7 @@ public class TestInfrastructure {
     @Bean
     @ServiceConnection
     PostgreSQLContainer<?> postgres() {
-        return new PostgreSQLContainer<>("postgres:18.6-alpine");
+        return new PostgreSQLContainer<>("postgres:18.7-alpine");
     }
 
     /**
@@ -33,6 +33,6 @@ public class TestInfrastructure {
     @Bean
     @ServiceConnection
     KafkaContainer kafka() {
-        return new KafkaContainer("apache/kafka:4.1.0");
+        return new KafkaContainer("apache/kafka:4.4.0");
     }
 }
