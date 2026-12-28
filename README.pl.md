@@ -191,7 +191,8 @@ instancji procesu.
 
 Domyślnie krok AI **odtwarza nagrane odpowiedzi** (`claims-service/src/main/resources/ai-replay/`, kluczem jest
 SHA-256 dokumentu): bez klucza API, deterministycznie, za darmo. Dokument bez nagrania dostaje sygnał
-`AI_UNAVAILABLE` i trafia do likwidatora.
+`AI_UNAVAILABLE` i trafia do likwidatora. Tak samo odpowiedź z luką (`INCOMPLETE_READING`) albo z bzdurną kwotą
+(`AMOUNT_IMPLAUSIBLE`).
 
 Nagrania dla trzech przykładowych kosztorysów to **ręcznie napisane fixture'y** (mówi o tym pole `model`),
 a nie prawdziwe odpowiedzi modelu. Żeby użyć prawdziwego modelu vision i nagrać jego odpowiedzi:

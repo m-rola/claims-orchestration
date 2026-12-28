@@ -185,7 +185,8 @@ process instance's business id.
 
 By default the AI step **replays recorded answers** (`claims-service/src/main/resources/ai-replay/`, keyed by
 the document's SHA-256): no API key, deterministic, free. Documents without a recording get the signal
-`AI_UNAVAILABLE` and go to an adjuster.
+`AI_UNAVAILABLE` and go to an adjuster. So do answers with a gap (`INCOMPLETE_READING`) or an absurd amount
+(`AMOUNT_IMPLAUSIBLE`).
 
 The recordings for the three sample estimates are **hand-written fixtures** (their `model` field says so),
 not real model output. To use a real vision model and record its answers:
