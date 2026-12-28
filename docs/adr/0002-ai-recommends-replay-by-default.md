@@ -16,6 +16,9 @@ explainable, repeatable and cheap to test. A demo and CI cannot depend on a paid
 - **The routing DMN decides**: any signal sends the claim to an adjuster. The AI can stop a fast track,
   never approve one.
 - A model failure is a signal (`AI_UNAVAILABLE`), not an incident: the claim continues to a person.
+- A gap in the answer is a signal too (`INCOMPLETE_READING`: a judgment, the currency, the items or an item's
+  amount is missing), and so is an amount no repair estimate could show (`AMOUNT_IMPLAUSIBLE`: a total of zero or
+  less, any amount beyond 10 million PLN). Silence is not a "no": without a signal the claim would be fast tracked.
 - Only covered claims reach the AI step, so rule-based declines cost nothing.
 - **Replay mode is the default**: answers recorded per document (SHA-256) in `ai-replay/`. Live mode
   (`CLAIMS_AI_MODE=live`) calls a vision model through Spring AI and can save new recordings
